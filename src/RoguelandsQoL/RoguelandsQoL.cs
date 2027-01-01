@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RoguelandsQoL
 {
-    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.1")]
+    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.2")]
     public class RoguelandsQoLPlugin : BaseUnityPlugin
     {
         // ==================== Config Entries ====================
@@ -82,7 +82,7 @@ namespace RoguelandsQoL
         private static readonly MethodInfo MiGsExitTalking = typeof(GameScript).GetMethod("ExitTalking", BF);
         private static readonly MethodInfo MiGsStorage = typeof(GameScript).GetMethod("Storage", BF);
         private static readonly FieldInfo FiGsCurRecipePage = typeof(GameScript).GetField("curRecipePage", BF);
-        private static readonly FieldInfo FiGsLenny = typeof(GameScript).GetField("lenny", BF);
+        private static readonly FieldInfo FiGsCurA = typeof(GameScript).GetField("curA", BF);
 
         private string _bossBannerText;
         private float _bossBannerTimer;
@@ -2564,42 +2564,32 @@ namespace RoguelandsQoL
         // =========================================================================
         private void CheckAndConvertBossPopup()
         {
-            // Only intercept blocking boss/Lenny dialog while inside a combat dungeon instance
+            // Only intercept auto-triggered Boss / Lenny combat alerts inside a dungeon.
+            // Normal NPC conversations (e.g. Ringabolt, Quest NPCs) use curA in 0..24 and set GameScript.talking = true,
+            // whereas Boss/EPICTEXT alerts use EnterTalking2() (talking == false) and curA >= 99 (99..103).
             if (!GameScript.inInstance) return;
+            if (_cachedGS.menuTalking == null || !_cachedGS.menuTalking.activeInHierarchy) return;
+            if (GameScript.talking) return;
 
-            bool talkActive = _cachedGS.menuTalking != null && _cachedGS.menuTalking.activeInHierarchy;
-            GameObject lennyObj = FiGsLenny != null ? (GameObject)FiGsLenny.GetValue(_cachedGS) : null;
-            bool lennyActive = lennyObj != null && lennyObj.activeInHierarchy;
+            int curA = FiGsCurA != null ? (int)FiGsCurA.GetValue(_cachedGS) : 0;
+            if (curA < 99) return;
 
-            if (!talkActive && !lennyActive) return;
-
-            // Extract message text from the popup before dismissing it
+            // Extract message text from the boss alert popup before dismissing it
             string extracted = "";
-            if (talkActive)
+            TextMesh[] tms = _cachedGS.menuTalking.GetComponentsInChildren<TextMesh>(false);
+            for (int i = 0; i < tms.Length; i++)
             {
-                TextMesh[] tms = _cachedGS.menuTalking.GetComponentsInChildren<TextMesh>(false);
-                for (int i = 0; i < tms.Length; i++)
-                {
-                    if (tms[i] == null || string.IsNullOrEmpty(tms[i].text)) continue;
-                    string t = tms[i].text.Trim();
-                    if (t.Length > extracted.Length) extracted = t;
-                }
+                if (tms[i] == null || string.IsNullOrEmpty(tms[i].text)) continue;
+                string t = tms[i].text.Trim();
+                if (t.Length > extracted.Length) extracted = t;
             }
-            if (string.IsNullOrEmpty(extracted)) extracted = "警告：强敌 / Boss 已在附近出现！";
-            else extracted = "⚠ Boss 警报：" + TranslateViaZH(extracted).Replace("\n", " ");
+            if (string.IsNullOrEmpty(extracted) || extracted == "Lenny" || extracted == "莱尼")
+                extracted = "Boss 警报：强敌 / Boss 已在附近出现！";
+            else
+                extracted = "Boss 警报：" + TranslateViaZH(extracted).Replace("\n", " ");
 
-            // Dismiss blocking dialog immediately so combat & mouse aim are NEVER interrupted!
-            if (talkActive && MiGsExitTalking != null)
-            {
-                try
-                {
-                    IEnumerator co = MiGsExitTalking.Invoke(_cachedGS, null) as IEnumerator;
-                    if (co != null) _cachedGS.StartCoroutine(co);
-                }
-                catch { }
-                _cachedGS.menuTalking.SetActive(false);
-            }
-            if (lennyActive) lennyObj.SetActive(false);
+            // Dismiss EnterTalking2 popup cleanly without touching player camera/talking state
+            _cachedGS.menuTalking.SetActive(false);
 
             _bossBannerText = extracted;
             _bossBannerTimer = 5.0f;
