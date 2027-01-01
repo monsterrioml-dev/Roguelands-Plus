@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RoguelandsQoL
 {
-    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.3")]
+    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.4")]
     public class RoguelandsQoLPlugin : BaseUnityPlugin
     {
         // ==================== Config Entries ====================
@@ -1972,7 +1972,8 @@ namespace RoguelandsQoL
 
             if (_toastTimer > 0f && !string.IsNullOrEmpty(_toastText))
             {
-                float tw = 360f, th = 32f;
+                float tw = Mathf.Clamp(_toastStyle.CalcSize(new GUIContent(_toastText)).x + 36f, 260f, Screen.width - 40f);
+                float th = Mathf.Max(32f, _toastStyle.CalcHeight(new GUIContent(_toastText), tw - 16f) + 12f);
                 float tx = (Screen.width - tw) * 0.5f, ty = 20f;
                 Color prev = GUI.color;
                 GUI.color = new Color(1f, 1f, 1f, Mathf.Clamp01(_toastTimer * 1.5f));
@@ -2522,18 +2523,40 @@ namespace RoguelandsQoL
                 }
             }
 
-            // Compute tooltip dimensions
-            float tipW = 250f;
-            float descLines = string.IsNullOrEmpty(zhDesc) ? 0f : Mathf.Ceil(zhDesc.Length / 15f) + zhDesc.Split('\n').Length - 1;
-            float tipH = 44f
-                + (isGear ? 22f : 0f)
-                + (statParts.Count > 0 ? 28f : 0f)
-                + (descLines > 0 ? Mathf.Max(22f, descLines * 18f) + 8f : 0f)
-                + 24f;
+            // Auto-adaptive tooltip dimensions using exact GUIStyle metrics (zero clipping!)
+            GUIStyle wrapStyle = new GUIStyle(_labelStyle);
+            wrapStyle.wordWrap = true;
+            wrapStyle.alignment = TextAnchor.UpperLeft;
+
+            string prefix = isGear ? "【合成预览】" : "【配方产物】";
+            string titleText = prefix + zhName;
+            string tierText = "品级加成：普通+0 / 精良+3 / 史诗+6 / 传说+9";
+            string statText = statParts.Count > 0 ? ("基础属性：" + string.Join("  ", statParts.ToArray())) : "";
+            string lockTxt = isLocked ? "状态：未解锁配方" : "状态：已解锁配方";
+
+            float titleW = _headerStyle.CalcSize(new GUIContent(titleText)).x + 24f;
+            float tierW = isGear ? (_titleStyle.CalcSize(new GUIContent(tierText)).x + 24f) : 0f;
+            float statW = statParts.Count > 0 ? (wrapStyle.CalcSize(new GUIContent(statText)).x + 36f) : 0f;
+            float tipW = Mathf.Clamp(Mathf.Max(268f, Mathf.Max(titleW, Mathf.Max(tierW, statW))), 268f, 360f);
+
+            float innerW = tipW - 22f;
+            float titleH = Mathf.Max(22f, _headerStyle.CalcHeight(new GUIContent(titleText), innerW));
+            float tierH = isGear ? Mathf.Max(18f, _titleStyle.CalcHeight(new GUIContent(tierText), innerW)) : 0f;
+            float statTextH = statParts.Count > 0 ? Mathf.Max(18f, wrapStyle.CalcHeight(new GUIContent(statText), tipW - 30f)) : 0f;
+            float statBoxH = statParts.Count > 0 ? (statTextH + 12f) : 0f;
+            float descH = !string.IsNullOrEmpty(zhDesc) ? Mathf.Max(18f, wrapStyle.CalcHeight(new GUIContent(zhDesc), innerW)) : 0f;
+            float footH = 20f;
+
+            float tipH = 12f + titleH + 6f
+                + (isGear ? (tierH + 6f) : 0f)
+                + (statParts.Count > 0 ? (statBoxH + 8f) : 0f)
+                + (!string.IsNullOrEmpty(zhDesc) ? (descH + 8f) : 0f)
+                + footH + 10f;
 
             float tx = mouseGui.x + 20f;
             float ty = mouseGui.y - 10f;
             if (tx + tipW > Screen.width - 8f) tx = mouseGui.x - tipW - 14f;
+            if (tx < 8f) tx = 8f;
             if (ty + tipH > Screen.height - 8f) ty = Screen.height - tipH - 8f;
             if (ty < 8f) ty = 8f;
 
@@ -2541,35 +2564,33 @@ namespace RoguelandsQoL
             DrawPixelPanel(new Rect(tx, ty, tipW, tipH), _pxPanelTex);
             DrawRect(new Rect(tx + 4, ty + 3, tipW - 8, 3f), accent);
 
-            float cy = ty + 10f;
-            string prefix = isGear ? "【合成预览】" : "【配方产物】";
-            DrawShadowLabel(new Rect(tx + 10, cy, tipW - 20, 22), prefix + zhName, _headerStyle);
-            cy += 26f;
+            float cy = ty + 12f;
+            DrawShadowLabel(new Rect(tx + 11, cy, innerW, titleH), titleText, _headerStyle);
+            cy += titleH + 6f;
 
             if (isGear)
             {
-                DrawShadowLabel(new Rect(tx + 10, cy, tipW - 20, 18), "品级加成：普通+0 / 精良+3 / 史诗+6 / 传说+9", _titleStyle);
-                cy += 22f;
+                DrawShadowLabel(new Rect(tx + 11, cy, innerW, tierH), tierText, _titleStyle);
+                cy += tierH + 6f;
             }
 
             if (statParts.Count > 0)
             {
-                DrawPixelPanel(new Rect(tx + 8, cy, tipW - 16, 24), _pxPanelHeaderTex);
-                DrawShadowLabel(new Rect(tx + 14, cy, tipW - 28, 24), "基础属性：" + string.Join("  ", statParts.ToArray()), _labelStyle);
-                cy += 28f;
+                DrawPixelPanel(new Rect(tx + 8, cy, tipW - 16, statBoxH), _pxPanelHeaderTex);
+                DrawShadowLabel(new Rect(tx + 15, cy + 6f, tipW - 30, statTextH + 2f), statText, wrapStyle);
+                cy += statBoxH + 8f;
             }
 
             if (!string.IsNullOrEmpty(zhDesc))
             {
-                float dh = tipH - (cy - ty) - 24f;
-                DrawShadowLabel(new Rect(tx + 10, cy, tipW - 20, Mathf.Max(20f, dh)), zhDesc, _labelStyle);
+                DrawShadowLabel(new Rect(tx + 11, cy, innerW, descH + 2f), zhDesc, wrapStyle);
+                cy += descH + 8f;
             }
 
             // Footer status
-            string lockTxt = isLocked ? "状态：未解锁配方" : "状态：已解锁配方";
             GUIStyle footStyle = new GUIStyle(_titleStyle);
             footStyle.normal.textColor = isLocked ? new Color(1.0f, 0.45f, 0.40f, 1f) : new Color(0.40f, 1.0f, 0.55f, 1f);
-            DrawShadowLabel(new Rect(tx + 10, ty + tipH - 22f, tipW - 20, 18), lockTxt, footStyle);
+            DrawShadowLabel(new Rect(tx + 11, ty + tipH - footH - 8f, innerW, footH), lockTxt, footStyle);
         }
 
         // =========================================================================
