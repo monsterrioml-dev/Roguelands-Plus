@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RoguelandsQoL
 {
-    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.2")]
+    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.3")]
     public class RoguelandsQoLPlugin : BaseUnityPlugin
     {
         // ==================== Config Entries ====================
@@ -49,6 +49,7 @@ namespace RoguelandsQoL
         private ConfigEntry<bool> _bossPopupBlockEnabled;
         private ConfigEntry<bool> _quickStorageBarEnabled;
         private ConfigEntry<bool> _charCreateGuideEnabled;
+        private ConfigEntry<bool> _levelUpSummaryEnabled;
 
         // ==================== Reflection Caches ====================
         private static readonly BindingFlags BF = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -86,6 +87,12 @@ namespace RoguelandsQoL
 
         private string _bossBannerText;
         private float _bossBannerTimer;
+        private int _lastPlayerLevel = -1;
+        private readonly int[] _lastBaseStats = new int[6];
+        private readonly int[] _levelUpGains = new int[6];
+        private int _levelUpNewLevel;
+        private float _levelUpCardTimer;
+        private bool _vanillaStatUpHidden;
         private Menuu _cachedMenuu;
         private float _menuuFindTimer;
 
@@ -139,7 +146,7 @@ namespace RoguelandsQoL
 
         private bool _menuOpen;
         private int _menuTab;
-        private Rect _menuRect = new Rect(60f, 60f, 450f, 450f);
+        private Rect _menuRect = new Rect(60f, 60f, 450f, 480f);
         private string _rebindingKey;
         private string _toastText;
         private float _toastTimer;
@@ -279,6 +286,7 @@ namespace RoguelandsQoL
             _bossPopupBlockEnabled = Config.Bind("QoL", "NonBlockingBossAlert", true, "野外刷出Boss时屏蔽阻塞战斗的巨型弹窗，改为顶部不挡操作的警告横幅");
             _quickStorageBarEnabled = Config.Bind("QoL", "QuickStorageAndStack", true, "合成/熔炉界面快捷联动仓库，仓库界面提供「一键存同类入库」按钮");
             _charCreateGuideEnabled = Config.Bind("QoL", "CharCreationStatGuide", true, "创建角色界面显示六维属性与武器倾向中文指南");
+            _levelUpSummaryEnabled = Config.Bind("QoL", "CompactLevelUpSummary", true, "合并升级属性提示为紧凑像素卡片（隐藏右侧散落的 6 个原生弹窗）");
 
             _whiteTex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
             _whiteTex.SetPixel(0, 0, Color.white);
@@ -295,13 +303,14 @@ namespace RoguelandsQoL
             _texBuffer = new Color32[TexW * TexH];
 
             InitHPResources();
-            Logger.LogInfo("Roguelands Plus QoL Suite v1.5.0 (Pixel UI) loaded! Menu=[" + _keyMenu.Value + "], Sort=[" + _keySort.Value + "], Map=[" + _keyToggleMap.Value + "]");
+            Logger.LogInfo("Roguelands Plus QoL Suite v1.5.3 (Pixel UI) loaded! Menu=[" + _keyMenu.Value + "], Sort=[" + _keySort.Value + "], Map=[" + _keyToggleMap.Value + "]");
         }
 
         private void Update()
         {
             if (_toastTimer > 0f) _toastTimer -= Time.deltaTime;
             if (_bossBannerTimer > 0f) _bossBannerTimer -= Time.deltaTime;
+            if (_levelUpCardTimer > 0f) _levelUpCardTimer -= Time.deltaTime;
 
             _gsFindTimer -= Time.deltaTime;
             if (_gsFindTimer <= 0f || _cachedGS == null)
@@ -333,6 +342,8 @@ namespace RoguelandsQoL
             {
                 CheckAndConvertBossPopup();
             }
+
+            UpdateLevelUpSummary();
 
             if (_rebindingKey != null)
             {
@@ -1956,6 +1967,7 @@ namespace RoguelandsQoL
             if (_recipeTooltipEnabled.Value) DrawRecipeHoverTooltip();
             if (_charCreateGuideEnabled.Value) DrawCharCreationStatGuide();
             if (_bossBannerTimer > 0f && !string.IsNullOrEmpty(_bossBannerText)) DrawBossAlertBanner();
+            if (_levelUpSummaryEnabled.Value && _levelUpCardTimer > 0f) DrawLevelUpSummaryCard();
             if (_menuOpen) DrawSettingsMenu();
 
             if (_toastTimer > 0f && !string.IsNullOrEmpty(_toastText))
@@ -2212,6 +2224,7 @@ namespace RoguelandsQoL
                 y = DrawToggleRow(lx, y, cw, "装备品级中文抬头与发光标识 (普通/精良/史诗/传说)", _tierBadgeEnabled, null);
                 y = DrawToggleRow(lx, y, cw, "合成列表悬停显示中文属性预览框", _recipeTooltipEnabled, null);
                 y = DrawToggleRow(lx, y, cw, "野外Boss刷出改为顶部无阻塞警告横幅", _bossPopupBlockEnabled, null);
+                y = DrawToggleRow(lx, y, cw, "升级属性提示合并为紧凑像素卡片", _levelUpSummaryEnabled, v => { SetVanillaStatUpVisible(_cachedGS, !v); });
                 y = DrawToggleRow(lx, y, cw, "合成台联动仓库 & 仓库「一键存同类入库」", _quickStorageBarEnabled, null);
                 y = DrawToggleRow(lx, y, cw, "创建角色界面显示六维属性中文说明", _charCreateGuideEnabled, null);
                 y += 4f;
@@ -2593,6 +2606,148 @@ namespace RoguelandsQoL
 
             _bossBannerText = extracted;
             _bossBannerTimer = 5.0f;
+        }
+
+        private void SetVanillaStatUpVisible(GameScript gs, bool visible)
+        {
+            if (gs == null || gs.statUp == null) return;
+            for (int i = 0; i < gs.statUp.Length; i++)
+            {
+                GameObject go = gs.statUp[i];
+                if (go == null) continue;
+                Renderer[] rends = go.GetComponentsInChildren<Renderer>(true);
+                for (int r = 0; r < rends.Length; r++)
+                {
+                    if (rends[r] != null) rends[r].enabled = visible;
+                }
+            }
+            _vanillaStatUpHidden = !visible;
+        }
+
+        private void UpdateLevelUpSummary()
+        {
+            if (_cachedGS == null)
+            {
+                _lastPlayerLevel = -1;
+                _vanillaStatUpHidden = false;
+                return;
+            }
+
+            if (_levelUpSummaryEnabled.Value && !_vanillaStatUpHidden)
+                SetVanillaStatUpVisible(_cachedGS, false);
+            else if (!_levelUpSummaryEnabled.Value && _vanillaStatUpHidden)
+                SetVanillaStatUpVisible(_cachedGS, true);
+
+            if (!_levelUpSummaryEnabled.Value) return;
+
+            int curLv = GameScript.playerLevel;
+            int[] baseStats = GameScript.playerBaseStat;
+            if (curLv <= 0 || baseStats == null || baseStats.Length < 6) return;
+
+            if (_lastPlayerLevel < 0 || curLv < _lastPlayerLevel)
+            {
+                _lastPlayerLevel = curLv;
+                for (int i = 0; i < 6; i++) _lastBaseStats[i] = baseStats[i];
+                return;
+            }
+
+            if (curLv > _lastPlayerLevel)
+            {
+                if (_levelUpCardTimer <= 0f)
+                {
+                    for (int i = 0; i < 6; i++) _levelUpGains[i] = 0;
+                }
+                _levelUpNewLevel = curLv;
+                _levelUpCardTimer = 4.6f;
+                _lastPlayerLevel = curLv;
+            }
+
+            bool anyGain = false;
+            for (int i = 0; i < 6; i++)
+            {
+                int delta = baseStats[i] - _lastBaseStats[i];
+                if (delta > 0 && _levelUpCardTimer > 0f)
+                {
+                    _levelUpGains[i] += delta;
+                    anyGain = true;
+                }
+                _lastBaseStats[i] = baseStats[i];
+            }
+            if (anyGain) _levelUpCardTimer = Mathf.Max(_levelUpCardTimer, 4.2f);
+        }
+
+        private void DrawLevelUpSummaryCard()
+        {
+            string[] statNames = new string[] { "体力", "力量", "敏捷", "科技", "魔力", "信仰" };
+            Color[] statColors = new Color[]
+            {
+                new Color(1.00f, 0.44f, 0.48f, 1f), // 体力 VIT
+                new Color(0.38f, 0.92f, 0.44f, 1f), // 力量 STR
+                new Color(0.32f, 0.84f, 1.00f, 1f), // 敏捷 DEX
+                new Color(1.00f, 0.68f, 0.30f, 1f), // 科技 TEC
+                new Color(1.00f, 0.90f, 0.38f, 1f), // 魔力 MAG
+                new Color(0.82f, 0.50f, 1.00f, 1f)  // 信仰 FTH
+            };
+
+            var gainedIndices = new List<int>(6);
+            for (int i = 0; i < 6; i++)
+            {
+                if (_levelUpGains[i] > 0) gainedIndices.Add(i);
+            }
+
+            int rows = gainedIndices.Count > 0 ? ((gainedIndices.Count + 1) / 2) : 1;
+            float cw = 216f;
+            float headerH = 26f;
+            float rowH = 22f;
+            float ch = headerH + rows * rowH + 12f;
+
+            // Place neatly right below the minimap when minimap is visible, otherwise top-right
+            bool mapVisible = _mapEnabled.Value && GameScript.inInstance && _rooms.Count > 0;
+            float cx = Screen.width - cw - _mapMarginR.Value;
+            float cy = mapVisible ? (_mapMarginT.Value + 20f + _mapHeight.Value + 18f + 12f) : 64f;
+
+            float alpha = Mathf.Clamp01(_levelUpCardTimer * 1.4f);
+            Color prev = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, alpha);
+
+            DrawPixelPanel(new Rect(cx, cy, cw, ch), _pxPanelTex);
+            DrawPixelPanel(new Rect(cx + 3, cy + 3, cw - 6, headerH), _pxPanelHeaderTex);
+            DrawRect(new Rect(cx + 4, cy + 3, cw - 8, 2.5f), new Color(1.0f, 0.86f, 0.24f, alpha));
+
+            GUIStyle lvTitleStyle = new GUIStyle(_headerStyle);
+            lvTitleStyle.alignment = TextAnchor.MiddleCenter;
+            lvTitleStyle.normal.textColor = new Color(1.0f, 0.92f, 0.36f, 1f);
+            DrawShadowLabel(new Rect(cx + 6, cy + 3, cw - 12, headerH),
+                string.Format("★ 升级！Lv.{0} ★", _levelUpNewLevel), lvTitleStyle);
+
+            float bodyY = cy + headerH + 6f;
+            if (gainedIndices.Count == 0)
+            {
+                GUIStyle subStyle = new GUIStyle(_labelStyle);
+                subStyle.alignment = TextAnchor.MiddleCenter;
+                DrawShadowLabel(new Rect(cx + 8, bodyY, cw - 16, rowH), "生命 / 能量 / 魔力已回复", subStyle);
+            }
+            else
+            {
+                float colW = (cw - 20f) * 0.5f;
+                for (int k = 0; k < gainedIndices.Count; k++)
+                {
+                    int idx = gainedIndices[k];
+                    int col = k % 2;
+                    int row = k / 2;
+                    float sx = cx + 10f + col * colW;
+                    float sy = bodyY + row * rowH;
+
+                    GUIStyle stStyle = new GUIStyle(_headerStyle);
+                    stStyle.fontSize = 12;
+                    stStyle.alignment = TextAnchor.MiddleCenter;
+                    stStyle.normal.textColor = statColors[idx];
+                    DrawShadowLabel(new Rect(sx, sy, colW, rowH),
+                        string.Format("{0} +{1}", statNames[idx], _levelUpGains[idx]), stStyle);
+                }
+            }
+
+            GUI.color = prev;
         }
 
         private void DrawBossAlertBanner()
