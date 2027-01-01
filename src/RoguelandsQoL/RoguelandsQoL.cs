@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RoguelandsQoL
 {
-    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.4.0")]
+    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.0")]
     public class RoguelandsQoLPlugin : BaseUnityPlugin
     {
         // ==================== Config Entries ====================
@@ -96,6 +96,7 @@ namespace RoguelandsQoL
 
         private static Texture2D _emblemBtnTex;
         private static Texture2D _emblemBtnHoverTex;
+        private bool _autoRepairedOnce;
         private GameScript _cachedGS;
         private float _gsFindTimer;
 
@@ -103,15 +104,33 @@ namespace RoguelandsQoL
         private static readonly Dictionary<Type, FieldInfo> FiDyingCache = new Dictionary<Type, FieldInfo>();
         private static readonly Dictionary<Type, FieldInfo> FiDeadCache = new Dictionary<Type, FieldInfo>();
 
-        // ==================== Shared UI & Toast ====================
+        // ==================== Shared Pixel-Art UI & Toast ====================
         private static Texture2D _whiteTex;
+        private static Texture2D _pxPanelTex;
+        private static Texture2D _pxPanelHeaderTex;
+        private static Texture2D _pxPanelAlertTex;
+        private static Texture2D _pxBtnNormalTex;
+        private static Texture2D _pxBtnHoverTex;
+        private static Texture2D _pxBtnActiveTex;
+        private static Texture2D _pxBtnActiveHoverTex;
+        private static Texture2D _pxSliderTrackTex;
+        private static Texture2D _pxSliderThumbTex;
+        private static Texture2D _pxIconSkull;
+        private static Texture2D _pxIconChest;
+        private static Texture2D _pxIconPortal;
+        private static Texture2D _pxIconPlayer;
+        private static Texture2D _pxIconGear;
+
         private static GUIStyle _titleStyle;
         private static GUIStyle _legendStyle;
         private static GUIStyle _labelStyle;
         private static GUIStyle _headerStyle;
         private static GUIStyle _btnStyle;
         private static GUIStyle _btnActiveStyle;
+        private static GUIStyle _sliderTrackStyle;
+        private static GUIStyle _sliderThumbStyle;
         private static GUIStyle _toastStyle;
+        private static GUIStyle _shadowStyle;
 
         private bool _menuOpen;
         private int _menuTab;
@@ -259,6 +278,7 @@ namespace RoguelandsQoL
             _whiteTex.Apply();
             UnityEngine.Object.DontDestroyOnLoad(_whiteTex);
 
+            BuildPixelUITheme();
             BuildEmblemButtonTextures();
 
             _terrainTex = new Texture2D(TexW, TexH, TextureFormat.RGBA32, false);
@@ -268,7 +288,7 @@ namespace RoguelandsQoL
             _texBuffer = new Color32[TexW * TexH];
 
             InitHPResources();
-            Logger.LogInfo("Roguelands QoL Suite v1.1.0 loaded! Menu=[" + _keyMenu.Value + "], Sort=[" + _keySort.Value + "], Map=[" + _keyToggleMap.Value + "]");
+            Logger.LogInfo("Roguelands Plus QoL Suite v1.5.0 (Pixel UI) loaded! Menu=[" + _keyMenu.Value + "], Sort=[" + _keySort.Value + "], Map=[" + _keyToggleMap.Value + "]");
         }
 
         private void Update()
@@ -280,7 +300,16 @@ namespace RoguelandsQoL
             if (_gsFindTimer <= 0f || _cachedGS == null)
             {
                 _gsFindTimer = 1.0f;
-                if (_cachedGS == null) _cachedGS = FindObjectOfType<GameScript>();
+                if (_cachedGS == null)
+                {
+                    _cachedGS = FindObjectOfType<GameScript>();
+                    _autoRepairedOnce = false;
+                }
+                else if (!_autoRepairedOnce)
+                {
+                    _autoRepairedOnce = true;
+                    RepairInvalidEmblems(_cachedGS, true);
+                }
             }
 
             if (_charCreateGuideEnabled.Value)
@@ -786,37 +815,76 @@ namespace RoguelandsQoL
             }
         }
 
-        private void RepairInvalidEmblems(GameScript gs)
+        private void RepairInvalidEmblems(GameScript gs, bool silentIfNone)
         {
             if (gs == null || FiGsInventory == null) return;
             Item[] inv = (Item[])FiGsInventory.GetValue(gs);
-            if (inv == null || inv.Length < 36) return;
+            Item[] stor = FiGsStorage != null ? (Item[])FiGsStorage.GetValue(gs) : null;
 
-            int fixedCount = 0;
-            for (int i = 0; i < 36; i++)
+            int restored = 0;
+            int cleared = 0;
+
+            if (inv != null)
             {
-                Item it = inv[i];
-                if (it == null || it.id <= 136 || it.q <= 0) continue;
-                if (Resources.Load("i/i" + it.id) == null)
+                for (int i = 0; i < Mathf.Min(36, inv.Length); i++)
                 {
-                    int origId = it.id - 100;
-                    if (origId >= 37 && Resources.Load("i/i" + origId) != null)
+                    Item it = inv[i];
+                    if (it == null || it.id <= 0 || it.q <= 0) continue;
+                    if (Resources.Load("i/i" + it.id) == null)
                     {
-                        it.id = origId;
-                        it.q = Mathf.Min(9999, it.q * 10);
-                        fixedCount++;
+                        int origId = it.id - 100;
+                        if (origId > 0 && Resources.Load("i/i" + origId) != null)
+                        {
+                            it.id = origId;
+                            it.q = Mathf.Min(9999, it.q * 10);
+                            restored++;
+                        }
+                        else
+                        {
+                            inv[i] = new Item(0, 0, 0, 0, 0, new int[3], new int[3]);
+                            cleared++;
+                        }
                     }
                 }
             }
-            if (fixedCount > 0 && MiGsRefreshInventory != null)
+
+            if (stor != null)
             {
-                IEnumerator co = MiGsRefreshInventory.Invoke(gs, null) as IEnumerator;
-                if (co != null) gs.StartCoroutine(co);
-                ShowToast("已修复 " + fixedCount + " 格粉色异常物品并还原为原物品！");
+                for (int i = 0; i < stor.Length; i++)
+                {
+                    Item it = stor[i];
+                    if (it == null || it.id <= 0 || it.q <= 0) continue;
+                    if (Resources.Load("i/i" + it.id) == null)
+                    {
+                        int origId = it.id - 100;
+                        if (origId > 0 && Resources.Load("i/i" + origId) != null)
+                        {
+                            it.id = origId;
+                            it.q = Mathf.Min(9999, it.q * 10);
+                            restored++;
+                        }
+                        else
+                        {
+                            stor[i] = new Item(0, 0, 0, 0, 0, new int[3], new int[3]);
+                            cleared++;
+                        }
+                    }
+                }
             }
-            else
+
+            if (restored > 0 || cleared > 0)
             {
-                ShowToast("背包中没有检测到粉色异常物品");
+                if (MiGsRefreshInventory != null)
+                {
+                    IEnumerator co = MiGsRefreshInventory.Invoke(gs, null) as IEnumerator;
+                    if (co != null) gs.StartCoroutine(co);
+                }
+                if (MiGsSaveStorage != null) { try { MiGsSaveStorage.Invoke(gs, null); } catch { } }
+                ShowToast(string.Format("已自动修复 {0} 格雷霆大紫块（还原 {1} 格 / 清理 {2} 格）！", restored + cleared, restored, cleared));
+            }
+            else if (!silentIfNone)
+            {
+                ShowToast("背包与仓库中均未检测到粉色/紫色异常贴图物品");
             }
         }
 
@@ -1555,6 +1623,158 @@ namespace RoguelandsQoL
         // =========================================================================
         // ONGUI: PIXEL RADAR MINIMAP + SETTINGS MENU + TOAST
         // =========================================================================
+        // =========================================================================
+        // PIXEL-ART 9-SLICE UI THEME ENGINE (Matches Roguelands Native Aesthetic)
+        // =========================================================================
+        private static Texture2D Make9SlicePixelBox(int size, Color outline, Color hiBevel, Color loBevel, Color fill, bool cornerCheckers)
+        {
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            Color trans = new Color(0f, 0f, 0f, 0f);
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    bool isCornerCut = (x == 0 || x == size - 1) && (y == 0 || y == size - 1);
+                    if (isCornerCut) { tex.SetPixel(x, y, trans); continue; }
+
+                    bool isOuter = (x == 0 || x == size - 1 || y == 0 || y == size - 1) ||
+                                   ((x == 1 || x == size - 2) && (y == 1 || y == size - 2));
+                    if (isOuter) { tex.SetPixel(x, y, outline); continue; }
+
+                    // Top/Left bright bevel, Bottom/Right dark bevel (Unity tex Y=0 is bottom)
+                    if (y == size - 2 || x == 1) { tex.SetPixel(x, y, hiBevel); continue; }
+                    if (y == 1 || x == size - 2) { tex.SetPixel(x, y, loBevel); continue; }
+
+                    // Signature Roguelands subtle corner checkerboard pixels
+                    if (cornerCheckers && x >= 2 && x <= 4 && y >= size - 5 && y <= size - 3 && ((x + y) % 2 == 0))
+                    {
+                        tex.SetPixel(x, y, Color.Lerp(fill, hiBevel, 0.55f));
+                        continue;
+                    }
+                    tex.SetPixel(x, y, fill);
+                }
+            }
+            tex.Apply(false);
+            UnityEngine.Object.DontDestroyOnLoad(tex);
+            return tex;
+        }
+
+        private static Texture2D MakePixelIcon(string[] rows, Color cPrimary, Color cBright, Color cOutline)
+        {
+            int h = rows.Length, w = rows[0].Length;
+            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            Color trans = new Color(0f, 0f, 0f, 0f);
+            for (int y = 0; y < h; y++)
+            {
+                string row = rows[h - 1 - y];
+                for (int x = 0; x < w; x++)
+                {
+                    char ch = row[x];
+                    Color col = (ch == 'K') ? cOutline : (ch == 'W') ? cBright : (ch == 'P') ? cPrimary : trans;
+                    tex.SetPixel(x, y, col);
+                }
+            }
+            tex.Apply(false);
+            UnityEngine.Object.DontDestroyOnLoad(tex);
+            return tex;
+        }
+
+        private static void BuildPixelUITheme()
+        {
+            Color kBlack = new Color(0.03f, 0.04f, 0.06f, 0.98f);
+            // Main Roguelands dark charcoal panel (matches native Inventory & Emblem Forge boxes!)
+            _pxPanelTex = Make9SlicePixelBox(16, kBlack, new Color(0.32f, 0.36f, 0.44f, 0.98f), new Color(0.08f, 0.09f, 0.13f, 0.98f), new Color(0.13f, 0.15f, 0.19f, 0.96f), true);
+            _pxPanelHeaderTex = Make9SlicePixelBox(12, kBlack, new Color(0.38f, 0.46f, 0.58f, 1f), new Color(0.09f, 0.11f, 0.16f, 1f), new Color(0.17f, 0.20f, 0.27f, 0.98f), false);
+            _pxPanelAlertTex = Make9SlicePixelBox(12, kBlack, new Color(0.96f, 0.34f, 0.28f, 1f), new Color(0.35f, 0.06f, 0.08f, 1f), new Color(0.14f, 0.04f, 0.06f, 0.95f), false);
+
+            // Tactile 9-slice pixel buttons
+            _pxBtnNormalTex = Make9SlicePixelBox(12, kBlack, new Color(0.38f, 0.43f, 0.52f, 1f), new Color(0.10f, 0.12f, 0.16f, 1f), new Color(0.19f, 0.22f, 0.28f, 1f), false);
+            _pxBtnHoverTex = Make9SlicePixelBox(12, kBlack, new Color(0.45f, 0.88f, 1.0f, 1f), new Color(0.12f, 0.32f, 0.45f, 1f), new Color(0.22f, 0.32f, 0.42f, 1f), false);
+            _pxBtnActiveTex = Make9SlicePixelBox(12, kBlack, new Color(0.40f, 0.96f, 0.65f, 1f), new Color(0.08f, 0.34f, 0.22f, 1f), new Color(0.12f, 0.26f, 0.20f, 1f), false);
+            _pxBtnActiveHoverTex = Make9SlicePixelBox(12, kBlack, new Color(0.60f, 1.0f, 0.78f, 1f), new Color(0.12f, 0.44f, 0.28f, 1f), new Color(0.16f, 0.36f, 0.26f, 1f), false);
+
+            // Pixel slider track & thumb
+            _pxSliderTrackTex = Make9SlicePixelBox(10, kBlack, new Color(0.08f, 0.09f, 0.12f, 1f), new Color(0.28f, 0.32f, 0.40f, 1f), new Color(0.09f, 0.11f, 0.15f, 1f), false);
+            _pxSliderThumbTex = Make9SlicePixelBox(10, kBlack, new Color(0.55f, 0.95f, 1.0f, 1f), new Color(0.12f, 0.42f, 0.58f, 1f), new Color(0.24f, 0.72f, 0.92f, 1f), false);
+
+            // Hand-crafted pixel-art radar icons (9x9)
+            _pxIconSkull = MakePixelIcon(new string[] {
+                "..KKKKK..",
+                ".KPPWPPK.",
+                "KPPPPPPPK",
+                "KPKPPPKPK",
+                "KPPPPPPPK",
+                ".KPKPKPK.",
+                "..KKKKK.."
+            }, new Color(1.0f, 0.22f, 0.80f, 1f), new Color(1.0f, 0.82f, 0.96f, 1f), kBlack);
+
+            _pxIconChest = MakePixelIcon(new string[] {
+                ".KKKKKKK.",
+                "KPPPPPPPK",
+                "KKKWWKKKK",
+                "KPPWWPPPK",
+                "KPPPPPPPK",
+                ".KKKKKKK."
+            }, new Color(0.98f, 0.76f, 0.14f, 1f), new Color(1.0f, 0.98f, 0.65f, 1f), kBlack);
+
+            _pxIconPortal = MakePixelIcon(new string[] {
+                "...KKK...",
+                "..KPPPK..",
+                ".KPWWWPK.",
+                "KPWPPPWPK",
+                ".KPWWWPK.",
+                "..KPPPK..",
+                "...KKK..."
+            }, new Color(0.22f, 0.96f, 0.48f, 1f), new Color(0.85f, 1.0f, 0.92f, 1f), kBlack);
+
+            _pxIconPlayer = MakePixelIcon(new string[] {
+                "...KKK...",
+                "..KWWWK..",
+                ".KWWPWWK.",
+                "KWWPPPWWK",
+                ".KWWPWWK.",
+                "..KWWWK..",
+                "...KKK..."
+            }, new Color(0.32f, 0.92f, 1.0f, 1f), Color.white, kBlack);
+
+            _pxIconGear = MakePixelIcon(new string[] {
+                "...KKK...",
+                ".KKPPPKK.",
+                ".KPPWPPK.",
+                "KPPWKWWPK",
+                ".KPPWPPK.",
+                ".KKPPPKK.",
+                "...KKK..."
+            }, new Color(0.45f, 0.86f, 1.0f, 1f), new Color(0.94f, 0.98f, 1.0f, 1f), kBlack);
+        }
+
+        private static void DrawPixelPanel(Rect r, Texture2D tex)
+        {
+            if (tex == null) { DrawRect(r, new Color(0.12f, 0.14f, 0.18f, 0.95f)); return; }
+            GUIStyle s = new GUIStyle();
+            s.normal.background = tex;
+            s.border = new RectOffset(4, 4, 4, 4);
+            GUI.Box(r, GUIContent.none, s);
+        }
+
+        private void DrawShadowLabel(Rect r, string text, GUIStyle style)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            if (_shadowStyle == null) _shadowStyle = new GUIStyle(style);
+            _shadowStyle.fontSize = style.fontSize;
+            _shadowStyle.fontStyle = style.fontStyle;
+            _shadowStyle.alignment = style.alignment;
+            _shadowStyle.wordWrap = style.wordWrap;
+            _shadowStyle.normal.textColor = new Color(0f, 0f, 0f, 0.92f);
+            GUI.Label(new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height), text, _shadowStyle);
+            GUI.Label(r, text, style);
+        }
+
         private void EnsureStyles()
         {
             if (_titleStyle != null) return;
@@ -1562,41 +1782,65 @@ namespace RoguelandsQoL
             _titleStyle = new GUIStyle(GUI.skin.label);
             _titleStyle.fontSize = 11;
             _titleStyle.fontStyle = FontStyle.Bold;
-            _titleStyle.normal.textColor = new Color(0.92f, 0.96f, 1.0f, 0.96f);
+            _titleStyle.normal.textColor = new Color(0.90f, 0.94f, 0.98f, 0.98f);
             _titleStyle.alignment = TextAnchor.MiddleLeft;
 
             _legendStyle = new GUIStyle(GUI.skin.label);
             _legendStyle.fontSize = 10;
             _legendStyle.fontStyle = FontStyle.Bold;
-            _legendStyle.normal.textColor = new Color(0.85f, 0.90f, 0.96f, 0.92f);
+            _legendStyle.normal.textColor = new Color(0.88f, 0.92f, 0.96f, 0.95f);
             _legendStyle.alignment = TextAnchor.MiddleCenter;
 
             _headerStyle = new GUIStyle(GUI.skin.label);
-            _headerStyle.fontSize = 15;
+            _headerStyle.fontSize = 14;
             _headerStyle.fontStyle = FontStyle.Bold;
-            _headerStyle.normal.textColor = new Color(0.55f, 0.88f, 1.0f, 1.0f);
+            _headerStyle.normal.textColor = new Color(0.98f, 0.84f, 0.34f, 1.0f); // Roguelands signature gold
             _headerStyle.alignment = TextAnchor.MiddleLeft;
 
             _labelStyle = new GUIStyle(GUI.skin.label);
-            _labelStyle.fontSize = 13;
+            _labelStyle.fontSize = 12;
+            _labelStyle.fontStyle = FontStyle.Bold;
+            _labelStyle.wordWrap = true;
             _labelStyle.normal.textColor = new Color(0.92f, 0.95f, 0.98f, 1.0f);
             _labelStyle.alignment = TextAnchor.MiddleLeft;
 
             _btnStyle = new GUIStyle(GUI.skin.button);
             _btnStyle.fontSize = 12;
             _btnStyle.fontStyle = FontStyle.Bold;
-            _btnStyle.normal.textColor = new Color(0.88f, 0.92f, 0.96f, 1f);
+            _btnStyle.normal.background = _pxBtnNormalTex;
+            _btnStyle.hover.background = _pxBtnHoverTex;
+            _btnStyle.active.background = _pxBtnHoverTex;
+            _btnStyle.normal.textColor = new Color(0.90f, 0.94f, 0.98f, 1f);
+            _btnStyle.hover.textColor = Color.white;
+            _btnStyle.active.textColor = Color.white;
+            _btnStyle.border = new RectOffset(4, 4, 4, 4);
+            _btnStyle.padding = new RectOffset(6, 6, 3, 3);
 
-            _btnActiveStyle = new GUIStyle(GUI.skin.button);
-            _btnActiveStyle.fontSize = 12;
-            _btnActiveStyle.fontStyle = FontStyle.Bold;
-            _btnActiveStyle.normal.textColor = new Color(0.35f, 1.0f, 0.65f, 1f);
+            _btnActiveStyle = new GUIStyle(_btnStyle);
+            _btnActiveStyle.normal.background = _pxBtnActiveTex;
+            _btnActiveStyle.hover.background = _pxBtnActiveHoverTex;
+            _btnActiveStyle.active.background = _pxBtnActiveHoverTex;
+            _btnActiveStyle.normal.textColor = new Color(0.55f, 1.0f, 0.75f, 1f);
+            _btnActiveStyle.hover.textColor = Color.white;
+
+            _sliderTrackStyle = new GUIStyle(GUI.skin.horizontalSlider);
+            _sliderTrackStyle.normal.background = _pxSliderTrackTex;
+            _sliderTrackStyle.border = new RectOffset(3, 3, 3, 3);
+            _sliderTrackStyle.fixedHeight = 12f;
+
+            _sliderThumbStyle = new GUIStyle(GUI.skin.horizontalSliderThumb);
+            _sliderThumbStyle.normal.background = _pxSliderThumbTex;
+            _sliderThumbStyle.hover.background = _pxSliderThumbTex;
+            _sliderThumbStyle.active.background = _pxSliderThumbTex;
+            _sliderThumbStyle.border = new RectOffset(2, 2, 2, 2);
+            _sliderThumbStyle.fixedWidth = 12f;
+            _sliderThumbStyle.fixedHeight = 16f;
 
             _toastStyle = new GUIStyle(GUI.skin.label);
-            _toastStyle.fontSize = 14;
+            _toastStyle.fontSize = 13;
             _toastStyle.fontStyle = FontStyle.Bold;
             _toastStyle.alignment = TextAnchor.MiddleCenter;
-            _toastStyle.normal.textColor = new Color(1.0f, 0.96f, 0.72f, 1.0f);
+            _toastStyle.normal.textColor = new Color(1.0f, 0.92f, 0.45f, 1.0f);
         }
 
         private void OnGUI()
@@ -1615,12 +1859,13 @@ namespace RoguelandsQoL
 
             if (_toastTimer > 0f && !string.IsNullOrEmpty(_toastText))
             {
-                float tw = 340f, th = 30f;
-                float tx = (Screen.width - tw) * 0.5f, ty = 22f;
-                float alpha = Mathf.Clamp01(_toastTimer * 1.5f);
-                DrawRect(new Rect(tx, ty, tw, th), new Color(0.05f, 0.08f, 0.14f, 0.88f * alpha));
-                DrawRect(new Rect(tx, ty + th - 2f, tw, 2f), new Color(0.35f, 0.85f, 1.0f, 0.9f * alpha));
-                GUI.Label(new Rect(tx, ty, tw, th), _toastText, _toastStyle);
+                float tw = 360f, th = 32f;
+                float tx = (Screen.width - tw) * 0.5f, ty = 20f;
+                Color prev = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, Mathf.Clamp01(_toastTimer * 1.5f));
+                DrawPixelPanel(new Rect(tx, ty, tw, th), _pxPanelHeaderTex);
+                DrawShadowLabel(new Rect(tx + 8, ty, tw - 16, th), _toastText, _toastStyle);
+                GUI.color = prev;
             }
         }
 
@@ -1716,11 +1961,13 @@ namespace RoguelandsQoL
                         DrawDot(mx, my, 2.5f + pulse * 0.8f, new Color(0.85f, 0.98f, 1.0f, 0.85f));
                         break;
                     case MarkerType.Chest:
-                        DrawOutlinedDot(mx, my, 4.5f, new Color(1.0f, 0.80f, 0.16f, 1f));
+                        if (_pxIconChest != null) GUI.DrawTexture(new Rect(mx - 4.5f, my - 3.5f, 9f, 7f), _pxIconChest, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 4.5f, new Color(1.0f, 0.80f, 0.16f, 1f));
                         break;
                     case MarkerType.ChestGold:
-                        if (_mapDynamicFX.Value) DrawRing(mx, my, 6f + pulse * 3f, new Color(1.0f, 0.90f, 0.25f, 0.55f));
-                        DrawOutlinedDot(mx, my, 5.5f, new Color(1.0f, 0.94f, 0.30f, 1f));
+                        if (_mapDynamicFX.Value) DrawRing(mx, my, 8f + pulse * 3f, new Color(1.0f, 0.90f, 0.25f, 0.65f));
+                        if (_pxIconChest != null) GUI.DrawTexture(new Rect(mx - 5.5f, my - 4.5f, 11f, 9f), _pxIconChest, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 5.5f, new Color(1.0f, 0.94f, 0.30f, 1f));
                         break;
                     case MarkerType.NPC:
                         DrawOutlinedDot(mx, my, 5.0f, new Color(0.38f, 1.0f, 0.82f, 1f));
@@ -1736,21 +1983,23 @@ namespace RoguelandsQoL
                         DrawOutlinedDot(mx, my, 4.0f, new Color(0.28f, 0.62f, 1.0f, 1f));
                         break;
                     case MarkerType.Boss:
-                        if (_mapDynamicFX.Value) DrawRing(mx, my, 8f + wave * 12f, new Color(1.0f, 0.18f, 0.78f, (1f - wave) * 0.90f));
-                        DrawOutlinedDot(mx, my, 6.5f + pulse * 1.2f, new Color(1.0f, 0.22f, 0.82f, 1f));
+                        if (_mapDynamicFX.Value) DrawRing(mx, my, 10f + wave * 12f, new Color(1.0f, 0.18f, 0.78f, (1f - wave) * 0.90f));
+                        if (_pxIconSkull != null) GUI.DrawTexture(new Rect(mx - 6f, my - 5f, 12f, 10f), _pxIconSkull, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 6.5f + pulse * 1.2f, new Color(1.0f, 0.22f, 0.82f, 1f));
                         break;
                     case MarkerType.PortalStart:
                         if (_mapDynamicFX.Value) DrawRing(mx, my, 7f + pulse * 3f, new Color(0.25f, 0.85f, 1.0f, 0.65f));
                         DrawOutlinedDot(mx, my, 5.5f, new Color(0.30f, 0.90f, 1.0f, 1f));
                         break;
                     case MarkerType.PortalEnd:
-                        if (_mapDynamicFX.Value) DrawRing(mx, my, 8f + wave * 10f, new Color(0.25f, 1.0f, 0.45f, (1f - wave) * 0.9f));
-                        DrawOutlinedDot(mx, my, 6.5f, new Color(0.25f, 1.0f, 0.45f, 1f));
+                        if (_mapDynamicFX.Value) DrawRing(mx, my, 9f + wave * 10f, new Color(0.25f, 1.0f, 0.45f, (1f - wave) * 0.9f));
+                        if (_pxIconPortal != null) GUI.DrawTexture(new Rect(mx - 5.5f, my - 5.5f, 11f, 11f), _pxIconPortal, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 6.5f, new Color(0.25f, 1.0f, 0.45f, 1f));
                         break;
                 }
             }
 
-            // Draw Player beacon on top
+            // Draw Player pixel beacon on top
             if (_hasPlayer)
             {
                 float tx = texOffX + (_playerPos.x - _minX) * texScale;
@@ -1760,8 +2009,9 @@ namespace RoguelandsQoL
                 if (px >= x + 2 && px <= x + w - 2 && py >= y + headerH + 2 && py <= y + headerH + h - 2)
                 {
                     if (_mapDynamicFX.Value)
-                        DrawRing(px, py, 7f + wave * 9f, new Color(0.55f, 0.96f, 1.0f, (1f - wave) * 0.85f));
-                    DrawOutlinedDot(px, py, 5.5f, Color.white);
+                        DrawRing(px, py, 8f + wave * 9f, new Color(0.55f, 0.96f, 1.0f, (1f - wave) * 0.85f));
+                    if (_pxIconPlayer != null) GUI.DrawTexture(new Rect(px - 5f, py - 5f, 10f, 10f), _pxIconPlayer, ScaleMode.StretchToFill, true);
+                    else DrawOutlinedDot(px, py, 5.5f, Color.white);
                 }
             }
 
@@ -1790,19 +2040,21 @@ namespace RoguelandsQoL
         // =========================================================================
         private void DrawSettingsMenu()
         {
-            _menuRect = GUI.Window(94821, _menuRect, DrawSettingsWindowInner, "");
+            _menuRect = GUI.Window(94821, _menuRect, DrawSettingsWindowInner, GUIContent.none, GUIStyle.none);
         }
 
         private void DrawSettingsWindowInner(int winId)
         {
             float w = _menuRect.width, h = _menuRect.height;
 
-            DrawRect(new Rect(0, 0, w, h), new Color(0.06f, 0.09f, 0.14f, 0.96f));
-            DrawRect(new Rect(0, 0, w, 34), new Color(0.09f, 0.15f, 0.24f, 1.0f));
-            DrawRect(new Rect(0, 34, w, 2), new Color(0.30f, 0.68f, 0.95f, 0.85f));
+            // Roguelands-native stepped-corner 9-slice pixel panel!
+            DrawPixelPanel(new Rect(0, 0, w, h), _pxPanelTex);
+            DrawPixelPanel(new Rect(4, 4, w - 8, 32), _pxPanelHeaderTex);
 
-            GUI.Label(new Rect(14, 4, w - 70, 26), "Roguelands Plus 增强合集设置 v1.4", _headerStyle);
-            if (GUI.Button(new Rect(w - 58, 5, 48, 24), "关闭", _btnStyle)) { _menuOpen = false; _rebindingKey = null; }
+            if (_pxIconGear != null)
+                GUI.DrawTexture(new Rect(12, 11, 18, 18), _pxIconGear, ScaleMode.StretchToFill, true);
+            DrawShadowLabel(new Rect(36, 6, w - 100, 26), "ROGUELANDS PLUS 像素设置面板 v1.5", _headerStyle);
+            if (GUI.Button(new Rect(w - 60, 8, 48, 24), "关闭", _btnStyle)) { _menuOpen = false; _rebindingKey = null; }
 
             string[] tabs = new string[] { "快捷键", "怪物血条", "地形雷达图", "背包/仓库整理" };
             float tabW = (w - 24f) / tabs.Length;
@@ -1881,8 +2133,8 @@ namespace RoguelandsQoL
                 if (GUI.Button(new Rect(lx + (cw + 10f) * 0.5f, y, (cw - 10f) * 0.5f, 30), "立即整理仓库", _btnActiveStyle))
                     SortStorage(FindObjectOfType<GameScript>());
                 y += 36f;
-                if (GUI.Button(new Rect(lx, y, cw, 26), "修复粉色异常物品 (还原之前误熔铸的格子)", _btnStyle))
-                    RepairInvalidEmblems(FindObjectOfType<GameScript>());
+                if (GUI.Button(new Rect(lx, y, cw, 26), "修复粉色/紫色异常物品 (还原之前误熔铸的格子)", _btnStyle))
+                    RepairInvalidEmblems(FindObjectOfType<GameScript>(), false);
             }
 
             GUI.Label(new Rect(14, h - 22, w - 28, 18), "所有修改自动保存到 BepInEx/config/com.antigravity.roguelands.qol.cfg", _titleStyle);
@@ -1903,8 +2155,8 @@ namespace RoguelandsQoL
 
         private float DrawSliderRow(float x, float y, float w, string label, ConfigEntry<float> entry, float min, float max, string fmt)
         {
-            GUI.Label(new Rect(x, y, 165, 22), label + ": " + entry.Value.ToString(fmt), _labelStyle);
-            float nv = GUI.HorizontalSlider(new Rect(x + 170, y + 6, w - 170, 16), entry.Value, min, max);
+            DrawShadowLabel(new Rect(x, y, 165, 22), label + ": " + entry.Value.ToString(fmt), _labelStyle);
+            float nv = GUI.HorizontalSlider(new Rect(x + 170, y + 5, w - 170, 16), entry.Value, min, max, _sliderTrackStyle, _sliderThumbStyle);
             if (Mathf.Abs(nv - entry.Value) > 0.001f) entry.Value = nv;
             return y + 26f;
         }
@@ -2176,40 +2428,38 @@ namespace RoguelandsQoL
             if (ty < 8f) ty = 8f;
 
             Color accent = isGear ? new Color(0.35f, 0.85f, 1.0f, 1f) : new Color(0.55f, 0.90f, 0.45f, 1f);
-            DrawRect(new Rect(tx - 2, ty - 2, tipW + 4, tipH + 4), new Color(0.02f, 0.03f, 0.05f, 0.96f));
-            DrawRect(new Rect(tx - 1, ty - 1, tipW + 2, tipH + 2), accent);
-            DrawRect(new Rect(tx, ty, tipW, tipH), new Color(0.06f, 0.09f, 0.14f, 0.96f));
-            DrawRect(new Rect(tx, ty, tipW, 3f), accent);
+            DrawPixelPanel(new Rect(tx, ty, tipW, tipH), _pxPanelTex);
+            DrawRect(new Rect(tx + 4, ty + 3, tipW - 8, 3f), accent);
 
-            float cy = ty + 8f;
+            float cy = ty + 10f;
             string prefix = isGear ? "【合成预览】" : "【配方产物】";
-            GUI.Label(new Rect(tx + 10, cy, tipW - 20, 22), prefix + zhName, _headerStyle);
+            DrawShadowLabel(new Rect(tx + 10, cy, tipW - 20, 22), prefix + zhName, _headerStyle);
             cy += 26f;
 
             if (isGear)
             {
-                GUI.Label(new Rect(tx + 10, cy, tipW - 20, 18), "品级加成：普通+0 / 精良+3 / 史诗+6 / 传说+9", _titleStyle);
+                DrawShadowLabel(new Rect(tx + 10, cy, tipW - 20, 18), "品级加成：普通+0 / 精良+3 / 史诗+6 / 传说+9", _titleStyle);
                 cy += 22f;
             }
 
             if (statParts.Count > 0)
             {
-                DrawRect(new Rect(tx + 8, cy, tipW - 16, 22), new Color(0.10f, 0.16f, 0.24f, 0.9f));
-                GUI.Label(new Rect(tx + 12, cy, tipW - 24, 22), "基础属性：" + string.Join("  ", statParts.ToArray()), _labelStyle);
+                DrawPixelPanel(new Rect(tx + 8, cy, tipW - 16, 24), _pxPanelHeaderTex);
+                DrawShadowLabel(new Rect(tx + 14, cy, tipW - 28, 24), "基础属性：" + string.Join("  ", statParts.ToArray()), _labelStyle);
                 cy += 28f;
             }
 
             if (!string.IsNullOrEmpty(zhDesc))
             {
                 float dh = tipH - (cy - ty) - 24f;
-                GUI.Label(new Rect(tx + 10, cy, tipW - 20, Mathf.Max(20f, dh)), zhDesc, _labelStyle);
+                DrawShadowLabel(new Rect(tx + 10, cy, tipW - 20, Mathf.Max(20f, dh)), zhDesc, _labelStyle);
             }
 
             // Footer status
             string lockTxt = isLocked ? "状态：未解锁配方" : "状态：已解锁配方";
             GUIStyle footStyle = new GUIStyle(_titleStyle);
             footStyle.normal.textColor = isLocked ? new Color(1.0f, 0.45f, 0.40f, 1f) : new Color(0.40f, 1.0f, 0.55f, 1f);
-            GUI.Label(new Rect(tx + 10, ty + tipH - 22f, tipW - 20, 18), lockTxt, footStyle);
+            DrawShadowLabel(new Rect(tx + 10, ty + tipH - 22f, tipW - 20, 18), lockTxt, footStyle);
         }
 
         // =========================================================================
@@ -2261,16 +2511,21 @@ namespace RoguelandsQoL
         private void DrawBossAlertBanner()
         {
             float alpha = Mathf.Clamp01(_bossBannerTimer * 1.2f);
-            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8f);
             float bw = Mathf.Min(Screen.width - 40f, 640f);
-            float bh = 40f;
+            float bh = 42f;
             float bx = (Screen.width - bw) * 0.5f;
-            float by = 60f;
+            float by = 58f;
 
-            Color borderCol = Color.Lerp(new Color(0.95f, 0.18f, 0.25f, alpha), new Color(1.0f, 0.78f, 0.20f, alpha), pulse);
-            DrawRect(new Rect(bx - 3, by - 3, bw + 6, bh + 6), borderCol);
-            DrawRect(new Rect(bx, by, bw, bh), new Color(0.10f, 0.03f, 0.05f, 0.92f * alpha));
-            GUI.Label(new Rect(bx + 12, by, bw - 24, bh), _bossBannerText, _toastStyle);
+            Color prev = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, alpha);
+            DrawPixelPanel(new Rect(bx, by, bw, bh), _pxPanelAlertTex);
+            if (_pxIconSkull != null)
+            {
+                GUI.DrawTexture(new Rect(bx + 12, by + 11, 20, 18), _pxIconSkull, ScaleMode.StretchToFill, true);
+                GUI.DrawTexture(new Rect(bx + bw - 32, by + 11, 20, 18), _pxIconSkull, ScaleMode.StretchToFill, true);
+            }
+            DrawShadowLabel(new Rect(bx + 36, by, bw - 72, bh), _bossBannerText, _toastStyle);
+            GUI.color = prev;
         }
 
         private void DrawQuickStorageBar()
@@ -2283,35 +2538,24 @@ namespace RoguelandsQoL
 
             if (!storageOpen && !craftOpen) return;
 
-            float bw = 134f, bh = 28f;
+            float bw = 142f, bh = 28f;
             float x = Screen.width - bw - 18f;
             float y = Screen.height - bh - 56f;
 
             if (storageOpen)
             {
-                // Quick Stack + Sort bar when Storage is open
-                DrawRect(new Rect(x - 4, y - 38, bw + 8, 72), new Color(0.04f, 0.07f, 0.12f, 0.90f));
-                DrawRect(new Rect(x - 4, y - 38, bw + 8, 2), new Color(0.35f, 0.85f, 1.0f, 0.85f));
+                DrawPixelPanel(new Rect(x - 6, y - 40, bw + 12, 76), _pxPanelTex);
                 if (GUI.Button(new Rect(x, y - 32, bw, bh), "一键存同类入库", _btnActiveStyle))
-                {
                     QuickStackToStorage(_cachedGS);
-                }
                 if (GUI.Button(new Rect(x, y, bw, bh), "整理当前仓库页", _btnStyle))
-                {
                     SortStorage(_cachedGS);
-                }
             }
             else if (craftOpen)
             {
-                // Direct bridge from Craft / Alchemy / Emblem Forge to Ship Storage!
-                DrawRect(new Rect(x - 4, y - 4, bw + 8, bh + 8), new Color(0.04f, 0.07f, 0.12f, 0.90f));
-                DrawRect(new Rect(x - 4, y - 4, bw + 8, 2), new Color(0.35f, 0.85f, 1.0f, 0.85f));
+                DrawPixelPanel(new Rect(x - 6, y - 6, bw + 12, bh + 12), _pxPanelTex);
                 if (GUI.Button(new Rect(x, y, bw, bh), "联动打开飞船仓库", _btnActiveStyle))
                 {
-                    if (MiGsStorage != null)
-                    {
-                        try { MiGsStorage.Invoke(_cachedGS, null); } catch { }
-                    }
+                    if (MiGsStorage != null) { try { MiGsStorage.Invoke(_cachedGS, null); } catch { } }
                 }
             }
         }
@@ -2407,18 +2651,15 @@ namespace RoguelandsQoL
             if (_cachedMenuu == null || _cachedMenuu.menuCreateCharacter == null || !_cachedMenuu.menuCreateCharacter.activeInHierarchy)
                 return;
 
-            float pw = 290f, ph = 205f;
+            float pw = 300f, ph = 212f;
             float px = Screen.width - pw - 16f;
             float py = Screen.height - ph - 16f;
 
-            DrawRect(new Rect(px - 2, py - 2, pw + 4, ph + 4), new Color(0.02f, 0.03f, 0.05f, 0.95f));
-            DrawRect(new Rect(px - 1, py - 1, pw + 2, ph + 2), new Color(0.35f, 0.80f, 1.0f, 0.85f));
-            DrawRect(new Rect(px, py, pw, ph), new Color(0.06f, 0.09f, 0.14f, 0.94f));
-            DrawRect(new Rect(px, py, pw, 26f), new Color(0.09f, 0.15f, 0.24f, 1.0f));
+            DrawPixelPanel(new Rect(px, py, pw, ph), _pxPanelTex);
+            DrawPixelPanel(new Rect(px + 4, py + 4, pw - 8, 26), _pxPanelHeaderTex);
+            DrawShadowLabel(new Rect(px + 12, py + 5, pw - 24, 24), "六维属性与武器倾向指南", _headerStyle);
 
-            GUI.Label(new Rect(px + 10, py + 2, pw - 20, 22), "六维属性与武器倾向指南", _headerStyle);
-
-            float y = py + 32f;
+            float y = py + 36f;
             string[] lines = new string[]
             {
                 "体力 (VIT)：提升最大生命值与生存力",
@@ -2427,11 +2668,11 @@ namespace RoguelandsQoL
                 "科技 (TEC)：提升科技武器/炮台/无人机伤害",
                 "魔力 (MAG)：提升法杖/护手伤害与魔力上限",
                 "信仰 (FTH)：提升治疗/护盾强度与辅助时长",
-                "提示：按 F6 可随时打开 Plus 功能设置菜单"
+                "提示：按 F6 可随时打开 Plus 像素设置菜单"
             };
             for (int i = 0; i < lines.Length; i++)
             {
-                GUI.Label(new Rect(px + 10, y, pw - 20, 22), lines[i], i == lines.Length - 1 ? _titleStyle : _labelStyle);
+                DrawShadowLabel(new Rect(px + 12, y, pw - 24, 22), lines[i], i == lines.Length - 1 ? _titleStyle : _labelStyle);
                 y += 24f;
             }
         }
