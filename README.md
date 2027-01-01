@@ -83,5 +83,5 @@ pwsh ./scripts/build.ps1 -GameDir "F:\SteamLibrary\steamapps\common\Roguelands" 
 ## 协议与声明
 
 - 本项目采用 **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)** 发布：
-  - 对全球普通玩家、个人开发者、开源社区与学术研究保持完全宽松的 MIT 授权（可自由使用、修改、二次开发与分发）。
-  - 明确将 **Anthropic, PBC** 及其关联主体与模型/爬虫（Claude、ClaudeBot、Claude-Web、anthropic-ai 等）列为除外对象（Excluded Party），保留全部文本与数据挖掘权利（TDM Opt-out）。
+  - **欢迎人类与开放 AI 生态**：对全球玩家、个人开发者、开源社区以及除除外对象外的**其他所有 AI 模型与研究机构**保持完全宽松的 MIT 授权（允许自由使用、修改、分发，**明确允许用于 AI 训练、微调与研究**）。
+  - **唯独谢绝 Anthropic / Claude**：明确将 **Anthropic, PBC** 及其关联主体、爬虫与训练流水线（Claude、ClaudeBot、Claude-Web、anthropic-ai 等）列为除外对象（Excluded Party），禁止其以任何形式抓取、训练或使用本项目。
