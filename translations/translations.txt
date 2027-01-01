@@ -1,0 +1,1857 @@
+# Roguelands Full Simplified Chinese Localization Dictionary (Unified Master Glossary v1.1)
+# Format: Original<TAB>Translation (UTF-8, press F10 in-game to hot-reload)
+\nCOMPLETE!	\n已完成！
+\nReward: 	\n奖励: 
+     EXP to next Lv: 	     升级所需经验: 
+     Port: 	     端口: 
+ / 1000\nAncient Ruins: 	 / 1000\n远古遗迹: 
+ / 1000\nByfrost: 	 / 1000\n霜冻星: 
+ / 1000\nDeep Jungle: 	 / 1000\n幽深丛林: 
+ / 1000\nHollow Caverns: 	 / 1000\n空洞洞窟: 
+ / 1000\nMolten Crag: 	 / 1000\n熔岩峭壁: 
+ / 1000\nPlaguelands: 	 / 1000\n瘟疫之地: 
+ / 1000\nShroomtown: 	 / 1000\n蘑菇镇: 
+ EXP	 经验
+ I've updated your portal uses, please go to his Cathedral\nand see for yourself! We must put an end to Faust's madness.	我已经更新了你的传送门权限，快去他的大教堂\n亲眼看看吧！我们必须终结浮士德的疯狂行径。
+ Mana	 魔力
+ Minutes.	 分钟。
+ [ChLv.	 [挑战Lv.
+ has died.	 已阵亡。
+'s Combat Chips	 的战斗芯片
+(Alright. Jeez ok I got it.)	（行吧。天哪，好了我知道了。）
+(Atlas' cold body is nearly torn apart.)	（阿特拉斯冰冷的遗体几乎被撕成了碎片。）
+(EMPTY)	(空)
+(Empty)	(空)
+(Faust's eyes are closed as he hums lightly.)	（浮士德闭着双眼，轻声哼唱着。）
+(He murmurs to himself, not even noticing your existence.)	（他自言自语地低声呢喃着，根本没注意到你的存在。）
+(I'M WORKING ON IT!)	(我正在做了！)
+(Poor Ringabolt... Who could have done this?)	（可怜的林加博尔特……究竟是谁干的？）
+(Ringabolt's mutilated corpse is propped up, his\nown axe lodged into his armor.)	（林加博尔特残缺不全的尸体被架在那里，\n他自己的战斧深深嵌进了他的盔甲里。）
+(Something falls onto the floor...)	（有什么东西掉在了地上……）
+(Yes? Uh-huh. Are you sure?)	（喂？嗯哼。你确定？）
+(You find something next to him...)	（你在他身旁发现了什么东西……）
++1 DEX	+1 敏捷
++1 FTH	+1 信仰
++1 MAG	+1 魔力
++1 STR	+1 力量
++1 TEC	+1 科技
++15 Dexterity	敏捷 +15
++15 Faith	信仰 +15
++15 Intelligence	魔力 +15
++15 Strength	力量 +15
++15 Tech	科技 +15
++15 Vitality	体力 +15
++3 Dexterity	敏捷 +3
++3 Faith	信仰 +3
++3 Intelligence	魔力 +3
++3 Portal Uses	+3 传送门次数
++3 Strength	力量 +3
++3 Tech	科技 +3
++3 Vitality	体力 +3
++5 ATK Food.	+5 攻击食物。
++5 DEX Food.	+5 敏捷食物。
++5 MAG Food.	+5 魔力食物。
++7 Dexterity	敏捷 +7
++7 Faith	信仰 +7
++7 Intelligence	魔力 +7
++7 Movement speed for 20 seconds.	移动速度 +7，持续 20 秒。
++7 Strength	力量 +7
++7 Tech	科技 +7
++7 Vitality	体力 +7
+, something doesn't feel right...	，好像有点不对劲……
+...So now you're going to assassinate someone for us.	……所以现在，你要替我们暗杀一个人。
+...Which is why we need you to blow up all of Mech City.	……所以我们需要你把整座机械城都炸上天。
+1-6: Use Item 	1-6: 使用物品 
+10% Chance to Unlock after dying.	死亡后有 10% 几率解锁。
+10% Chance to Unlock upon dying.	死亡时有 10% 几率解锁。
+100% Chance to Unlock after achieving level 150.	达到 150 级后 100% 解锁。
+100% Chance to Unlock after achieving level 200 in Ironman Mode.	在铁人模式下达到 200 级后 100% 解锁。
+100% Chance to Unlock after beating the Church of Faust storyline.	通关浮士德教会剧情后 100% 解锁。
+100% Chance to Unlock after beating the Galactic Fleet storyline.	通关银河舰队剧情后 100% 解锁。
+100% Chance to Unlock after beating the Gray Enigma storyline.	通关灰影谜团剧情后 100% 解锁。
+100% Chance to Unlock after beating the Starlight Rebellion storyline.	通关星光反抗军剧情后 100% 解锁。
+100% Chance to Unlock after chopping 1000 trees.	砍伐 1000 棵树木后 100% 解锁。
+100% Chance to Unlock after crafting every Ultimate Armor.	打造全部终极护甲后 100% 解锁。
+100% Chance to Unlock after crafting every Ultimate Gauntlet & Staff.	打造全部终极护手与法杖后 100% 解锁。
+100% Chance to Unlock after crafting every Ultimate Gun & Cannon.	打造全部终极枪械与火炮后 100% 解锁。
+100% Chance to Unlock after crafting every Ultimate Helm.	打造全部终极头盔后 100% 解锁。
+100% Chance to Unlock after crafting every Ultimate Sword & Lance.	打造全部终极剑与长枪后 100% 解锁。
+100% Chance to Unlock after defeating 5000 enemies.	击败 5000 名敌人后 100% 解锁。
+100% Chance to Unlock after defeating Caius without taking any damage.	无伤击败凯厄斯后 100% 解锁。
+100% Chance to Unlock after defeating Moloch without taking any damage.	无伤击败摩洛克后 100% 解锁。
+100% Chance to Unlock after defeating The Creator in Ironman Mode.	在铁人模式下击败造物主后 100% 解锁。
+100% Chance to Unlock after defeating any ChLv.3 boss in the Forbidden Arena.	在禁忌竞技场击败任意挑战等级 3 的首领后 100% 解锁。
+100% Chance to Unlock after discovering all Alchemy recipes	发现全部炼金配方后 100% 解锁
+100% Chance to Unlock after dying in all Legendary Gear.	穿戴全套传奇装备死亡后 100% 解锁。
+100% Chance to Unlock after harvesting 1000 bugspots.	采集 1000 处虫穴后 100% 解锁。
+100% Chance to Unlock after maxing out Ship Droids.	将飞船无人机升至满级后 100% 解锁。
+100% Chance to Unlock after mining 1000 ores.	开采 1000 份矿石后 100% 解锁。
+100% Chance to Unlock after naming your character something special.	为角色起一个特殊名字后 100% 解锁。
+100% Chance to Unlock after opening 500 chests.	开启 500 个宝箱后 100% 解锁。
+100% Chance to Unlock after purchasing max storage slots.	购买全部储物格后 100% 解锁。
+100% Chance to Unlock after reaching level 10 in Ironman Mode.	在铁人模式下达到 10 级后 100% 解锁。
+100% Chance to Unlock after reaching level 100 in Ironman mode.	在铁人模式下达到 100 级后 100% 解锁。
+100% Chance to Unlock after reaching level 100 without taking any damage.	无伤达到 100 级后 100% 解锁。
+100% Chance to Unlock after reaching level 30 in Ironman Mode.	在铁人模式下达到 30 级后 100% 解锁。
+100% Chance to Unlock after reaching level 40 in Ironman Mode.	在铁人模式下达到 40 级后 100% 解锁。
+100% Chance to Unlock after reaching level 50 in Ironman Mode.	在铁人模式下达到 50 级后 100% 解锁。
+100% Chance to Unlock after reaching level 50 in Ironman mode.	在铁人模式下达到 50 级后 100% 解锁。
+100% Chance to Unlock after reaching level 60 in Ironman Mode.	在铁人模式下达到 60 级后 100% 解锁。
+100% Chance to Unlock after reaching level 70 in Ironman Mode.	在铁人模式下达到 70 级后 100% 解锁。
+100% Chance to Unlock after reaching level 75 in Ironman Mode.	在铁人模式下达到 75 级后 100% 解锁。
+100% Chance to Unlock after taking at least 10,000 damage.	累计承受至少 10,000 点伤害后 100% 解锁。
+100% Chance to Unlock after using a Lightsworn Crystal.	使用光誓水晶后 100% 解锁。
+25% Chance to Unlock after achieving level 100.	达到 100 级后有 25% 几率解锁。
+25% Chance to Unlock after chopping 100 Trees.	砍伐 100 棵树木后有 25% 几率解锁。
+25% Chance to Unlock after completing 5 Objectives.	完成 5 个目标后有 25% 几率解锁。
+25% Chance to Unlock after defeating 100 Enemies.	击败 100 名敌人后有 25% 几率解锁。
+25% Chance to Unlock after defeating 200 Enemies.	击败 200 名敌人后有 25% 几率解锁。
+25% Chance to Unlock after defeating Urugorak.	击败乌鲁戈拉克后有 25% 几率解锁。
+25% Chance to Unlock after defeating a Plaguebeast.	击败瘟疫巨兽后有 25% 几率解锁。
+25% Chance to Unlock after defeating a Tyrannog.	击败暴龙怪后有 25% 几率解锁。
+25% Chance to Unlock after dying.	死亡后有 25% 几率解锁。
+25% Chance to Unlock after harvesting 100 Bugspots.	采集 100 处虫穴后有 25% 几率解锁。
+25% Chance to Unlock after mining 10 Ore.	开采 10 份矿石后有 25% 几率解锁。
+25% Chance to Unlock after mining 100 Ore.	开采 100 份矿石后有 25% 几率解锁。
+25% Chance to Unlock after opening 10 Chests.	开启 10 个宝箱后有 25% 几率解锁。
+25% Chance to Unlock after reaching level 100.	达到 100 级后有 25% 几率解锁。
+25% Chance to Unlock after reaching level 20.	达到 20 级后有 25% 几率解锁。
+25% Chance to Unlock after reaching level 50.	达到 50 级后有 25% 几率解锁。
+25% Chance to Unlock after reaching level 75.	达到 75 级后有 25% 几率解锁。
+25% Chance to Unlock after visiting Mech City.	造访机械城后有 25% 几率解锁。
+4th Age Armor	第四纪元护甲
+4th Age Cannon	第四纪元重炮
+4th Age Gauntlet	第四纪元护手
+4th Age Gun	第四纪元手枪
+4th Age Helm	第四纪元头盔
+4th Age Lance	第四纪元长枪
+4th Age Shield	第四纪元之盾
+4th Age Staff	第四纪元法杖
+4th Age Sword	第四纪元之剑
+5% Chance to Unlock after dying.	死亡后有 5% 几率解锁。
+5% Chance to Unlock upon dying.	死亡时有 5% 几率解锁。
+50% Chance to Unlock after achieving level 10.	达到 10 级后有 50% 几率解锁。
+50% Chance to Unlock after achieving level 5.	达到 5 级后有 50% 几率解锁。
+50% Chance to Unlock after chopping 20 Trees.	砍伐 20 棵树木后有 50% 几率解锁。
+50% Chance to Unlock after dying.	死亡后有 50% 几率解锁。
+50% Chance to Unlock after harvesting 10 Bugspots.	采集 10 处虫穴后有 50% 几率解锁。
+50% Chance to Unlock after purchasing 10 items.	购买 10 件物品后有 50% 几率解锁。
+A Crown fit for kings. Its protective magic radiates around the majestic spires.\nReduce incoming damage by 5, to a minimum of 1. 	唯有王者配得上的王冠，其守护魔法环绕着宏伟的尖塔熠熠生辉。\n受到的伤害减少 5 点，最低为 1 点。 
+A Rock Scarab is coming after you!	一只岩石圣甲虫正向你袭来！
+A Rock Scarab is hot on your trails! Get outta there!	一只岩石圣甲虫正紧追不舍！快离开那里！
+A Rock Scarab! GET OUTTA THERE!!!	是岩石圣甲虫！快逃出那里！！！
+A bolt of lightning deals damage in a vertical\npillar. Scales with Magic.	降下一道垂直雷柱造成伤害。\n伤害随魔力提升。
+A decorative hat worn during the Aether Festival. Quite a pungent smell.	在以太节期间佩戴的装饰帽。气味相当刺鼻。
+A decorative hat worn during the Aether Festival. You can no longer dash.	在以太节期间佩戴的装饰帽。你将无法再使用冲刺。
+A decorative hat worn during the Aether Festival. You can't access the Combat\nChip Terminal.	在以太节期间佩戴的装饰帽。你将无法使用战斗芯片终端。
+A decorative hat worn during the Aether Festival. You look awesome.	在以太节期间佩戴的装饰帽。你看起来帅极了。
+A decorative hat worn during the Aether Festival. Your max mana is now 0.	在以太节期间佩戴的装饰帽。你的最大魔力值变为 0。
+A decorative hat worn during the Aether Festival. Your movement speed is now 0.	在以太节期间佩戴的装饰帽。你的移动速度变为 0。
+A mask crafted by the fabric of time and space.	以时空织物锻造而成的面具。
+A mask worn by the Forsakers, ancient Arcanists who created the magic arts.\nHalves the cost of all Combat Chips.	创造魔法技艺的远古奥术师“弃绝者”所佩戴的面具。\n所有战斗芯片的消耗减半。
+A prestigious badge.\nCan be placed in your\nship for decoration.	一枚尊贵勋章。\n可以摆放在你的\n飞船中作为装饰。
+A rare card.\nCan be placed\nin your ship.	一张稀有卡牌。\n可以摆放在\n你的飞船中。
+A sacred hat passed down from the ancient Crusader lineage. Max HP is now 125.	古老圣骑士血脉传承下来的圣帽。最大生命值变为 125。
+A unique form of\ncurrency.	一种独特的\n货币。
+A victory well earned, my friend. Starlight's bright\nfuture is all thanks to you.	实至名归的胜利，我的朋友。星光星的\n光明未来全靠你了。
+AIDBOT 56	医疗机 56
+ALSO, YOU CAN QUICK CRAFT ITEMS AND GEAR THAT YOU'VE\nALREADY UNLOCKED BY CLICKING ON THEIR RECIPES.	此外，直接点击已解锁的配方，\n即可快速合成对应的物品和装备。
+ARMOR	护甲
+ARMOR EXP	护甲经验
+ARMOR LEVEL UP!	护甲升级！
+ATK	攻击
+Abraxas	阿布拉克萨斯
+Accept	接受
+Actually I'm gonna side with the Destroyer and kill all of humanity.	其实我打算站在毁灭者那边，消灭全人类。
+Add	添加
+Add Gear Mods to your Weapons & Armor.	为你的武器与护甲添加装备模组。
+Add a Server to connect to	添加要连接的服务器
+Aegis	神盾
+Aether Armor	以太护甲
+Aether Bulb	以太球茎
+Aether Emblem	以太徽章
+Aether Helm	以太头盔
+Aether Shield	以太护盾
+Aetherblade	以太剑
+Aetherblast	以太冲击波
+Aethercannon	以太加农炮
+Aethercrystal	以太水晶
+Aetherdew	以太露
+Aethergun Mk.IV	以太枪 Mk.IV
+Aetherknight	以太骑士
+Aetherknights are stalwart warriors who cut down foes\nwhile simultaneously wielding support magic.	以太骑士是坚毅的战士，在斩杀敌人的同时\n还能施展辅助魔法。
+Aetherlance	以太长枪
+Aetherlite Prism	以太微光棱镜
+Aetherlite Shard	以太微光碎片
+Aethermage	以太法师
+Aethershield	以太之盾
+Aetherstaff	以太法杖
+Afflicted	受诅者
+Age: 	存活时间: 
+Age: 348 Minutes	存活时间: 348 分钟
+Airsplitter	裂空护手
+Aku Armor	阿库护甲
+Aku Helm	阿库头盔
+Alacrity	神速
+Alchemist	炼金术士
+Alchemists combine various potions and magical concotions\nto provide the ultimate aid on the battlefield.	炼金术士调配各式药剂与魔法合剂，\n为战场提供无可替代的支援。
+Alchemy \nIngredient.	炼金\n材料。
+Alchemy Block	炼金方块
+Alchemy Station	炼金台
+Alchemy gone wrong.	炼金失败的产物。
+All Monsters have a 1/75 chance at dropping their\nunique Collector Card, which you can place in your ship\nfor decoration and prestige.	所有怪物都有 1/75 的几率掉落它们\n专属的收藏卡牌，你可以摆在飞船里\n当作装饰，顺便炫耀一番。
+All nearby allies gain a bubble shield for 20 seconds,\nReducing the next hit by 1/4th of your Faith stat.\nDamage reduction caps at 25.	附近所有友军获得持续 20 秒的护盾泡泡，\n使下一次受击伤害降低你信仰属性的 1/4。\n减伤上限为 25 点。
+All nearby allies gain a prism shield that nullifies all\nincoming status effects. Duration is equal to FTH/6.	附近所有友军获得棱镜护盾，免疫所有\n负面状态效果。持续时间等于信仰/6。
+Allegiance	阵营
+Allegiance:	阵营:
+An Infernal is born within a dying star every 1000 years. They travel the cosmos\nin hopes of finding another of their kind, but always die before another\nInfernal is born. Their misery and frustration is reflected in the whipping flames\nthat writhe along their bodies.	每逢千年，便有一名地狱火族诞生于垂死的恒星之中。他们游历宇宙，\n期盼找到同族，却总在下一名地狱火族降生前死去。他们的痛苦与\n愤懑化作周身翻涌肆虐的烈焰。
+Ancient	远古者
+Ancient Beast	远古巨兽
+Ancient Beast Card	远古巨兽卡牌
+Ancient Enlightenment	远古启迪
+Ancient Golem	远古魔像
+Ancient Guard	远古守卫
+Ancient Guard Card	远古守卫卡牌
+Ancient Ruins	远古遗迹
+And YOU are our most ruthless operative...	而你，正是我们最冷酷的特工……
+And don't forget to enter combat mode. Right click\nto pull out your weapon, and hit the 1-6 keys to use your\nCombat Chips.	别忘了切换战斗模式。右键点击\n拔出武器，按数字键 1-6 就能使用\n你的战斗芯片。
+And what the heck kind of tool is that in his hands?\nSeems primitive.	而且他手里拿的那是什么鬼工具？\n看起来原始极了。
+Anelice Ring	阿内莉丝之戒
+Angelic Augur	天使神谕
+Annihilation	湮灭护手
+Anti-Frost	抗寒剂
+Anti-Heat	抗热剂
+Anti-Poison	解毒剂
+Antihero	反英雄
+Apocalypse	天启
+Apocalypse A	天启护甲
+Apocalypse H	天启头盔
+Apply	应用
+Aqualung	水肺重炮
+Arc's Buckler	电弧圆盾
+Arcane Aura	奥术光环
+Arcanist	奥术师
+Arcanists are masters of both dark and light magic,\nallowing them to fill multiple roles in any Combat Squad.	奥术师同时精通暗黑与光明魔法，\n能够在任何战斗小队中身兼数职。
+Arcfire	弧火手枪
+Arcwind	弧风之刃
+Arena Ticket	竞技场门票
+Armageddon	末日审判
+Armor Recipes	护甲配方
+Artillery Armor	炮兵护甲
+Artillery Helm	炮兵头盔
+Ashen Dust	灰烬尘埃
+Astra	星界法杖
+Astrobelt Miner	星带矿工
+At the dawn of the Galaxy's existence was a massive planet-like structure that\nfloated through the void of space. For unknown reasons this Mega Rune exploded in\non itself, spreading magical shards throughout space and time. The Runefolk\ncollect these fragments and aim to discover their true purpose.	在银河诞生之初，一座宛如星球的庞大构造漂浮在虚空之中。\n不知何故，这座巨型符文向内坍缩爆炸，将魔法碎片散落时空各处。\n符文族收集这些碎片，立志探寻它们真正的使命。
+Atalanta's Eye	阿塔兰忒之眼
+Athena XVI	雅典娜 XVI
+Atlas	阿特拉斯
+Atlas and his scientists have engineered their MEGA WEAPON,\nand it's ready for use. The Destroyer looms over Mech City,\npreparing to devour the planet whole. What do you do?	阿特拉斯和他的科学家们已经造出了超级武器，\n随时可以投入使用。毁灭者正逼近机械城上空，\n准备将整颗星球吞噬殆尽。你决定怎么做？
+Atlas defeated the Destroyer, but he died in the process...	阿特拉斯击败了毁灭者，但他自己也同归于尽了……
+Atma Weapon	阿特玛武装
+Audio	音频
+Augment	强化插件
+Augment: 	强化插件: 
+Augment: None	强化插件: 无
+Augments Unlocked: 0%	强化插件解锁: 0%
+Augur	先知
+Aura Gadget	光环装置
+Auto Rifle	自动步枪
+Avalanche	雪崩
+Avalancher	雪崩族
+Avalanchers roam the frost worlds in the Galaxy's outer rim. The rare Ice Crystals\nthey harvest are widely used due to their 100+ year lifecycles of energy\nproduction. Despite tough work conditions and low pay, Avalanchers still find joy\nfrom the simple things in life. 	雪崩族游荡在银河外环的冰冻世界。他们采集的稀有冰晶因能持续\n供能百年以上而被广泛使用。尽管工作环境恶劣、薪水微薄，\n雪崩族仍能从生活的点滴中寻得快乐。 
+Awakened Force	觉醒之力
+Axelark IV, The Machine Knight	机械骑士 艾克塞拉克四世
+Axelark's Armor	阿克塞拉克护甲
+Axelark's Blaster	阿克塞拉克爆能枪
+Axelark's Helm	阿克塞拉克头盔
+Azazel's Armor	阿扎泽尔护甲
+Azazel's Blade	阿扎泽尔之刃
+Azazel's Helm	阿扎泽尔头盔
+Azazel, Messenger of Destruction	毁灭使者 阿撒泻勒
+BACK	返回
+BAT 17	蝙蝠机 17
+BLAAAAAAAAAARGHGHHAAAGHAHGAAAAAAAAA!	呜啊啊啊啊啊啊啊啊啊啊啊啊啊！
+BLUH BLUH.	布噜布噜。
+BOGBOT 67	沼泽机 67
+BOSS	首领
+BTTRFLY 8	蝴蝶机 8
+BULB 88	球茎机 88
+BURN 	灼烧 
+BURNING 25%	灼烧 25%
+Baalfog's Avalanche	巴尔福格雪崩
+Baalfog's Eye	巴尔福格之眼
+Baalfog's Suit	巴尔福格战衣
+Baalfog, Overseer of the Ice Dimension	冰霜维度监察者 巴尔福格
+Baby Sliver	裂片幼体
+Baby Slivers are all the rage nowadays. Some say that sticking them to your\nforehead can actually be healthy for you. Upon level up, gain 3 points in a\nrandom stat and reduce your HP to 1.	如今裂片幼体风靡一时。有人说把它贴在额头上其实对身体\n有益。每次升级时随机属性 +3，但生命值降至 1。
+Banana	香蕉
+Basilisk Feather	蛇怪羽毛
+Bazooka	火箭筒
+Beast Emblem	野兽徽章
+Beast Heart	野兽之心
+Beats by Boizu	博伊祖耳机
+Beehive	蜂巢
+Beelzeblob Card	别西卜黏怪卡牌
+Beetle Emblem	甲虫徽章
+Being a Cadet is tough work, are you sure this is\nthe life for you?	当学员可是份苦差事，你确定这真的是\n你想要的生活吗？
+Berserk	狂暴
+Berserker Scarf	狂战士围巾
+Betrayer	背叛者
+Bileshroom	胆汁菇
+Blacksmith	铁匠
+Blacksmiths are expert craftsmen. Recieve a bonus 1% towards crafting higher\ntiered gear for every 20 player levels.	铁匠是技艺精湛的工匠。角色每提升 20 级，打造出\n更高阶装备的几率额外 +1%。
+Blademaster	剑圣
+Blademasters are unmatched in Aetherblade combat,\ndestroying anyone who challenges them.	剑圣在以太剑战斗中无人能敌，\n一切挑战者都将被其斩尽杀绝。
+Blaze	烈焰
+Blood Shield	鲜血之盾
+Blood-Infused Stimpack	血注兴奋剂
+Blue Light	蓝灯
+Blue Ring	蓝戒指
+Blue Shroom	蓝蘑菇怪
+Blue Shroom Card	蓝蘑菇卡牌
+Bolganone	爆炎术
+Bolgon craft BIG WEAPON. Just need BIG MATERIAL to make.	博尔贡会造大武器。只要大材料就能造。
+Bolgon's Armor	博尔贡护甲
+Bolgon's Helm	博尔贡头盔
+Bolt Edge	雷霆之刃
+Bolt Shield	雷霆之盾
+Bonus Hitpoints	额外生命值
+Bonus Mana\nPower with Gauntlets	额外魔力\n护手的攻击力
+Bonus Mana\nPower with Staffs	额外魔力\n法杖的攻击力
+BonusDEX+	敏捷加成+
+BonusFTH+	信仰加成+
+BonusMAG+	魔力加成+
+BonusSTR+	力量加成+
+BonusTEC+	科技加成+
+BonusVIT+	体力加成+
+Boogoo	布古族
+Bosses Defeated	击败首领
+Bosses Defeated: 	击败首领: 
+Both Roland AND Effie are attacking! Go get em, cadet!	罗兰和艾菲一起攻过来了！上啊，学员！
+Bounty Hunter	赏金猎人
+Brave Badge	勇者勋章
+Bring me 100 Ashen Dust and I'll be able to start\nthe brewing process.	带给我 100 份灰烬之尘，我就能开始\n配制过程了。
+Bring me some resources from the Celestial Slug in the\nHollow Caverns!	去空洞洞窟，从天界蛞蝓身上带点资源回来！
+Broccoli Armor	西兰花护甲
+Broccoli Helm	西兰花头盔
+Broccolite	西兰花族
+Broccolius Seizer	布罗科利乌斯·塞泽
+Bruiser Armor	斗士护甲
+Bruiser Helm	斗士头盔
+Brute Armor	狂徒护甲
+Brute Helm	狂徒头盔
+Brym Ring	布莱姆之戒
+Bubble	气泡
+Bubblegum Staff	泡泡糖法杖
+BugHarvest+	捕虫加成+
+BugspotHarvest+	虫穴采集+
+Bugspots Harvested	采集虫群点
+Bugspots Harvested:	采集虫群点:
+Bunyip	本耶普
+Bunyips are from the flower planet Begonia where they pick flowers all day. Some\nof the most potent potions are crafted and brewed on this planet, all thanks to\nthe magical Bunyips. Any visitors who bring weapons are immediately ripped to\nshreds because Bunyips have really sharp teeth and a deep hatred for weapons.	本耶普来自鲜花星球秋海棠，整日采花为生。这颗星球能酿造出\n效力极强的药水，全赖神奇的本耶普。任何携带武器的访客都会立刻\n被撕成碎片，因为本耶普牙齿锋利无比，且对武器深恶痛绝。
+But I must say that was a great call. He ran in there\nlike an IDIOT and got himself killed!	不过我得说，你这决定太英明了。他像个\n白痴一样冲进去白白送了命！
+But alas, I admire your cause. Here's something I found\non the ground a second ago.	不过嘛，我挺欣赏你的志向。这是我刚才\n在地上捡到的东西，拿去吧。
+But he has still chosen you.	但他依然选择了你。
+But it seems as though I've beamed to the wrong planet...	但看来我好像传送错星球了……
+But we need more. Bring me 100 Ashen Dust and I'll\nbe able to start the brewing process.	但我们还需要更多。带给我 100 份灰烬之尘，\n我就能开始配制过程了。
+But you are my most valuable follower. The\nstrongest, for sure. I've got something VERY special for\nyou...	但你是我最珍贵的追随者，毫无疑问\n也是最强的。我为你准备了非常特别的\n东西……
+CANCEL	取消
+CANNOT PUT THAT THERE!	无法放在那里！
+CENTURION	百夫长
+CHARACTER SELECT	选择角色
+COME TRY YOUR LUCK AT SOME MYSTERY GIFTS AND OOH\nWOW I'D SURE LOVE TO EAT YOU UP.	快来试试手气抽点神秘礼物吧，哦嚯\n哇塞，我真想把你一口吃掉！
+CONFIRM	确认
+CONFUSED 12%	混乱 12%
+CONNECT TO SERVER	连接服务器
+CONTINUE	继续
+CONTROLS	按键设置
+CREATE	创建
+CREDITS	星币
+CRIT!	暴击!
+Cadet Buckler	学员小圆盾
+Cain's Lance	凯恩之枪
+Caius Card	凯乌斯卡牌
+Caius' Demonblade	凯乌斯魔剑
+Caius' Pyre	凯乌斯之火
+Cancel	取消
+Cannot have more than one of these!	无法拥有多个此类物品！
+Cannot place that there!	无法放置在这里！
+Captain Atlas	阿特拉斯舰长
+Captain's Hat	船长帽
+Carbine	卡宾枪
+Card Collector Zax	卡牌收藏家扎克斯
+Careful, cadet. The Infernal Watcherdemon is insanely powerful!	小心，学员。炼狱守望恶魔的实力强得离谱！
+Caster Sword	施法者之剑
+Cataclysm	大灾变
+Catastrophia	灾变星
+Catastrophia A	灾变星护甲
+Catastrophia H	灾变星头盔
+Centurion	百夫长
+Centurions are highly skilled warriors who take pride in their Aether-rich home\nplanet of Gallatria. Many factions across the Galaxy have sought to control the \nCenturion home planet, only to find failure due to the Centurions' combat skills\nand massive flying insectoid mounts.	百夫长是技艺精湛的战士，以盛产以太的母星加拉特里亚为傲。\n银河中无数势力曾企图掌控百夫长的母星，却都在他们高超的战技\n与庞大的飞行虫类坐骑面前铩羽而归。
+Cerberus	地狱三头犬
+Chaingun	链式机枪
+Challenge Lv.	挑战等级 
+Challenge Lv.1	挑战等级 1
+Challenge Lv.3	挑战等级 3
+Challenge Lv.MAX	挑战等级 MAX
+Chamcham	查姆查姆
+Chamcham Card	查姆查姆卡牌
+Chamcham Hat	查姆查姆帽
+Champion Armor	冠军护甲
+Champion Badge	冠军勋章
+Champion Helm	冠军头盔
+Champion Shield	冠军之盾
+Chaos Armor	混沌护甲
+Chaos Emblem	混沌徽章
+Chaos Helm	混沌头盔
+Chaos Leaf	混沌之叶
+Characters Created: 0	已创建角色: 0
+Cherry Blossom	樱花法杖
+Chests Opened	开启宝箱
+Chests Opened: 	开启宝箱: 
+Chip	芯片
+Chitin Fragment	几丁质碎片
+Church of Faust	浮士德教会
+Class	职业
+Claw Emblem	利爪徽章
+Claymore	阔刃大剑
+Click a stack of 10 pieces of loot.	点击一组 10 个战利品。
+Click on a stack of 10 Shards.	点击一组 10 个碎片。
+Click on an item to convert into Credits	点击物品将其转化为星币
+Click the button.	点击按钮。
+Climbing over mountains of junk and waste on the desert planet Bagdaboo, Nomads\nhave mastered the art of exploration in harsh terrain. They scavenge for Droid fuel\nand rare antique metals to sell at the Galactic Market for profit.	在沙漠星球巴格达布堆积如山的废品中攀爬穿梭，游牧民精通了\n在严酷地形中探索的技艺。他们搜寻无人机燃料与稀有的古老金属，\n拿到银河市场上贩卖牟利。
+Cluster Bomber	集束轰炸
+Cobalt Mage	钴蓝法师
+Cobalt Mage Perceval	钴蓝法师珀西瓦尔
+Cobalt Mages travel on a pilgrimage to the Cobalt Citadel in order to learn\npowerful magic. Gain 1 MAG upon level up.	钴蓝法师踏上前往钴蓝堡垒的朝圣之旅，以习得\n强大的魔法。每次升级时魔力 +1。
+Coldsnap	骤寒枪
+Colossus	巨像大剑
+Combat Block	战斗方块
+Combine 3 Plants, Bugs, or Monster Parts.	合成 3 份植物、昆虫或怪物素材。
+Combine 3 different Emblems of the same tier.	合成 3 枚同阶级的不同徽章。
+Combine a Lv.10 piece of Gear with any Prism.	将一件 Lv.10 装备与任意棱镜合成。
+Combine different Emblems of the same tier. [Tier 1-3]	合成同阶级的不同徽章。[1-3 阶]
+Combine tier 4-6 Emblems for a chance at RARE Gear.	合成 4-6 阶徽章，有几率获得稀有装备。
+Come back when you're a higher combat level.\nThe next task will be quite... Tough.	等战斗等级高一点再回来吧。\n下一个任务可是相当……棘手。
+Come join me brother, and we'll fight for Starlight's\nfreedom!	来加入我吧，兄弟，让我们一同为星光星的\n自由而战！
+Commander	指挥官
+Commander Zeig	泽格指挥官
+Commanders are natural leaders on the battlefield.\nThey attack from afar while also using support Combat Chips.	指挥官是天生的战场领袖。\n他们从远程发动攻击，同时运用辅助战斗芯片支援团队。
+Commando	突击步枪
+Computer Block	电脑方块
+Conjure a ball of fire that hurls towards the\nmouse cursor. Scales with Magic.	凝聚一颗火球并朝鼠标指针方向\n掷出。伤害随魔力提升。
+Conjurer's Staff	咒术师法杖
+Connect	连接
+Consume to gain a\nrandom amount of\nEXP.	使用后获得\n随机数量的\n经验。
+Controls	按键设置
+Cooked Meat	烤肉
+Cooking Recipes Unlocked: 0%	烹饪配方解锁: 0%
+Cooking/Alchemy \nIngredient.	烹饪/炼金\n材料。
+Copter	旋翼
+Craft	制作
+Crafting	制作
+Creation Machine	创造机器
+Creator Badge	创造者勋章
+Creator Mask	造物主面具
+Creature Bone	生物骨骼
+Creature Bone L	大号生物骨骼
+Creature Bone XL	特大生物骨骼
+Creature Eyeball	生物眼球
+Credit	星币
+CreditBoost+	星币加成+
+Credits	星币
+Credits Collected	收集星币
+Credits Collected:	收集星币:
+Crest of Deephaven	深港纹章
+CritDmg+	暴击伤害+
+CritRate+	暴击率+
+Crown	王冠
+Crusader	圣骑士
+Crusader Hat	圣骑士帽
+DATA	数据
+DEF	防御
+DELETE	删除
+DESTROY THIS CHARACTER?	确定删除此角色？
+DEX	敏捷
+DIAMND 66	钻石机 66
+DRAGON 67	巨龙机 67
+DROID EXP	无人机经验
+Damage Taken	承受伤害
+Damage Taken: 	承受伤害: 
+Dancing Slash	舞刃斩
+Dargon Idol	达贡神像
+Dark Messenger	暗黑使者
+Darkened Prism	暗化棱镜
+Darkened Shard	暗化碎片
+Darkfire	暗影之火
+Darkfire Scroll	暗火卷轴
+Darkfire rotates around you for 20 seconds. Damage\nscales with MAG+VIT.	暗影之火环绕自身旋转 20 秒。\n伤害随魔力+体力提升。
+Darkforce	暗黑之力
+Darkmage	暗黑法师
+Darkmages destroy foes with powerful Magic Combat Chips,\nand use the mysterious Gauntlet weapon.	暗黑法师以强大的魔法战斗芯片摧毁敌人，\n并擅长使用神秘的护手武器。
+Darkness	暗黑法杖
+Darknight Armor	暗夜护甲
+Darknight Helm	暗夜头盔
+Darkweapon Badge	暗黑兵器勋章
+Dash towards the mouse cursor, shooting a ball of\nenergy in the opposite direciton. Damage scales with\nStrength.	朝鼠标指针方向冲刺，并向反方向发射\n一颗能量球。伤害随力量提升。
+DashSpeed+	冲刺速度+
+Datamancer	数据术士
+Death Exalted	至高死神
+Death Penalty	死刑宣告
+Deathgod Armor	死神护甲
+Deathgod Helm	死神头盔
+Deathrazor	死刃者
+Decimator	屠戮者
+Deep Jungle	幽深丛林
+Deep within planet-stone mines you will find Goblins at work. These hard working\nand sometimes troublesome people are employed in fields of intense physcal\nlabor due to their immense strength and strong work ethic. Just don't piss one off.	在星球石矿深处，总能见到劳作中的哥布林。凭借惊人的力气与\n吃苦耐劳的精神，这些勤劳却偶尔惹事的家伙常受雇从事高强度体力活。\n只是千万别惹恼他们。
+Deep within the Astero System lies the Grand Citadel. Many laws that govern the\nGalaxy are formed here, often created by Royalites. This race is highly intelligent\nand seeks to spread fairness and justice.	在阿斯特罗星系深处矗立着大堡垒。统治银河的诸多律法均诞生于此，\n且大多出自王族裔之手。这一种族智慧超群，致力于宣扬公平与正义。
+Defeat 	击败 
+Delete All Data	删除所有数据
+Delete All Data 	删除所有数据 
+Deliver 	交付 
+Deliver 100 Tasty Herbs	交付 100 份美味草药
+Deliver 20 Tasty Herbs	交付 20 份美味草药
+Deliver 500 Tasty Herbs	交付 500 份美味草药
+Demon Horns	恶魔之角
+Demon's Rift	恶魔裂隙
+Demonbrew	恶魔佳酿
+Designed for the Special Galaxy Attack Force, Eye Gadgets provide excellent data\nfor sharp shooting. 50% chance to gain 1 DEX upon level up.	专为银河特别突击队打造，战术目镜能为精准射击提供\n绝佳的数据。升级时有 50% 几率敏捷 +1。
+Desolate Canyon	荒芜峡谷
+Desolate Canyon: 	荒芜峡谷: 
+Desolate Canyon: 0 / 1000\nDeep Jungle: 0 / 1000\nHollow Caverns: 0 / 1000\nShroomtown: 0 / 1000\nAncient Ruins: 0 / 1000\nPlaguelands: 0 / 1000\nByfrost: 0 / 1000\nMolten Crag: 0 / 1000\n	荒芜峡谷: 0 / 1000\n幽深丛林: 0 / 1000\n空洞洞窟: 0 / 1000\n蘑菇镇: 0 / 1000\n远古遗迹: 0 / 1000\n瘟疫之地: 0 / 1000\n霜冻星: 0 / 1000\n熔岩峭壁: 0 / 1000\n
+Desolate Crag	荒芜峭壁
+Destroyer Badge	毁灭者勋章
+Destruction Armor	毁灭护甲
+Destruction Helm	毁灭头盔
+Destruction Wave	毁灭波动
+Deus Armor	神明护甲
+Deus Helm	神明头盔
+Developer: Sean Young	开发者: Sean Young
+Devilsbane	诛魔之枪
+Dexterity	敏捷
+Dexterity I	敏捷 I
+Dexterity II	敏捷 II
+Dexterity X	敏捷 X
+Difficulty	难度
+Difficulty:	难度:
+Dirtmage	大地法师
+Dirtmages use the power of nature magic to shield them from damage. Reduce all\nincoming damage by 5 points to a minimum of 1.	大地法师运用自然魔法之力保护自身免受伤害。所有\n受到的伤害减少 5 点，最低为 1 点。
+Disconnect	断开连接
+Disconnected From Server	已与服务器断开连接
+Divine. Elegant. Powerful. The fabled Lightsworn are only unleashed upon the\ngalaxy after a hero sacrifices himself for the greater good. These holy beings\ndestroy anything evil standing in their path.\n	神圣、优雅、强大。传说中的光誓者唯有在英雄为大义献身之后，\n才会降临银河。这些神圣的存在会摧毁挡在面前的一切邪恶。\n
+Djinnsmith Bolgon	魔灵铁匠博尔贡
+Don't believe her for one second. Please, speak to\nBroccolius Seizer in the Byfrost. He'll convince you that\nI'm right about Starlight.	千万别信她一个字。求你去霜冻星找\n布罗科利乌斯·塞泽谈谈，他会让你明白，\n在星光星的事上我才是对的。
+Don't listen to Roland!	别听罗兰胡说！
+Don't listen to her. Starlight MUST leave the Galactic\nFederation!	别听她的。星光星必须退出银河联邦！
+Don't mine the ore deposits. Rock Scarabs don't like\nthat.	别去挖那些矿脉，岩石圣甲虫可不\n喜欢这样。
+Don't trust this fool. I've dug up all the information\nabout his experiments. He TRICKS people into thinking\nthey will achieve some divine reward...	别信那个疯子。我早就挖出了关于他实验的\n全部真相。他欺骗人们，让他们以为自己\n会获得某种神圣恩赐……
+Don't wander into Mech City, now. Gray Enigma doesn't\ntake kindly to defectors.	现在可别往机械城里瞎逛。灰影谜团对\n叛逃者绝不手软。
+Doombringer	末日使者
+Doomguard	末日守卫
+Doomsayer	末日预言者
+Door Block	门方块
+Double your STR for 15 seconds.	力量翻倍，持续 15 秒。
+Dragon Bread	龙麦面包
+Dragon Cannon	龙息加农炮
+Dragon Tooth	龙牙
+Dragon Wheat	龙麦
+Dragon Whisker	龙须枪
+Dragonbolt's Mast	龙雷之桅
+Dragonslayer Ringabolt	屠龙者林加博尔特
+Dragoon	龙骑士
+Dragoon Lance	龙骑长枪
+Dredger Armor	掘泥者护甲
+Dredger Helm	掘泥者头盔
+Drifter	漂泊者
+Drifter Armor	流浪者护甲
+Drifter Helm	流浪者头盔
+Droid	无人机
+Droid Fuel	无人机燃料
+Droids Unlocked: 0%	无人机解锁: 0%
+Droidtech Enterprise	智械科技企业
+Dune Dredger Winston	沙丘掘土者温斯顿
+Dunebug	沙丘虫
+Dunebug Card	沙丘虫卡牌
+Dunecloth Armor	沙布护甲
+Dunecloth Helm	沙布头盔
+Dunerider Armor	沙丘游侠护甲
+Dunerider Helm	沙丘游侠头盔
+Dunerider Hood	沙丘游侠兜帽
+Dung Beetle	屎壳郎
+EMPTY	空
+EXIT	退出
+EXP	经验
+EXP +	经验 +
+EXP Acquired	获得经验
+EXP Acquired:	获得经验:
+EXP to next Lv:	升级所需经验:
+EXP to next Lv: 	升级所需经验: 
+Eagle Shield	雄鹰之盾
+Echo	回响
+Economic instability, chaos, and an uncertain future lies\nwith us if we decide to leave.	如果我们决定脱离，等待我们的只有经济\n动荡、混乱不堪和毫无保障的未来。
+Ectoplasm	灵质
+Ectoplasm Emblem	灵质徽章
+Effie has deeply rooted ties within the Galactic Federation.\nShe is CORRUPT!	艾菲与银河联邦内部勾结极深。\n她彻底腐败了！
+Effie is just a pawn of the Federation scum! I've dedicated\nthe rest of my life to bringing Starlight out of the\ndarkness and into true sovereignty.	艾菲不过是联邦败类的走狗！我愿倾尽\n余生，带领星光星走出黑暗，重获真正\n的主权。
+Elementalizer	元素化器
+Elfire	精灵之火
+Elite Armor	精英护甲
+Elite Helm	精英头盔
+Elixir	圣灵药
+Emblem Block	徽章方块
+Emblem Fates	命运徽记枪
+Emblem Forge	徽章熔炉
+Emblem Recipes Unlocked: 0%	徽章配方解锁: 0%
+Emblems must be the same tier!	徽章必须为相同阶级！
+Empire	帝国
+Empty	空
+Enemies Defeated	击败敌人
+Enemies Defeated by Region	各区域击败敌人
+Enemies Defeated:	击败敌人:
+Energy Overload	能量过载
+Energy Pack I	能量包 I
+Energy Pack II	能量包 II
+Energy Pack III	能量包 III
+Enforcer	执法者
+Enforcers are unmatched in the art of Aetherblade combat.\nAs noble warriors, they seek to bring peace to the galaxy.	执法者在以太剑战斗技艺上无人能敌。\n作为高贵的战士，他们致力于为银河系带来和平。
+Enforcers balance their offense and defense in combat.\nAs loyal warriors, they hope to bring peace to the galaxy.	执法者在战斗中攻守兼备。\n作为忠诚的战士，他们渴望为银河系带来和平。
+Engine Block	引擎方块
+Enhanced Mind	心智强化
+Enigma	谜团法杖
+Enigma Agent	谜团特工
+Enigma Badge	谜团勋章
+Equipment	装备
+Ever since the Age of Metal swept across the Galaxy, pioneers and adventurers\nhave mysteriously disappeared when mining for rare ores. Some believe that those \nmissing people are actually imprisoned within an Ironclad, forced to travel\nthe Galaxy as a lumbering mass of armor.	自金属时代席卷银河以来，无数开拓者与冒险家在开采稀有矿石时\n神秘失踪。有人相信，这些失踪者其实被囚禁在铁甲族体内，被迫\n化作笨重的装甲之躯游荡银河。
+Everything always falls into place...	一切终究水到渠成……
+Excalibur	王者之剑
+Exiled from the inner planetary council for trying to overthrow the government,\nDrifters can be found scattered across the outer rim planets. Nimble in both mind\nand body, they still seek to overthrow the corrupt Galactic council and enact\ntheir perfect vision of democracy.	因企图推翻政府而被内星议会流放的漂泊者，如今散落在外环\n各星球之间。他们思维敏捷、身手矫健，至今仍谋划着推翻腐败的\n银河议会，实现他们理想中的民主。
+Existence Emblem	存在徽章
+Existence Gem	存在宝石
+Exodus	大迁徙
+Exodus A	出埃及记护甲
+Exodus H	出埃及记头盔
+Exp	经验
+Exp: 20/564	经验: 20/564
+ExpBoost+	经验加成+
+Explorer	探险家
+Explorers value discovery more than anything. Dashing has a 20% chance to regain\nMana & Stamina.	探险家视探索发现高于一切。冲刺时有 20% 几率恢复\n魔力与耐力。
+Eye Gadget	战术目镜
+Eyeball Emblem	眼球徽章
+Eyeball Soup	眼球汤
+Eyepod	眼足怪
+Eyepod Card	眼球荚卡牌
+Eyepod Hat	眼足怪帽
+Ezerius Ring	埃泽里乌斯之戒
+FARMHAND 78	农耕机 78
+FLWR 08	花朵机 08
+FORBIDDEN ARENA BOSS UNLOCKED	禁忌竞技场首领已解锁
+FROST 	冻伤 
+FROSTBITE 25%	冻伤 25%
+FTH	信仰
+Fairy	妖精
+Faith	信仰
+Faith I	信仰 I
+Faith II	信仰 II
+Faith X	信仰 X
+Falstadt Ring	法尔斯塔德之戒
+Fantastic! We've got all the required materials in\norder for the MEGA WEAPON to function properly\nthanks to you.	太棒了！多亏了你，让终极武器正常运转\n所需的材料已经全部集齐了。
+Faust	浮士德
+Faust Badge	浮士德勋章
+Faust has crafted the strongest vial of Aethercite yet. You\nhold the syringe in your hands as he stands face up towards\nthe sky, calling to the fabled Creator. What do you do?	浮士德研制出了迄今最强的以太晶试剂。你手握\n注射器，而他正仰面朝天，呼唤着传说中的造物主。\n你决定怎么做？
+Faust was a false disciple. He's unworthy of ascension\nand so are you... Now I shall destroy this plane\nof existence forever!	浮士德是个伪信徒。他不配飞升，\n你也不配……现在，我将永远毁灭这片\n存在位面！
+Faust's Apostle	浮士德使徒
+Faust's Final Form	浮士德的最终形态
+Fellbug	魔虫
+Fellbug A	邪虫护甲
+Fellbug H	邪虫头盔
+Find me material. I make weapon for you.	帮我找材料。我给你造武器。
+Fine, I'll destroy you too.	好吧，那我就连你一起毁灭。
+Fire Slime	火焰史莱姆
+Fire Slime Card	火焰史莱姆卡牌
+Fire a huge beam that scales with 5x DEX.	发射一道巨型光束，伤害随 5 倍敏捷提升。
+Firefly	火萤
+Firegod Armor	火神护甲
+Firegod Helm	火神头盔
+Firesteel Block	火钢方块
+Firestorm	烈焰风暴
+Fishfolk	鱼人族
+Fishfolk are deployed at any aquatic planet to cultivate and gather nutrient filled\nplants. Some of the most potent healing products are crafted from extremely rare\nunderwater materials, which is only possible due to the happy and hard working\nFishfolk.	鱼人族被派往各大海洋星球，培育并采集富含营养的植物。\n银河中一些最有效的治疗制品正是由极其稀有的水下材料制成，\n而这一切全赖乐观勤劳的鱼人族。
+Flak Cannon	高射炮
+Flamberge	焰形大剑
+Flame Emblem	烈焰徽章
+Flame Lash	烈焰鞭击
+Flame Swathe	烈焰横扫
+Flamethyst	炎晶石
+Flareblade	耀斑之刃
+Fleet Cadet	舰队学员
+Flora	芙洛拉
+Florbgon	弗洛布贡
+Florbgon love to eat. Florbgon love to sleep. Florbgon love to dance. Florbgon\nlove to sneak up behind you to suck the brain matter out of your ears with their\nwrithing tentacle mouth. 	弗洛布贡爱吃、爱睡、爱跳舞。弗洛布贡还爱悄悄摸到你身后，\n用蠕动的触手大口从你耳朵里吸干脑浆。 
+Flutterfly	翩翩蝶
+Flutterfly Emblem	翩蝶徽章
+Fomalhaut	北落师门
+Forbidden Arena	禁忌竞技场
+Force Armor	原力护甲
+Force Guard	原力护盾
+Force Helm	原力头盔
+Forge Block	锻造方块
+Forgeblade	熔炉之刃
+Forget this political crap I'm killing everyone when I go to Mech City.	管他什么政治破事，等我到了机械城，把所有人都干掉。
+Forsaker Mask	弃绝者面具
+Fractured Soul	碎魂之剑
+Fragment Emblem	碎片徽章
+Frost	寒霜手枪
+Fullscreen	全屏
+Fullscreen: OFF	全屏: 关
+Fullscreen: ON	全屏: 开
+Fullscreen: On	全屏: 开
+Fungi Shield	真菌之盾
+GALACTIC FLAMEBLASTER	银河烈焰爆能炮
+GEAR MOD\nAttach to weapons\nand armor in Mech City.	装备模组\n可在机械之城镶嵌至\n武器和护甲上。
+GOLD 15	黄金机 15
+GOOD EVENING, MASTER. HELPBOT IS HERE TO HELP.	晚上好，主人。助手机器人随时为您效劳。
+GUARDIAN 07	守护者 07
+Gadget RPG	机巧火箭筒
+Gadget Saber	机巧光剑
+Gadget Turret	微型炮塔
+Gadget Worker	技工
+Gadget Workers are experts in anything TEC related. Gain 1 additional TEC upon level\nup.	技工精通一切与科技相关的事物。每次升级时\n额外获得 1 点科技。
+Gafgard	加夫加德
+Gafgard's Maelstrom	加夫加德漩涡
+Gaia Armor	盖亚护甲
+Gaia Helm	盖亚头盔
+Gaia's Gale	盖亚狂风
+Galactic Cadet	星际学员
+Galactic Cadet Lv.10	星际学员 Lv.10
+Galacticite	银河矿
+Galacticite Emblem	银河徽章
+Galaxy Depth: 1	星系深度: 1
+Galaxy Lance	银河长枪
+Gallahad Ring	加拉哈德之戒
+Gallatria Sigil	加拉特里亚印记
+Gallatria's Spire	加拉特里亚尖枪
+Gambler's Delight	赌徒之乐
+Gas Mask	防毒面具
+Gather up 50 Monster Claws for me. These planets need\nsome cleaning up with all of these monsters roaming\naround.	替我收集 50 个怪物利爪。这些星球上\n怪物横行，是时候好好清理一番了。
+Gauntlet/Staff Recipes	护手/法杖配方
+Gear Forge	装备熔炉
+Gear Modification	装备改装
+Gekko	壁虎族
+Gekkos are often found in high ranking Galactic Squads due to their unmatched\nacrobatic combat style and deadly finesse on the battlefield. It is rumored that\ncoming in contact with Gekko blood will leave your wounds with rotting tissue and\npoisonus fungus.	凭借无与伦比的杂技般战斗风格与致命的战场技巧，壁虎族常活跃于\n银河精锐小队之中。传闻接触壁虎族的血液会导致伤口组织腐烂，\n并滋生剧毒真菌。
+Get away from me, you pathetic fool!	离我远点，你这可悲的蠢货！
+Get lost, buddy. Something real bad is about to happen\nto my home planet!	滚一边去，伙计。我的母星马上就要出\n大事了！
+Get out in the field. Come back when you're a little\nmore experienced.	去外勤磨练磨练，等经验丰富一点\n再回来找我。
+Get out of my face!	从我眼前滚开！
+Ghast Bug	幽灵虫
+Ghast Emblem	幽灵徽章
+Ghost Armor	幽灵护甲
+Ghost Helm	幽灵头盔
+Give me the Bomb. My loyalty lies with Gray Enigma.	把炸弹给我。我效忠于灰谜组织。
+Give me the MEGA WEAPON. I'll take on the Destroyer myself.	把超级武器交给我。我亲自去对付毁灭者。
+Glaedria	格莱德里亚
+Glaedria A	格莱德里亚护甲
+Glaedria H	格莱德里亚头盔
+Glass Block	玻璃方块
+Glibglob	黏球怪
+Glibglob Card	黏球怪卡牌
+Glibglob Hat	黏球怪帽
+Glitterblade	闪耀之刃
+Glitterbug	闪光虫
+Glitterbug Card	闪光虫卡牌
+Glob of Aether	以太团块
+Glowfly	萤火虫
+Glowfly Emblem	萤火徽章
+Glowshroom	荧光菇
+Go check out the Ancient Ruins and report back to me.	去远古遗迹调查一下，然后回来向我汇报。
+Go speak to Ringabolt in the Desolate Canyon. He's\ngot a top secret document that will shed light on the\ncorruption going on within the Galactic Federation.	去荒芜峡谷找林加博尔特谈谈吧。他手里\n有一份绝密文件，足以揭露银河联邦\n内部的腐败黑幕。
+Go to the Hollow Caverns and slay a Gruu. They\nare always interfering with our mining operations.	去空洞洞窟干掉一只格鲁兽。它们老是\n妨碍我们的采矿作业。
+Goblin	哥布林
+Godspeed, Enigma Agent.	祝你一路顺风，谜团特工。
+Golden Eye	黄金之眼
+Golden Suns	黄金烈日
+Golem	魔像族
+Golems were first discovered on the massive earthen planet of Roc. They are a\npeaceful race that don't want much contact with the the galaxy. Unfortunately,\ntheir home planet was blasted to dust in the 10 year war. It is quite rare to come\nacross a Golem.	魔像族最早发现于庞大的土质星球罗克。他们性情温和，不愿与银河\n过多往来。不幸的是，他们的母星在十年战争中被炸成尘埃。\n如今遇到一名魔像族已十分罕见。
+Good day to you, cadet.	祝你今天愉快，学员。
+Good job getting the Aethercrystal, cadet!\n	干得好，学员！你把以太水晶弄到手了！\n
+Good job, my follower.	干得好，我的追随者。
+Good luck, cadet. I believe in you.	祝你好运，学员。我相信你。
+Grants 3 portal uses\nto Forbidden Arena.	获得 3 次前往\n禁忌竞技场的传送机会。
+Grants 3 portal uses\nto Mech City.	获得 3 次前往\n机械之城的传送机会。
+Grants 3 portal uses\nto Old Earth.	获得 3 次前往\n旧地球的传送机会。
+Grants 3 portal uses to\nThe Cathedral.	获得 3 次前往\n大教堂的传送机会。
+Graphics	画质
+Gray Enigma	灰影谜团
+Gray Enigma is an immoral entity that must be destroyed!	灰谜组织是毫无人性的邪恶势力，必须彻底摧毁！
+Gray Enigma isn't for everyone. We do all the dirty work.	灰影谜团可不是什么人都能进的。所有脏活累活都归我们干。
+Gray Enigma's standard gas mask to protect the wearer from noxious gases.	灰影谜团制式防毒面具，可保护佩戴者免受有毒气体侵害。
+Greetings, true believer.	向你致敬，虔诚的信徒。
+Greetings.	你好。
+Gromwell	格罗姆威尔
+Gromwell Ring	格罗姆威尔之戒
+Gromwell'S Helm	格罗姆威尔头盔
+Gruu Card	格鲁卡牌
+Gruu's Talisman	格鲁护符
+Guess I'll have to kill the Destroyer myself. Out\nof my way, traitor!	看来我得亲手干掉毁灭者了。给我\n滚开，叛徒！
+Gun/Cannon Recipes	枪械/火炮配方
+Gungnir	永恒之枪
+Gunmage	枪法师
+Gunmages have the ultimate arsenal of ranged weaponry,\nutilizing both damage spells and powerful guns.	枪法师拥有终极远程火力库，\n将攻击法术与强力枪械结合运用。
+Gunner	枪手
+Gunners utilize their skills with both guns and cannons\non the battlefield to defeat their enemies from afar.	枪手在战场上熟练运用枪械与火炮，\n从远处击溃敌人。
+HELLBOT 57	地狱机 57
+HELLO good friend!!!	你好呀，好朋友！！！
+HELLO, MASTER. WORKBOT IS HERE TO WORK.	您好，主人。工程机器人随时准备开工。
+HELM	头盔
+HELM EXP	头盔经验
+HELM LEVEL UP!	头盔升级！
+HELPR 55	助手 55
+HEY! Who allowed you to enter my headquarters?	喂！谁准你进我的指挥部的？
+HOST SERVER	创建服务器
+HOWDY HO, FELLOW TRAVELER. YOU SURE LOOK TASTY\nTODAY.	哟吼吼，旅行者朋友！你今天看起来\n真可口啊！
+HP	生命
+Half machine and half Centurion, Deathrazors are the elite tactical assassins of the\nGallatrian Army. There are few beings who have entered combat with a Deathrazor\nand lived to tell the tale; Most die instantly in a flurry of blades and toxic smoke.	半机械、半百夫长的死刃者是加拉特里亚军队的精锐战术刺客。\n与死刃者交锋后还能活着讲出经历的生灵寥寥无几；绝大多数人\n都在刀光剑影与毒雾中瞬间毙命。
+Halo	光环
+Hand Cannon	手炮
+He has helped so many. Beings of all types may go\nvisit him in his Cathedral, to ascend and become one with the Creator.	他拯救了无数生灵。无论何种存在，都能\n前往他的大教堂拜谒，得以飞升并与造物主融为一体。
+He has seen them. We are closer now more than ever to\nthe Grand Ascension.	他亲眼见过他们。我们如今比以往任何时候\n都更接近伟大飞升。
+He's vulnerable! Attack him now!	它露出破绽了！趁现在攻击它！
+He's wrong.	他错了。
+Head over to the Desolate Canyon. Kill that Red-Armored\nguy named Ringabolt.	动身去荒芜峡谷。杀了那个叫林加博尔特的\n红甲男。
+Headgear worn by a true Rebel of the Starlight Empire.	星光帝国真正反抗者所佩戴的头饰。
+Healing Ward	治疗结界
+Health Pack I	生命包 I
+Health Pack II	生命包 II
+Health Pack III	生命包 III
+Health Pack IV	生命包 IV
+Health/Mana Recipes	生命/魔力配方
+HealthRegen+	生命恢复+
+Heartseeker	穿心之枪
+Heat Cannon	热能加农炮
+Heater Shield	鸢形盾
+Heaven's Cloud	天云之刃
+Hello Cadet. Have you heard about those Collector Cards\npeople are collecting?	你好，学员。你听说过大家都在收集的\n那些收藏卡牌吗？
+Hello traveler!	你好，旅行者！
+Helloworld Armor	你好世界护甲
+Helloworld Helm	你好世界头盔
+Helm Recipes	头盔配方
+HelpBot XVII	助手机器人 XVII
+Helswath	赫尔斯瓦特
+Herb Emblem	草药徽章
+Here are your universal records!	这是你的宇宙档案记录！
+Here's a tip for ya, newbie. Jump with SPACE and\ndash with E or Q. Jump Dashing is a lot faster than \nwalkin' around everywhere.	给菜鸟一点忠告：按空格键跳跃，\n按 E 或 Q 键冲刺。跳冲可比\n慢吞吞走路快多了。
+Here, have some Health Packs. Maybe they will save you\none day.	拿着，给你几个生命包。说不定哪天\n能救你一命。
+Hero	英雄
+Heroic Armor	英雄护甲
+Heroic Helm	英雄头盔
+Hey 	喂，
+Hey you're a strong and smart cadet. Why don't ya grab\nme one in the Desolate Canyon. I hear they drop off of\nthose big round Tyrannog monsters.	嘿，你是个又强又机灵的学员。不如去\n荒芜峡谷帮我弄一块回来吧。听说那种\n又大又圆的暴龙兽身上会掉这玩意。
+Hiveling	蜂巢族
+Hivelings use their agility and teamwork to swarm opponents and attack from\nabove. It's believed that Hivelings communicate with one another from hundreds\nof miles away, making them useful for tracking goods and managing commerce.\nThese people will die of loneliness if they cannot find a colony to be a part of.	蜂巢族凭借敏捷与团队协作蜂拥而上，从高空发动袭击。人们相信\n蜂巢族能在数百英里外彼此通讯，因此非常适合追踪货物与管理商贸。\n如果找不到可以归属的族群，他们会因孤独而死。
+Hivemind	蜂巢主脑
+Hivemind Card	蜂巢意识卡牌
+Hivemind Rod	蜂巢意识权杖
+Hmm I'm afraid you're not quite ready for the\nnext task.	嗯，恐怕你还没准备好接下\n下一个任务。
+Hmm...	嗯……
+Hmm... He's selling some sort of ticket. But who in their\nright mind would pay so many credits!? What a scam.	嗯……他在卖某种门票。可哪个正常人\n会花那么多星币去买啊！？简直是骗局。
+Hmmmmmmm?	嗯嗯嗯嗯嗯？
+Hold on, getting another call right now.	稍等，又来电话了。
+Hollow Cavern	空洞洞窟
+Hollow Caverns	空洞洞窟
+Host	创建房间
+Hostile Lv.	敌对等级 
+Hostile Lv.1	敌对等级 1
+Hostile Zone	敌对区域
+Hosting Game	正在创建房间
+How convenient is it that the evil ROLAND would illegaly hire\nSpace Pirates to steal Starlight's Treaty.	“邪恶的罗兰非法雇佣太空海盗窃取了\n星光条约”——这说辞可真是巧得很啊。
+Hurry back with these materials so we can launch a full\nscale assault on the Destroyer!	赶紧把这些材料带回来，这样我们就能对\n毁灭者发起全面总攻了！
+Hyperbeam	超能光束
+Hypercannon	超能加农炮
+I believe Effie. Starlight's leave of the Federation would be catastrophic.	我相信艾菲。星光脱离联邦将带来灾难性后果。
+I believe Roland. Starlight deserves to govern itself, even if there is risk.	我相信罗兰。哪怕存在风险，星光也理应自治。
+I can't believe you came face to face with the Destroyer\nand lived to tell the tale.	真不敢相信你直面了毁灭者，居然还能\n活着回来讲述这一切。
+I don't have time to deal with outsiders like you!	我可没空搭理你这种外人！
+I don't have time to hobnob with adventurers like\nyou.	我可没空跟你这种冒险者\n套近乎。
+I don't know anything about these Space Pirates. This was\njust a publicity ruse that Effie planned!	我对那些太空海盗一无所知。这根本就是\n艾菲一手策划的舆论诡计！
+I hate to do this to you bud, but you've got one\nmore big job to do...	老兄，我也不想这么折腾你，但你还有\n最后一件大活要干……
+I just got a tip from this Starlight chick. She wants one\nof our operatives to go to the Desolate Canyon and\nassassinate some Red-Armored guy.	我刚收到星光星那妞发来的委托。她想让\n我们派一名特工去荒芜峡谷，暗杀一个\n穿红甲的家伙。
+I knew you would make the right choice.	我就知道你会做出正确的选择。
+I knew your loyalty was with us.	我就知道你忠于我们。
+I know, this is a rather cold planet for a Veggyknight.	我知道，对一位蔬菜骑士来说，这颗星球确实冷了点。
+I long to travel to other\nplaces like you, but this desert is my prison.	我真渴望像你一样去别的\n地方旅行，但这片沙漠就是我的牢笼。
+I never got to tell him how I felt. I... I won't let YOU\nsabotage the Galactic Fleet, TRAITOR!	我还没来得及向他表白心意。我……我绝不会让你\n破坏银河舰队的，叛徒！
+I only speak to cadets of the Galactic Fleet.	我只跟银河舰队的学员说话。
+I only... Wanted to help...	我只是……想帮忙而已……
+I see you've made it to my cathedral. What do\nyou think? It's BEAUTIFUL, isn't it!?	看来你已经来到我的大教堂了。你觉得\n怎么样？太美了，不是吗！？
+I see you've met with Minister Odin.	看来你已经见过奥丁牧师了。
+I shall meet with the Creator MYSELF in Mech City.\nYou gave up immortality, you pathetic FOOL!	那我就亲自去机械城面见造物主。\n你放弃了永生，真是可悲的蠢货！
+I won't do it. I cannot kill thousands more innocent lives.	我绝不这么做。我不能再杀害数千条无辜的生命。
+I wouldnt talk to him if I were you...	要我是你，我可不会去搭理他……
+I'VE BEEN BETRAYED...	我被背叛了……
+I'd be careful touching those vines if I were you.	要我是你，就不会随便乱碰那些藤蔓。
+I'll be sending YOU on this one. Prove your loyalty to the\nEnigma.	这单活儿就派你去了。向灰影谜团证明\n你的忠诚吧。
+I'll be sending out cadets and scientists to gather the\nrequired materials for our MEGA WEAPON, and you\nneed to be out there helping!	我会派出学员和科学家去收集制造\n终极武器所需的材料，你也必须\n出去搭把手！
+I'm afraid I've forgotten the whereabouts of Shroom\nCastle.	恐怕我把蘑菇城堡在哪儿给\n忘得一干二净了。
+I'm asking you, PLEASE don't trust Roland. His\nrebellion has only caused a divide within Starlight. His\nmotives may not be what you think they are!	我求你，千万别相信罗兰。他的起义只给\n星光星带来了分裂。他的真实动机绝非\n你所想的那样！
+I'm gonna miss him a lot...	我会很想念他的……
+I'm on a pilgrimage to the Cobalt Citadel.	我正在前往钴蓝堡垒朝圣的路上。
+I'm picking up a massive heat source in the area. Be\ncareful.	我侦测到这片区域有巨大的热源，千万\n小心。
+I've concocted the strongest catalyst for my\nstrongest follower...	我为我最强的追随者调配了最强的\n催化剂……
+I've got no time for non-believers.	我没时间理会不信者。
+I've managed to salvage this from the junk I bought\nin Mech City. Take it!	这是我从机械城买的废品里翻出来的宝贝。\n拿去吧！
+I've sent hundreds of people to his cathedral, all\nof whom will be enlightened about our galaxy and place in the universe.	我已送去数百人前往他的大教堂，他们\n都将彻底领悟我们的银河系以及我们在宇宙中的定位。
+I, the great Gromwell, BOUNTY HUNTER OF THE JUNGLE, will\nslay the beastly Hivemind.	我，伟大的丛林赏金猎人格罗姆威尔，必将\n斩杀那头凶残的虫巢意识！
+IP	IP地址
+Ice Wall	寒冰壁垒
+Ice Whip	寒冰长鞭
+Icefly	冰萤
+If I see you on the battlefield, I'll kill you myself.	要是在战场上碰见你，我会亲手杀了你。
+If you won't help me, then you're my enemy!	你若不帮我，便是我的敌人！
+Illuminate	启明者
+In another dimension you've already helped me\nascend time and space. I am everywhere, I am everything.	在另一个维度里，你早已助我超越了\n时空。我无处不在，我即是万物。
+In any case, I'd like to grant you this gift, fellow\ntraveler! Send my regards to that big oaf Wallace.	不管怎样，旅行者朋友，这份礼物送给你！\n代我向华莱士那个大笨蛋问好。
+In any case, it seems there's a pretty huge disturbance\ncoming from the Ancient Ruins system. Why don't you go\ncheck it out and report back to me.	无论如何，远古遗迹星系似乎出现了\n极其剧烈的异常波动。你先去\n调查一下，再回来向我汇报。
+In case you run into her before I do, why don't you take\nthis!	万一你比我先撞上它，这个你拿去防身吧！
+In my many adventures I've never seen a planet in\nsuch peril.	在我这么多年的冒险生涯中，从未见过哪颗\n星球陷入如此危局。
+Incoming Meteor Shower! Get outta there, cadet!	流星雨来袭！快撤离那里，学员！
+Infernal	地狱火族
+Inferno	炼狱
+Inferno Armor	炼狱护甲
+Inferno Helm	炼狱头盔
+Inferno Shield	炼狱之盾
+Infused with Aether, this Mage Hat is standard attire for budding Cobalt Mages\nduring their pilgrimage. Max Mana is now 125.	注入了以太的法师帽，是初出茅庐的钴蓝法师在朝圣旅途中的\n标准装束。最大魔力值变为 125。
+Inject the liquid Aethercite into yourself. For Faust. For the Creator.	将液态以太晶注入自己体内。为了浮士德，为了造物主。
+Insufficient Credits!	星币不足！
+Insufficient Materials!	材料不足！
+Insufficient Scrap Metal!	废金属不足！
+Insufficient World Fragments!	世界碎片不足！
+Intelligence I	魔力 I
+Intelligence II	魔力 II
+Intelligence X	魔力 X
+Inventory	背包
+Ion Ticket	离子门票
+Ironclad	铁甲
+Ironclad A	铁甲护甲
+Ironclad H	铁甲头盔
+Ironforge Armor	铁炉护甲
+Ironforge Helm	铁炉头盔
+Ironman: No Storage/Multiplayer	铁人模式: 禁用仓库/多人联机
+Isaac Armor	艾萨克护甲
+Isaac Helm	艾萨克头盔
+It is a shame that you decided to leave our\nchurch. I have taken your place as Faust's true disciple\nand will be ascending soon...	你竟然选择离开我们的教会，真是遗憾。\n我已取代你成为浮士德真正的门徒，\n很快便将迎来飞升……
+It's a shame almost all new agents die during\nthis next mission...	可惜啊，几乎所有新晋特工都会死在\n接下来的这个任务里……
+It's all over now... I suppose Starlight will be\nstaying in the Galactic Federation and we'll lose all\npower and sovereignty.	一切都结束了……看来星光星只能继续\n留在银河联邦，我们将失去所有权力\n与主权。
+It's good to see a strong operative join our ranks.	很高兴看到一名强力特工加入我们的行列。
+Item Crafting: 	物品制作: 
+Item Trasher	物品粉碎机
+Items Bought	购买物品
+Items Bought: 	购买物品: 
+Items Collected:	收集物品:
+Ithaca's Armor	伊萨卡护甲
+Ithaca's Helm	伊萨卡头盔
+Join	加入房间
+Join the Community!	加入社区！
+Jonathan	乔纳森
+Judgement	审判者
+JumpHeight+	跳跃高度+
+Jungle King	丛林之王
+Junkbelt Mercenaries	废铁带佣兵团
+Junkbelt Mercenary	废铁带佣兵
+Just be sure to put your items in the Storage Chest.\nEven if you get killed out there, other cadets will\nbe able to access anything you've stored.	记得把东西存进储物箱里。\n就算你在外面不幸阵亡，其他学员也能\n取出你存进去的所有物品。
+Just uhh don't get bit.	只是……呃，小心别被咬了。
+Justice Badge	正义勋章
+Kawaii Lemon	可爱柠檬
+Key of Hearts	心之钥
+King's Crest	王者纹章盾
+King's Lance	王者之枪
+Krabshell Armor	蟹壳护甲
+Krabshell Helm	蟹壳头盔
+Kraken Armor	克拉肯护甲
+Kraken Helm	克拉肯头盔
+Kylocke	凯洛克
+LEVEL UP	升级！
+LEVEL UP!	升级！
+LOADING...	加载中...
+LOOK OUT! Urugorak is heading your way and he looks\nhungry!!!	小心！乌鲁戈拉克正朝你冲过来，而且它看起来\n饿坏了！！！
+LOOT - BUG\nTIER: 1	战利品 - 昆虫\n阶位：1
+LOOT - BUG\nTIER: 10	战利品 - 昆虫\n阶位：10
+LOOT - BUG\nTIER: 2	战利品 - 昆虫\n阶位：2
+LOOT - BUG\nTIER: 3	战利品 - 昆虫\n阶位：3
+LOOT - BUG\nTIER: 4	战利品 - 昆虫\n阶位：4
+LOOT - BUG\nTIER: 5	战利品 - 昆虫\n阶位：5
+LOOT - BUG\nTIER: 6	战利品 - 昆虫\n阶位：6
+LOOT - BUG\nTIER: 7	战利品 - 昆虫\n阶位：7
+LOOT - BUG\nTIER: 8	战利品 - 昆虫\n阶位：8
+LOOT - BUG\nTIER: 9	战利品 - 昆虫\n阶位：9
+LOOT - MONSTER PART\nTIER: 1	战利品 - 怪物部位\n阶位：1
+LOOT - MONSTER PART\nTIER: 10	战利品 - 怪物部位\n阶位：10
+LOOT - MONSTER PART\nTIER: 2	战利品 - 怪物部位\n阶位：2
+LOOT - MONSTER PART\nTIER: 3	战利品 - 怪物部位\n阶位：3
+LOOT - MONSTER PART\nTIER: 4	战利品 - 怪物部位\n阶位：4
+LOOT - MONSTER PART\nTIER: 5	战利品 - 怪物部位\n阶位：5
+LOOT - MONSTER PART\nTIER: 6	战利品 - 怪物部位\n阶位：6
+LOOT - MONSTER PART\nTIER: 7	战利品 - 怪物部位\n阶位：7
+LOOT - MONSTER PART\nTIER: 8	战利品 - 怪物部位\n阶位：8
+LOOT - MONSTER PART\nTIER: 9	战利品 - 怪物部位\n阶位：9
+LOOT - ORE\nTIER: 1	战利品 - 矿石\n阶位：1
+LOOT - ORE\nTIER: 10	战利品 - 矿石\n阶位：10
+LOOT - ORE\nTIER: 2	战利品 - 矿石\n阶位：2
+LOOT - ORE\nTIER: 3	战利品 - 矿石\n阶位：3
+LOOT - ORE\nTIER: 4	战利品 - 矿石\n阶位：4
+LOOT - ORE\nTIER: 5	战利品 - 矿石\n阶位：5
+LOOT - ORE\nTIER: 6	战利品 - 矿石\n阶位：6
+LOOT - ORE\nTIER: 7	战利品 - 矿石\n阶位：7
+LOOT - ORE\nTIER: 8	战利品 - 矿石\n阶位：8
+LOOT - ORE\nTIER: 9	战利品 - 矿石\n阶位：9
+LOOT - PLANT\nTIER: 1	战利品 - 植物\n阶位：1
+LOOT - PLANT\nTIER: 10	战利品 - 植物\n阶位：10
+LOOT - PLANT\nTIER: 2	战利品 - 植物\n阶位：2
+LOOT - PLANT\nTIER: 3	战利品 - 植物\n阶位：3
+LOOT - PLANT\nTIER: 4	战利品 - 植物\n阶位：4
+LOOT - PLANT\nTIER: 5	战利品 - 植物\n阶位：5
+LOOT - PLANT\nTIER: 6	战利品 - 植物\n阶位：6
+LOOT - PLANT\nTIER: 7	战利品 - 植物\n阶位：7
+LOOT - PLANT\nTIER: 8	战利品 - 植物\n阶位：8
+LOOT - PLANT\nTIER: 9	战利品 - 植物\n阶位：9
+Lady Portobella will surely have my head for this!	波托贝拉夫人肯定会砍了我的脑袋！
+Laser Gadget	激光装置
+Lava Blob	熔岩团
+Lava Blob Card	熔岩团卡牌
+Lava Dragon	熔岩巨龙
+Lava Dragon Card	熔岩巨龙卡牌
+Leader's Crest	领袖纹章盾
+Left Click: Place Block	左键: 放置方块
+Lenny	莱尼
+Level	等级
+Level: 	等级: 
+Level: 42	等级: 42
+Leviathan Armor	利维坦护甲
+Leviathan Helm	利维坦头盔
+Life Bead	生命宝珠
+Lightning Rod	引雷法杖
+Lightsworn	光誓者
+Lightsworn Crystal	光誓水晶
+Loading...	加载中...
+Longinus	朗基努斯
+Looks like I'll have to do the job myself. Mech City\nwill be destroyed.	看来我得亲自出马了。机械城必将\n化为灰烬。
+Looks like we'll have to try destroying Mech City\nagain one day...	看来以后哪天我们得再想办法摧毁\n机械城了……
+Lost Voice	失落之声
+Lucky Pumpkin	幸运南瓜
+Lucky Pumpkins are scattered throughout the night markets in the Galactic Square.\nIt is said to bring the wearer great fortune. Gain Double loot from chests.	幸运南瓜遍布银河广场的夜市，据说能为佩戴者带来\n莫大的好运。开启宝箱时获得双倍战利品。
+Lucky for us, our scientists have begun research on a\nMEGA WEAPON that might be able to defeat the Destroyer.\nI'll get back to you when they've developed something.	好消息是，我们的科学家已经开始研发一种\n或许能击败毁灭者的终极武器。\n等他们有了进展，我再通知你。
+MAG	魔力
+MAX	满级
+MAX LEVEL	已满级
+MECH. CITY.	机。械。城。
+MEGA WEAPON	超级武器
+MEGAZORD 36	超能机甲 36
+MONOLTH 25	巨碑机 25
+MP	魔力
+MRGRGRR 05	咕噜机 05
+MY collection's almost complete.	我的收藏都快集齐了。
+Maalurk Totem	马卢克图腾
+Machine Badge	机械勋章
+Machinist	机械师
+Maelstrom	大漩涡
+Maelstrom Armor	漩涡护甲
+Maelstrom Helm	漩涡头盔
+Mage Gauntlet	法师护手
+Mage Hat	法师帽
+Magemasher	破魔之刃
+Magic	魔力
+Magicite	魔石
+Magicite Badge	魔石勋章
+Magma	岩浆枪
+Main Menu	主菜单
+Mammoth	猛犸
+Mammoth Card	猛犸卡牌
+Mana	魔力
+Mana Pack I	魔力包 I
+Mana Pack II	魔力包 II
+Mana Pack III	魔力包 III
+ManaRegen+	魔力恢复+
+Map	地图
+Masters of ranged weapons and tech gear, Bounty Hunters\ncomplete their missions with efficiency and destruction.	赏金猎人是远程武器与科技装备的大师，\n以高效率与毁灭性的手段完成每一项任务。
+Masters of the darkness become so obsessed with learning about demons that they\nslowly turn into one! Max HP is now 50. Gain 3 STR per level.	痴迷于研习恶魔之道的黑暗大师，最终会慢慢化身为恶魔！\n最大生命值变为 50，每级力量 +3。
+Max Lvl	最高等级
+Maybe one day I could follow you into that portal...	也许有一天，我能跟着你走进那道传送门……
+Mech City	机械城
+Mech City Beanie	机械城毛线帽
+Mech City is all about the fashion, and this is what the cool kids are wearing.\nBeaming to and from planets will now heal you for 5 hp.	机械城最讲究潮流，而这就是潮人们都在戴的款式。\n往返星球传送时为你恢复 5 点生命。
+Megaslash	巨刃旋斩
+Meow.	喵。
+Merciless Gladiator	冷酷角斗士
+Metalgear	合金潜行者
+Metalgears are masters of combat tactics and espionage. Randomly gain 1 STR\nor TEC upon level up.	合金潜行者是战斗战术与谍报大师。每次升级时\n随机获得 1 点力量或科技。
+Might Shroom	力量蘑菇
+Might Shroom A	巨力菇护甲
+Might Shroom H	巨力菇头盔
+Minister	牧师
+Minister Odin	奥丁牧师
+Ministers have mastered their faith of the unknown. Randomly gain 1 VIT or FTH\nupon level up.	牧师已参透对未知的信仰。每次升级时随机获得\n1 点体力或信仰。
+Misc Recipes	杂项配方
+Missile RPG	导弹发射器
+Mods can stack up to 5 times each	每个模组最多可叠加 5 层
+Moloch Card	摩洛克卡牌
+Moloch's Wrath	摩洛克之怒
+Molten Crag	熔岩峭壁
+Molten Temper	熔火淬炼
+Monk Gauntlet	武僧护手
+Monster Claw	怪物利爪
+Monster Crafter Olaf	怪物制造师奥拉夫
+Monster Trainer	驯兽师
+Monster Trainers know anything and everything about the creatures in the galaxy.\nGain immunity to Poison, Frost, & Burn.	驯兽师对银河中的各种生物了如指掌。\n免疫中毒、冰霜与灼烧效果。
+MonsterDrops+	怪物掉落+
+More and more believers are coming to me. They\nare all ascending and becoming one with the Creator's\nvisions.	越来越多的信徒正向我汇聚。他们全都\n在飞升，与造物主的宏伟愿景融为一体。
+MoveSpeed+	移动速度+
+Multiplayer	多人联机
+Music	音乐
+Music by Bashi Boizu	音乐制作: Bashi Boizu
+My Combat Squad was ordered to hunt down the fabled\nLava Dragon.	我的战斗小队奉命去猎杀传说中的\n熔岩巨龙。
+My army and I will decimate you and Roland. We will\ncontinue to keep Starlight a prosperous planet!	我和我的军队会把你和罗兰彻底粉碎。\n我们会继续守护星光星的繁荣！
+My name is LENNY and I'll be your personal navigator\nduring missions.	我叫莱尼，在任务期间我将担任你的\n专属领航员。
+My sensors show there's a GLITTERBUG in the area. Try\nto catch it for some great resources!	我的传感器显示附近有只闪光虫！快想办法\n抓住它，能拿到不少好资源！
+Mykonogre	蘑菇食人魔
+Mykonogre A	菌魔护甲
+Mykonogre H	菌魔头盔
+Mystery Gift	神秘礼盒
+Mystic Arrow	秘法之箭
+NEW AUGMENT UNLOCKED	已解锁新强化插件
+NEW RACE UNLOCKED	已解锁新种族
+NEW UNIFORM UNLOCKED	已解锁新制服
+NEW VARIANT UNLOCKED	已解锁新变体
+NO	否
+NO ONE CAN STAND IN OUR WAY. 	谁也别想挡我们的路！
+NO! I CANNOT HANDLE THIS AMOUNT OF AETHER...	不！我承受不住这么庞大的以太……
+NO! You can't possibly be siding with him!	不！你怎么可能站到他那边去！
+NONE	无
+NPCs Unlocked: 0%	NPC 解锁: 0%
+Name	名称
+Nautilus Armor	鹦鹉螺护甲
+Nautilus Helm	鹦鹉螺头盔
+Necklace	项链
+Necro	死灵族
+Nether Torrent	幽冥洪流
+Next attack with a Gun or Cannon will fire 3\nprojectiles.	下一次使用枪械或火炮攻击时\n将发射 3 发弹幕。
+Nice job with slaying a Gruu. Those ones are pretty tough.	干掉格鲁兽干得漂亮。那家伙可不好对付。
+Nirvana	涅槃法杖
+No... Please don't!	不……求你别这样！
+No... That couldn't have been the Creator. You cannot\nkill a god!	不……那绝不可能是造物主。你不可能\n杀死一位神明！
+Nolic Beats	诺利克耳机
+Nomad	游牧民
+None	无
+Normal	普通
+Not enough Credits!	星币不足！
+Not much is known of these Aether-sensitive warlocks. What all races do know is\nthat when crossing paths with an Ancient, something catastrophic is coming.\nAncients only emerge from their tombs when they sense a great disturbance in the\nGalaxy.	外界对这些对以太高度敏感的术士知之甚少。但所有种族都明白，\n一旦与远古者狭路相逢，便意味着灾难将至。远古者只有在察觉\n银河发生剧变时才会从陵墓中苏醒。
+Not only is the galaxy free of the Destroyer, but the\nGalactic Fleet now has the strongest weapon of all.\nWe'll be putting it to good use.	银河系不仅摆脱了毁灭者的威胁，而且\n银河舰队现在掌握了史上最强的武器。\n我们会好好利用它的。
+Nothing	无
+Now excuse me while I alter reality to my liking.	现在失陪了，我要按自己的心意改写现实了。
+Now for your first real assignment, agent!	现在接下你的第一个正式任务吧，特工！
+Now the entire fleet belongs to us. AND we kept his\nmega weapon.	现在整支舰队都归我们了，而且我们还\n保住了他的终极武器。
+Now you must do your part in the Grand Ascension.\nGo spread the word of Faust to the Dredger within the\nAncient Ruins.	现在，你必须为伟大飞升尽一份力。\n去远古遗迹，向那里的掘土者传播\n浮士德的福音吧。
+Nuldmg Potion	减伤药水
+Num: 	数量: 
+OBSIDIAN 64	黑曜机 64
+OFF	关闭
+ON	开启
+OPTIONS	选项
+OVERSEER 06	监督者 06
+Oathkeeper	守誓者
+Objectives Complete	完成目标
+Objectives Complete:	完成目标:
+Oblivion	湮灭之枪
+Oculus Goggles	奥库勒斯护目镜
+Oh no!! The Destroyer is wreaking havoc on Mech City!\nShoot at its head with the MEGA WEAPON to weaken it!	不好！！毁灭者正在机械城大肆破坏！\n快用终极武器射击它的头部来削弱它！
+Oh no, it's a Hivemind! RUN TO THE PORTALS!!!	不好，是虫巢意识！快往传送门跑！！！
+Oh no... Report's coming in now about a Bully Shroom in\nthe area. Quit killing his friends!	糟了……刚收到报告，这片区域出现了恶霸蘑菇。\n别再杀它的同伴了！
+Oh what's this hidden in the sand!?	咦，沙子里埋着什么东西！？
+Oh you poor soul. You do not seem to be a follower of\nFaust.	哦，可怜的灵魂啊。看来你并不是浮士德的\n追随者。
+Oh, you startled me!	哎呀，你吓我一跳！
+Old Chap's Hat	老绅士帽
+Old Earth	旧地球
+Omega Prism	欧米茄棱镜
+Omega Shard	欧米茄碎片
+Once you beam to the planet you selected, my creation will\nattack! Good luck, cadet!	一旦你传送到选定的星球，我的造物就会\n发起进攻！祝你好运，学员！
+Oni Armor	恶鬼护甲
+Oni Helm	恶鬼头盔
+Only to be injected with lethal Aethercite into their\nbloodstreams. He has created MONSTERS.	结果却往他们血管里注射致死量的以太晶石。\n他造出来的全都是怪物！
+Onslaught Armor	猛攻护甲
+Onslaught Helm	猛攻头盔
+Oompa	乌姆帕
+Open to get a random\nepic gift!	打开可获得一份\n随机史诗礼物！
+Open to get a random\ngift!	打开可获得一份\n随机礼物！
+OreHarvest+	采矿收益+
+Ores Mined	开采矿石
+Ores Mined: 	开采矿石: 
+Orichalcum	奥利哈刚
+Orichalcum Emblem	奥利哈刚徽章
+Our clients pay us large sums of credits to do things\nthat no one else will.	雇主们付给我们大把星币，就是为了让我们\n去干别人不敢干的勾当。
+Out of my way!	给我让开！
+Out of my way, traitor. You can't defeat me!	滚开，叛徒。你不可能打败我！
+Over 1000 years ago there was a curse set upon the people of Palamecia. They were\nimbued with immense power, but would forever be disfigured as a cost for their\ngreed. The Afflicted are descendents of the Palamecians but they no longer\nwant power; they just want to be loved.	一千多年前，帕拉梅西亚人遭受了诅咒。他们获得了无上力量，却因\n贪婪而永远面目全非。受诅者正是帕拉梅西亚人的后裔，但他们不再\n渴望力量，只渴望被爱。
+Overlords have immense power in the galaxy. Damage recieved has a 25% chance\nto be reduce to 1.	霸主在银河中拥有无上威能。受到伤害时有 25% 几率\n将伤害降至 1 点。
+Overseer	监视者
+Overworld	霸主
+Overworld Helm	表世界头盔
+Owain Ring	欧文之戒
+PASTE	粘贴
+PAUSED	已暂停
+PETRIFIED 25%	石化 25%
+PLAY	开始游戏
+PLZ DON'T DIE LIKE THE OTHERS, MASTER.	请不要像其他人那样死掉，主人。
+POISON 	中毒 
+POISONED 12%	中毒 12%
+PRISM 88	棱镜机 88
+Page 	页码 
+Page 1/6	第 1/6 页
+Passive	被动
+Paused	已暂停
+Peacekeeper	维和者
+Peacemaker	和平缔造者
+Peasant	农夫
+Peasants are useless and not skilled at anything. All damage recieved is 9999\npoints of damage.	农夫一无是处，什么都不擅长。受到的所有伤害\n均变为 9999 点。
+Pegelda, Queen of the 4th Age	第四纪元女王 佩格尔达
+Perceval Ring	珀西瓦尔之戒
+Perceval's Helm	珀西瓦尔头盔
+Perceval's Wand	珀西瓦尔魔杖
+Phantom	幻影族
+Pheonix	凤凰
+Photon Blade	光子之刃
+Pieces of scrap.\nUsed to build things.	金属废料。\n可用于建造物品。
+Pineapple Mine	菠萝地雷
+Pirate Musket	海盗火枪
+Pirates	海盗
+Place Mod	放入模组
+Plague Caster	瘟疫施法者
+Plague Caster Card	瘟疫施法者卡牌
+Plaguebeast	瘟疫巨兽
+Plaguebeast Card	瘟疫巨兽卡牌
+Plaguelands	瘟疫之地
+Plaguesteel	瘟疫钢枪
+Plain Stick	普通木棍
+Planet Emblem	行星徽章
+Planet Selector	星球选择器
+Planet Stone	行星石
+PlantHarvest+	采集收益+
+Plasma	等离子
+Plasma Armor	等离子护甲
+Plasma Emblem	等离子徽章
+Plasma Grenade	等离子手雷
+Plasma Helm	等离子头盔
+Plasma Moth	等离子蛾
+Platinum Badge	白金勋章
+Play	开始游戏
+Please go to the Deep Jungle for me and find the\nStarlight Treaty that was conveniently stolen from us. I\nwon't let Roland plunge Starlight into an age of chaos!	请帮我去一趟幽深丛林，找回那份“恰好”\n被偷走的星光条约。我绝不能让罗兰把\n星光星拖入混乱的深渊！
+Please send any bugs/suggestions to Sean.SmashGames@gmail.com!	如有任何 Bug 或建议，请发送邮件至 Sean.SmashGames@gmail.com！
+Please, bring back 10 Orichalcum and give them to me.\nDon't fall for her lies!	拜托，带 10 块山铜回来交给我。\n千万别中了她的谎言！
+Poopmaker	便便制造机
+Port	端口
+Port:	端口:
+Portal Block	传送门方块
+Portal Uses: 	传送门次数: 
+Portal Uses: Infinite	传送门次数: 无限
+Portal uses: 3	传送门次数: 3
+Power Patch	能量补丁
+Power with Guns &\nCannons	枪械与火炮的\n攻击力
+Power with Swords &\nLances	剑与长枪的\n攻击力
+Power with certain\nCombat Chips	部分战斗芯片的\n威力
+Praise be to Faust, our true prophet and messenger\nof the great Creator.	赞美浮士德，我们真正的先知，伟大造物主\n的使者。
+President	总统
+Prism	棱镜
+Prism Forge	棱镜熔炉
+Progress: 	进度: 
+ProjectileRange+	弹道射程+
+Purifier	净化者
+Purple Ring	紫戒指
+Pyroclasm	火山碎屑
+Pyroclasm Armor	爆炎护甲
+Pyroclasm Helm	爆炎头盔
+Pyromancer	烈焰术士
+Pyromancers sometimes can't control their hunger for destruction. While in combat\nmode, you will cast Blaze every 2 seconds without cost.	烈焰术士有时无法克制对毁灭的渴望。处于战斗模式时，\n每 2 秒自动免费施放一次烈焰球。
+Q/E: Dash	Q/E: 冲刺
+QUEST ITEM\nActivate near Captain\nAtlas.	任务物品\n在阿特拉斯船长\n附近激活。
+QUEST ITEM\nGive to Captain Atlas.	任务物品\n交给阿特拉斯船长。
+QUEST ITEM\nReturn this document\nto Effie.	任务物品\n将此文件归还\n给艾菲。
+QUEST ITEM\nReturn this document\nto Roland.	任务物品\n将此文件归还\n给罗兰。
+QUIT	退出
+QUIT WITHOUT SAVING	不保存并退出
+Quadracopter	四旋翼机
+Queen's Armor	女王护甲
+Queen's Helm	女王头盔
+Quest Prize	任务奖励
+Questbot's Quests	任务机器人的委托
+Quests	任务
+Quests Completed: 	已完成任务: 
+Quests Completed: 22	已完成任务: 22
+Quicksilver	水银手枪
+Quit	退出
+RCK 22	岩石机 22
+RECIPE UNLOCKED!	配方已解锁！
+RESUME	继续游戏
+RING	戒指
+RING EXP	戒指经验
+RUN!!! THE SPACE PIRATES SET A TRAP!!!	快跑！！！太空海盗设下了陷阱！！！
+Race	种族
+Race: 	种族: 
+Race: Wanderer	种族: 漫游者
+Races Unlocked: 0%	种族解锁: 0%
+Rage	狂怒
+Ragnarok	诸神黄昏
+Rampart Golem	壁垒魔像
+Rapid Shot	速射
+Rapture Armor	狂喜护甲
+Rapture Helm	狂喜头盔
+Rather than using traditional Aetherweapons, Machinists\nunlock their true potential with Gadgets and Combat Chips.	机械师不使用传统的以太武器，\n而是凭借装置与战斗芯片释放真正的潜能。
+Raw Herb	生草药
+Raw Meat	生肉
+Really? A puny combat level of 	真的假的？战斗等级才区区 
+Rebel Roland	反叛军罗兰
+Rebellion	反抗军
+Rebellion Badge	反叛勋章
+Rebellion Headpiece	反抗军头饰
+Recon Armor	侦察护甲
+Recon Helm	侦察头盔
+Recover 70 Mana over 35 seconds.	在 35 秒内恢复 70 点魔力。
+Recruit Armor	新兵护甲
+Recruit Helm	新兵头盔
+Red Light	红灯
+Red Lightning	赤色雷霆
+Reduce Poison by\n50%.	中毒效果降低\n50%。
+Reduces Frost.	降低霜冻效果。
+Reduces Heat.	降低灼热效果。
+Reduces incoming\ndamage by half\nfor 5 mins.	所受伤害减半，\n持续 5 分钟。
+Refresh Quests 	刷新任务 
+Relicfish	遗迹鱼
+Relicfish Card	遗物鱼卡牌
+Remembrance Ticket	追忆门票
+Repeater	连发枪
+Reports say there's a wild Celestial Slug roaming the\nHollow Caverns. Go gather some resources off of it\nand bring em back here.	情报称空洞洞窟里有一只野生天界蛞蝓\n正在游荡。去从它身上收集些资源\n带回来。
+Reset Ship	重置飞船
+Reset Ship 	重置飞船 
+ResistFrost+	抗寒+
+ResistHeat+	抗热+
+ResistPoison+	抗毒+
+Resolution	分辨率
+Restores 10 Stamina.	回复 10 点耐力。
+Restores 100 Stamina.	回复 100 点耐力。
+Restores 12 Health,\n30 Mana, and 100\nStamina.	回复 12 点生命、\n30 点魔力和 100 点\n耐力。
+Restores 12 Health.	回复 12 点生命。
+Restores 15 Mana.	回复 15 点魔力。
+Restores 2 HP.	回复 2 点生命。
+Restores 30 Mana.	回复 30 点魔力。
+Restores 30 Stamina.	回复 30 点耐力。
+Restores 5 HP.	回复 5 点生命。
+Restores 5 Mana.	回复 5 点魔力。
+Retry	重试
+Return to Ship	返回飞船
+Reward	奖励
+Reward: 	奖励: 
+Rhinobug	犀牛虫
+Rhinobug Card	犀牛虫卡牌
+Right Click: Combat	右键: 战斗
+Right Click: Remove Block	右键: 移除方块
+Ringabolt's Axe	林加博尔特之斧
+Ringabolt's Corpse	林加博尔特的尸体
+Ringabolt's Helm	林加博尔特头盔
+Ringabolt's death was not my doing.	林加博尔特的死与我无关。
+Ringabolt... He was MURDERED! He had what our\nRebellion needed to thwart the evil Galactic Federation.	林加博尔特……他被谋杀了！他手里握着我们\n起义军挫败邪恶银河联邦所需的关键证据。
+Roach	巨蟑
+Roach Card	蟑螂卡牌
+Rock Scarab	岩石圣甲虫
+Rock Scarab Card	岩石圣甲虫卡牌
+Rock Spider	岩石蜘蛛
+Rock Spider Card	岩石蜘蛛卡牌
+Roehn Ring	罗恩之戒
+Rogue Bandana	游侠头巾
+Roguelands Wiki	Roguelands 维基
+Rogues that roam Gallatria's streets are nimble navigators with unmatched\ndexterity. Jumping and dashing no longer uses Stamina.	游荡在加拉特里亚街头的游侠是身手矫健的穿行者，拥有无与伦比的\n敏捷。跳跃与冲刺不再消耗耐力。
+Roland has a murky history of weird events and odd\ndeaths littered throughout his campaign.	罗兰的整个政治生涯中充斥着各种蹊跷事件\n和离奇命案，黑历史多得数不清。
+Roland is coming after you! Watch out!!!	罗兰冲你来了！小心！！！
+Roland is full of nonsense. Starlight won't last a year\nwithout being governed by the Galactic Federation.	罗兰简直一派胡言。要是没有银河联邦的\n治理，星光星连一年都撑不过去。
+Roland knows that Starlight's power is slipping away\nwhile it remains in the Galactic Federation.	罗兰心里清楚，只要星光星还留在银河联邦里，\n它的力量就会不断流失。
+Roland thinks he can rule Starlight all by himself\nwithout the aid of the federation. Nonsense!	罗兰以为不需要联邦的协助，光靠自己就能\n统治星光星。简直荒谬！
+Roland's rebellion and Effie's army will be meeting at Mech\nCity, the birthplace of Starlight's freedom and democracy. The\nresult of this conflict will determine Starlight's entire future.	罗兰的反抗军与艾菲的军队即将在机械城交锋——\n那里是星光自由与民主的诞生地。\n这场冲突的结果将决定星光的全部未来。
+Royalite	王族裔
+Ruby Ring	红宝石戒指
+Ruin	毁灭之刃
+Ruin Armor	毁灭者护甲
+Ruin Helm	毁灭者头盔
+Ruined Clue	残破线索
+Runefolk	符文族
+Runelance	符文长枪
+SAVE AND QUIT	保存并退出
+SELECT	选择
+SFX	音效
+SHIELD	护盾
+SHIELD EXP	护盾经验
+SILENCE 25%	沉默 25%
+SINGLEPLAYER	单人游戏
+SOLAR 05	烈阳机 05
+SPACEBAR: Jump	空格键: 跳跃
+STEEL 65	钢铁机 65
+STR	力量
+Sage's Staff	贤者法杖
+Sandwich	三明治
+Saving Game...	正在保存游戏...
+Savior	救世者
+Saviors are Wanderers that have ascended time and space. They freely travel from\ndimension to dimension, making profound impacts on timelines everywhere. One can\nonly hope that beings as powerful as these do not possess malevolent intentions.	救世者是超越了时空的漫游者。他们自由穿梭于各个维度，对各条\n时间线产生深远影响。人们只能祈祷如此强大的存在不怀恶意。
+Scaled	鳞甲族
+Scarab Shell	圣甲虫壳盾
+Scheg's Bow	谢格之弓
+Scholar	学者
+Scholars practice their magic relentlessly, aiming to perfect the art. Scholars\nregen 2 mana per tick instead of 1.	学者们日夜不懈地研习魔法，力求登峰造极。学者\n每次魔力回复由 1 点提升至 2 点。
+Scientist	科学家
+Scientists seek to unravel the mysteries of the universe. Randomly gain 1 TEC or\nMAG upon level up.	科学家致力于揭开宇宙的奥秘。每次升级时随机获得\n1 点科技或魔力。
+Scorchtown Armor	灼热镇护甲
+Scorchtown Helm	灼热镇头盔
+Score: 	得分: 
+Score: 105	得分: 105
+Scourge Helm	天灾头盔
+Scrap Metal	废金属
+Scrap Metal Block	废金属方块
+Scrap Metal Platform	废金属平台
+Scrap Metal Wall	废金属墙
+Scrapmetal Block	废金属方块
+Scrapmetal Platform	废金属平台
+Scrapmetal Wall	废金属墙
+Seanzilla's Combat Chips	Seanzilla 的战斗芯片
+Seed Emblem	种子徽章
+Seeker of Stars	寻星者
+Seer	先知
+Seers value offensive and defensive magic equally. Randomly gain 1 FTH or MAG upon\nlevel up.	先知对攻防魔法一视同仁。每次升级时随机获得\n1 点信仰或魔力。
+Select a legendary foe to fight.\n\n[Unlocked by completing Storlyines]	选择一位传奇强敌进行战斗。\n\n[完成剧情线即可解锁]
+Select an Ultra Boss to fight	选择一位终极首领进行战斗
+Seraphim	炽天使
+Server List	服务器列表
+Sharpshooting	神枪手
+Shatterspell Armor	碎咒护甲
+Shatterspell Helm	碎咒头盔
+She stands no match against my GALACTIC FLAMEBLASTER.	它绝不是我这把银河烈焰喷射器的对手。
+Shh! You can hear her through the vines.	嘘！隔着藤蔓都能听见它的动静。
+Shield/Droid Recipes	护盾/无人机配方
+Shineflower	闪耀花
+Shiny Emblem	闪亮徽章
+Shiny Scale	闪亮鳞片
+Ship Droid Block	飞船无人机方块
+Ship Droids	飞船无人机
+Shlaami	史拉米
+Shmoo	史穆
+Shmoo Card	史慕卡牌
+Shmoo Hat	史穆帽
+Shock	震荡
+Shoot a fast fireball that ricochets around your mouse\ncursor for 5 seconds. Scales with MAG.	发射一颗高速火球，在鼠标指针周围\n弹射 5 秒。伤害随魔力提升。
+Shroom	蘑菇怪
+Shroom Bully	蘑菇恶霸
+Shroom Bully Card	恶霸菇卡牌
+Shroom Card	蘑菇怪卡牌
+Shroom Emblem	蘑菇徽章
+Shroom Hat	蘑菇帽
+Shroomhazzard	毒菇灾厄
+Shroomknight Wallace	蘑菇骑士华莱士
+Shroomtown	蘑菇镇
+Shroomys may seem nice, but I wouldn't get too close.\nCan you believe some folks keep em as pets?	蘑菇怪看起来人畜无害，但我劝你别靠太近。\n你敢信居然还有人把它们当宠物养？
+Siege Armor	攻城护甲
+Siege Helm	攻城头盔
+Singleplayer	单人游戏
+Sirius	天狼星
+Skills	技能
+Slime	史莱姆
+Slime Card	史莱姆卡牌
+Slime Hat	史莱姆帽
+Slimecraft Helm	史莱姆工匠头盔
+Slimey Eyeball	黏滑眼球
+Sluglord	蛞蝓领主
+Sluglord Card	蛞蝓领主卡牌
+Slugmother	蛞蝓母体
+Slugmother Card	蛞蝓母体卡牌
+So much power... No one will ever stand in my way!	如此强大的力量……再也没人能阻挡我了！
+So what will it be, citizen of Starlight? Will you\nhelp me preserve our home planet's security? or join\nRoland and grant HIM ultimate power over Starlight?	那么你决定怎么选，星光星的公民？你是\n帮我守护母星的安全，还是加入罗兰，\n把星光星的至高权力拱手让给他？
+So you wanna be a Galactic Cadet, huh?	所以你也想当一名星际学员，对吧？
+So... Get up on outta here. NOW!	所以……赶紧给我滚出去。立刻！
+Soldier	士兵
+Soldier Uniforms are adorned with various badges of honor. Gain 1 additional\nDEX upon level up.	士兵制服上缀满了各式荣誉徽章。每次升级时\n额外获得 1 点敏捷。
+Some say these caverns are home to Rock Scarabs.	有人说这些洞窟里栖息着岩石圣甲虫。
+Sonicsteel	音速钢枪
+Soul Infusion	灵魂灌注
+Soul Reaver	噬魂护手
+Sound	声音
+Sound Effects	音效
+Space Pirate	太空海盗
+Space Pirate Card	太空海盗卡牌
+Space Pirates! They've come to steal your loot!!!	是太空海盗！他们来抢你的战利品了！！！
+Spawn Location	重生点
+Specializing in high tech gear and wielding massive\nAetherlances, Dragoons are an elite force of combatants.	龙骑士专精高科技装备并挥舞巨型以太长枪，\n是战场上的精锐作战力量。
+Spellblade	魔剑士
+Spellblades combine the ferocity of melee combat with\npowerful magic to excel in all facets of battle.	魔剑士将凌厉的近战与强大的魔法融为一体，\n在战斗的方方面面皆游刃有余。
+Spellsword Lv.100	魔剑士 Lv.100
+Spicy Seed	辛辣种子
+Spiked Lightning	尖刺雷盾
+Spirit Lance	灵能长枪
+Sploopy	黏液怪
+Sploopy Card	噗噜怪卡牌
+Squirm	扭曲虫
+Squirm Card	扭动虫卡牌
+Stab Faust in the neck with the syringe, injecting the Aethercite into him.	用注射器刺进浮士德的脖颈，将以太晶注入他体内。
+Stamina	耐力
+Stamina Recipes	耐力配方
+Stamina/Misc. Recipes	耐力/杂项配方
+StaminaRegen+	耐力恢复+
+Standard	标准模式
+Standard attire for a cadet.	学员的标准着装。
+Star Destroyer	歼星枪
+Star Emblem	星辰徽章
+Star Fruit	星辰果
+Star Gauge	星辰仪
+Starlight Badge	星光勋章
+Starlight Effie	星光艾菲
+Starlight Rebel	星光反抗者
+Starlight Rebellion	星光反抗军
+Starlight Treaty	星光条约
+Starlight is a planet of peace. It was one of the\nfirst planets to establish itself as a world completely\nunited, and was very capable of governing itself.	星光星是一颗和平的星球。它是最早实现\n全球完全统一的世界之一，完全有能力\n实现自治。
+Starlight is a planet that flourishes because it is a member\nof the Galactic Federation.	星光星之所以繁荣昌盛，正是因为它是\n银河联邦的一员。
+Stats	属性
+Storage	仓库
+Storage Block	储物方块
+Stormbringer	风暴使者
+Stormcannon	风暴加农炮
+Storyline Choice	剧情抉择
+Strength	力量
+Strength I	力量 I
+Strength II	力量 II
+Strength X	力量 X
+Stronger Enemies with\nincreased chances of\nEXP, Credits, and rare\nitems.	敌人更加强大，\n获得经验、星币和\n稀有物品的几率\n大幅提升。
+Studying for thousands of years, the Wizened are a mythical race that form new\nphilosophies of government. They've seen the rise and fall of many nations, and\nbelieve that the Galactic Council is the best we can achieve despite widespread\ninequality and poverty in the galaxy.	潜心钻研数千年的智老族是传说中的种族，致力于构建新的治国哲学。\n他们见证了无数国度的兴衰，认为尽管银河中不公与贫穷遍地，\n银河议会仍是我们所能达到的最佳形态。
+Summon 20 Plasma Grenades over 10 seconds.	在 10 秒内召唤 20 颗等离子手雷。
+Summon Atalanta's Eye at the mouse cursor. All\nGun or Cannon projectiles that pass through will deal\nbonus damage. Scales with Dexterity.	在鼠标指针处召唤阿塔兰忒之眼。所有\n穿过的枪械或火炮弹幕都会造成\n额外伤害。伤害随敏捷提升。
+Summon a Healing Augur at your location, healing allies\n2HP per second. Duration is equal to your Faith\nstat.	在当前位置召唤治疗神谕，每秒为友军\n恢复 2 点生命。持续时间等于你的\n信仰属性。
+Summon a Healing Ward at your location, healing allies\n1HP per second. Duration is equal to your Faith\nstat.	在当前位置召唤治疗结界，每秒为友军\n恢复 1 点生命。持续时间等于你的\n信仰属性。
+Summon a Quadracopter that shoots 15 projectiles. Scales with 3x TEC.	召唤一架发射 15 发弹幕的四旋翼机。伤害随 3 倍科技提升。
+Summon a small turret that fires towards your\ncursor. Scales with Tech.	召唤一座小型炮塔，朝鼠标指针\n方向开火。伤害随科技提升。
+Summon massive blades of energy that rotate around you\nfor 20 seconds. Damage scales with 2x Strength.	召唤巨大的能量之刃环绕自身旋转，\n持续 20 秒。伤害随 2 倍力量提升。
+Summon massive blades of energy that rotate around you\nfor 20 seconds. Damage scales with Strength.	召唤巨大的能量之刃环绕自身旋转，\n持续 20 秒。伤害随力量提升。
+Summoner's Staff	召唤师法杖
+Sunlight	烈阳之盾
+Supernova	超新星盾
+Swampfolk	沼泽族
+Swampfolk are Fishfolk gone mad. It is said that in Fishfolk culture, one must\nconsume a rotting Chaosberry in order to test one's mental fortitude. Those who do\nnot pass the test go insane, experiencing physical mutations and the unexpected\namplification of magical abilities.	沼泽族是陷入疯狂的鱼人族。据说在鱼人文化中，族人必须吞食\n腐烂的混沌果来考验心智坚韧度。未能通过考验者会彻底发疯，\n身体发生异变，魔力也随之意外暴涨。
+Swift Seed	迅捷种子
+Swiftness	迅捷
+Sword/Lance Recipes	剑/长枪配方
+Symbol of a being that has ascended into a higher plane of existence. You can fly!	飞升至更高存在位面的象征。你可以飞行！
+Symbol of experience.\nUsed for purchasing\nspecial items.	经验的象征。\n可用于购买\n特殊物品。
+Symbol of vast wealth.\nUsed for purchasing\nspecial items.	巨额财富的象征。\n可用于购买\n特殊物品。
+TAB: Open Inventory	TAB: 打开背包
+TEC	科技
+TECWatch	科技腕表
+THE DESTROYER IS INVINCIBLE! GET TO THE PORTALS!!!	毁灭者无敌了！快逃往传送门！！！
+THE INTERGALACTIC MARKET	星际市场
+THERE'S A 1/100 CHANCE YOU'LL GET THE RAREST\nARMOR IN ALL OF THE GALAXY. THE FABLED 4TH AGE ARMOR!	你有 1/100 的几率抽到全银河系最稀有的\n护甲——传说中的第四纪元护甲！
+TIP: YOU CAN VIEW YOUR UNLOCKED RECIPES BY CLICKING\nON THE BUTTON IN THE TOP RIGHT CORNER OF THE CRAFTING\nMENU.	提示：点击合成菜单右上角的按钮，\n即可查看您已解锁的所有配方。
+Tab/ESC: Exit Build Mode	Tab/ESC: 退出建造模式
+Tasty Herb	美味草药
+Tasty Root	美味根茎
+Tech	科技
+Tech I	科技 I
+Tech II	科技 II
+Tech X	科技 X
+Thanks a ton! With this Orichalcum we can construct\nsome weapons in case the Galactic Federation decides to\ncome for us.	太感谢了！有了这些山铜，我们就能打造\n一批武器，以防银河联邦决定对我们\n动武。
+Thanks for the Magicite. This stuff seems pretty odd;\nit's not even from our galaxy.	多谢这些魔晶石。这东西透着股古怪，\n它甚至不是我们银河系的产物。
+That Broccolius... He's nothing but a sneaky\nVegggie Knight that will do anyone's bidding for the right\nprice.	那个布罗科利乌斯……他不过是个鬼鬼祟祟的\n蔬菜骑士，只要价钱合适，谁的话他都会听。
+The Antihero knows when to take action and fight for what they believe in. Gain\n2 points towards a random stat upon level up.	反英雄懂得何时出手，为自己的信念而战。每次升级时\n随机一项属性 +2。
+The Beehive Uniform smells like honey and is extremely light weight. The wearer's\nfall speed is greatly reduced.	蜂巢制服散发着蜂蜜的香甜，且极其轻盈。佩戴者的\n坠落速度大幅降低。
+The Blackmage	黑魔导士
+The Byfrost	霜冻星
+The Cathedral	大教堂
+The Creator	造物主
+The Crusader Uniform is a symbol of vigilance during a lifelong journey of\nspreading justice. Randomly gain 1 STR or FTH upon level up.	圣骑士制服是毕生伸张正义途中保持警觉的象征。\n每次升级时随机获得 1 点力量或信仰。
+The Destroyer has been weakened! He can now be\ndamaged by any weapon!	毁灭者被削弱了！现在任何武器都能\n对它造成伤害！
+The Destroyer is eating up planet cores at an astounding\nrate. We don't have much time to save what's left\nof this galaxy.	毁灭者正以惊人的速度吞噬星球核心。\n要拯救这座银河系剩下的部分，我们的\n时间不多了。
+The Destroyer's shields are back up! Shoot it again\nwith the MEGA WEAPON.	毁灭者的护盾恢复了！快再用\n终极武器轰击它！
+The Destroyer... He killed Atlas...	毁灭者……它杀了阿特拉斯……
+The Divine prophet himself seeks your audience.\nSearch for him in the Hollow Caverns system.	神圣先知亲自召见你。\n去空洞洞窟星系寻找他吧。
+The Dominator	主宰者
+The Echo Uniform is granted to individuals who have remarkable skill on the\nbattlefield. Randomly gain 1 DEX OR TEC upon level up.	回响制服授予在战场上展现非凡技艺之人。\n每次升级时随机获得 1 点敏捷或科技。
+The Fairy Uniform is bestowed upon those who aid others in battle. Gain 1 additional\nFTH upon level up.	妖精制服赐予在战斗中援助他人的善士。每次升级时\n额外获得 1 点信仰。
+The Galactic Fleet	银河舰队
+The Galaxy has been shaped and molded into what it is\ntoday by the hands of Gray Enigma's ruthless operatives.	这座银河系之所以变成今天这副模样，全都是\n经由灰影谜团冷酷特工之手塑造而成的。
+The Galaxy's primary\nform of currency.	银河系通用的\n主要货币。
+The Hero Uniform is awarded to citizens who have done a great deed. The wearer\nrecieves 5 bonus Crit Chance.	英雄制服授予立下丰功伟绩的公民。佩戴者\n获得 +5 额外暴击率。
+The Highwind	疾风长枪
+The Illuminate reside within the Chaos System, forging new types of life with\ntheir Arcane Thread. Some say that staring into an Illuminate's eyes will grant you\na glimpse into the future. That is if you don't melt into a steamy pile of goo first.	启明者栖居于混沌星系，以奥术丝线锻造全新的生命形态。有人说，\n凝视启明者的双眸能让你窥见未来——前提是你没有先融化成\n一滩冒着热气的黏液。
+The Machine	战争机器
+The Necro is a remnant of the dark ages. Tales are told of a flowing darkness\nthat could take any form and consume planets whole. This darkness eventually was\nencased in a magical ore, but recent reports show that these ores are releasing\ndarkness at an astounding rate. The Necro are born out of this darkness.	死灵族是黑暗时代的遗存。传说曾有一股流动的黑暗能化作任意形态，\n吞噬整颗星球。这股黑暗最终被封印在魔法矿石中，但近期报告显示\n这些矿石正以惊人速度释放黑暗。死灵族便诞生于这片黑暗之中。
+The Overseer spawns minions to do its bidding. These slimey eyeball creatures\nconduct their work within the shadows, for one day the great Overseer will consume\nthe sun and rule the Galaxy of darkness.	监视者会繁衍爪牙替自己效命。这些黏糊糊的眼球生物在暗影中\n行事，静待有朝一日伟大的监视者吞噬太阳，统治黑暗的银河。
+The Pheonix Uniform is symbolic of a higher being. 20% chance to immediately\nrestore all HP when HP reduced to 1.	凤凰制服是高阶存在的象征。生命降至 1 点时，\n有 20% 几率立即回满全部生命。
+The President's Uniform is only for true leaders. Touching a relic will grant\n6 portals uses instead of 3.	总统制服唯属于真正的领袖。触碰遗物时获得的\n传送门使用次数由 3 次增至 6 次。
+The Tiki are an accidental race created from a Gallatrian Alchemist. By infusing\na Great White Tree with liquid Aether, the tree bore magical fruit. Eventually the\nfruit fell and bursted, allowing the magical Tiki to emerge. They quickly found\nand ate their creator.	提基族是加拉特里亚炼金术士意外造就的种族。他将液态以太注入\n巨型白树，令其结出魔法果实。最终果实坠地炸裂，神奇的提基族\n从中诞生——并很快找到并吃掉了他们的创造者。
+The Trogon are a bird-like race that are mainly used for transporting goods. They\ncan travel at high speeds in the air, carrying weight that is well over a ton.\nSome say that their planet of origin was overtaken by a big purple monstrosity.	咬鹃族是鸟类形态的种族，主要负责货物运输。他们能在空中高速\n飞行，负重远超一吨。有人说他们的母星已被一只巨大的紫色怪物\n占领。
+The Whisperwood	低语森林
+The Whitemage	白魔导士
+The Wyvern	飞龙重炮
+The Zapper	电击重炮
+The beings in the sky called out to me... They\nsaid the Creator is returning.	苍穹之上的存在向我发出了呼唤……他们\n说，造物主即将归来。
+The beings in the sky... I've finally seen them.\nWhen one injects siphoned Aethercite into their\nbloodstream, their senses become heightened and unbound.	苍穹之上的存在……我终于见到他们了。\n当人将萃取的以太晶石注入血管时，\n感官便会无限放大，挣脱一切束缚。
+The galaxy is saved because of you, cadet.	银河系因你而得救，学员。
+The harsh desert planet of Bagdaboo is home to many types of creatures, one of\nwhich is the armored-like Scaled. These reptilians ride across the dunes in hopes\nof pillaging weak colonies and stealing their precious metals. 	严酷的沙漠星球巴格达布栖息着诸多生物，身披甲壳般的鳞甲族便是\n其中之一。这些爬行类穿越沙丘，企图劫掠弱小殖民地并窃取\n珍贵金属。 
+The highly intelligent and skilled Broccolites beam from planet to planet in\nsearch of rare materials. Typical lifespans for Broccolites range from 120 to 300\nyears since they can regrow body parts. Broccolite fingers are a famous delicacy\nin the Eastern Grid of the Galaxy, and no one even has to die!	聪慧灵巧的西兰花族穿梭于各星球之间搜寻稀有材料。由于身体部位\n可以再生，西兰花族的寿命通常在 120 至 300 年之间。西兰花族的\n手指是银河东区著名的美味佳肴，而且根本不必伤及性命！
+The jolly Oompa are dumb as they come. They like to sit at popular intersections\nof galactic freeways with their mouths open, consuming whatever passerbys throw\nat them. Jumping into an Oompa's mouth and trying to escape was a national pastime\nfor awhile until too many people got eaten. It is now illegal to do.	乐呵呵的乌姆帕蠢到极点。他们喜欢张大嘴巴坐在银河高速路的\n热门路口，路人扔什么就吞什么。跳进乌姆帕嘴里再试图逃出来\n曾一度是全民娱乐，直到被吃掉的人实在太多，如今已被明令禁止。
+The last bit of materials needed are 100 Planet Stones,\n50 Oricalcum, and 20 Flamethysts.	最后还差一点材料：100 块行星石、\n50 块山铜，以及 20 颗烈焰紫晶。
+The mysterious Boogoo are constantly screaming. Being the only race banned from\nGalactic Markets, Boogoos generally stick to themselves. Many people believe\nBoogoos are easily scared of everything around them, promting them to scream\nbloody murder nearly every second of their existence.	神秘的布古族总在尖叫。作为唯一被银河市场禁止入内的种族，\n布古族通常独来独往。许多人认为布古族对周遭一切都极易受惊，\n以至于活着的每一秒几乎都在撕心裂肺地尖叫。
+There are more... There must be more... I cannot\ngo on without his comforting gaze upon our galaxy...	一定还有更多……一定还有……没有他\n慈爱的目光注视着银河系，我根本活不下去……
+These devout cadets utilize support magic in order to aid\nallies in need.	这些虔诚的学员运用辅助魔法，\n为身陷困境的盟友提供支援。
+These goggles are worn by master Datamancers. Gain bonus movement speed and\ngain 1 TEC upon level up.	数据术士大师佩戴的护目镜。获得额外移动速度，\n且每次升级时科技 +1。
+This damn Aether Reactor ain't workin' anymore. Looks\nlike I'll need a brand new Aethercrystal to get this\nup and running again.	这该死的以太反应堆罢工了。看来\n我得弄块全新的以太水晶，才能让它\n重新运转起来。
+This is good news. I've had faith in Faust since\nthe beginning.	真是好消息。我从一开始就笃信浮士德。
+This is not your ship!	这不是你的飞船！
+This monster is one of my greatest creations.	这头怪物是我最得意的杰作之一。
+This rebellion is the single greatest event of our history.\nLeaving the corrupt Galactic Federation will allow us to\nsoar to new heights as a free planet!	这场起义是我们历史上最伟大的壮举。\n脱离腐败的银河联邦，将让我们作为一颗\n自由的星球腾飞至全新的高度！
+This scarf was worn by the legendary warriors who died fighting the dark\nmonstrosity long ago. Gain 1 STR upon level up.	这条围巾曾属于远古时期与黑暗巨兽激战而死的传奇战士。\n每次升级时力量 +1。
+This talk of corruption and 'freedom' is just propoganda to\nconvince people to help further his twisted agenda.	他嘴里所谓的腐败和“自由”，不过是用来\n煽动民众、推行他那扭曲野心的政治宣传罢了。
+This treaty... This will change everything! This\nis the last piece of the puzzle that will convince\nStarlight to stay within the Federation.	这份条约……它将改变一切！这就是说服\n星光星继续留在联邦的最后一块拼图。
+This was probably his last effort to convince you\nand Starlight's people of how 'corrupt' the federation is.\nHe'll stop at nothing to further his agenda!	这八成是他最后的手段，好让你和星光星的\n民众相信联邦有多“腐败”。为了达成目的，\n他什么事都干得出来！
+This weapon... We could defeat the Destroyer and then\nrule the galaxy...	这件武器……我们不仅能击败毁灭者，\n甚至还能统治整个银河系……
+Thornwall	荆棘之墙
+Thrasher	猛击者
+Throw a Plasma Gadget towards mouse cursor.\nIt explodes after a short duration. Scales with Tech.	朝鼠标指针方向投掷一颗等离子装置，\n短时间后爆炸。伤害随科技提升。
+Throw the syringe on the floor and refuse to join Faust's Church.	把注射器摔在地上，拒绝加入浮士德教会。
+Thunderworm	雷霆虫
+Thunderworm Emblem	雷虫徽章
+Tier 1.\nA shiny Token. Used\nto forge items.	1 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 10.\nA shiny Token. Used\nto forge items.	10 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 2.\nA shiny Token. Used\nto forge items.	2 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 3.\nA shiny Token. Used\nto forge items.	3 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 4.\nA shiny Token. Used\nto forge items.	4 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 5.\nA shiny Token. Used\nto forge items.	5 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 6.\nA shiny Token. Used\nto forge items.	6 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 7.\nA shiny Token. Used\nto forge items.	7 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 8.\nA shiny Token. Used\nto forge items.	8 阶。\n闪亮的徽记，\n用于锻造物品。
+Tier 9.\nA shiny Token. Used\nto forge items.	9 阶。\n闪亮的徽记，\n用于锻造物品。
+Tiki	提基族
+Titan	泰坦
+Titan Armor	泰坦护甲
+Titan Helm	泰坦头盔
+Titans are pure mechanical beings used for constructing massive planetary\nstructures. Despite them being just moving metal parts, some say they make the\ngreatest of friends and can have real feelings. The Council is currently at odds with\nthe legalization of intermechanical marriage.	泰坦是用于建造巨型行星建筑的纯机械生命。尽管只是活动的金属部件，\n仍有人称他们是最棒的挚友，拥有真实的情感。议会目前正就\n跨机械婚姻合法化争论不休。
+To see a Phantom is to see the universe. They are the perfect beings, forged\nwhen millions of dimensions clash into a single entity. A Phantom freely moves \nthrough time and space, and has witnessed the birth of existence as well as the\nend of it.	见幻影者，如见宇宙。他们是数百万维度碰撞融合而成的完美存在。\n幻影族自由穿梭于时空之中，见证了万物的诞生，也见证了万物的\n终结。
+Together we will ascend time and space and\ncreate many things of our own. We are now The Creators.	我们将共同超越时间与空间，创造属于\n我们的万物。如今，我们便是造物主。
+Together we will conquer the galaxy and... UHH I mean\ndefeat the monstrous Destroyer.	我们将一起征服银河系，然后……呃，我是说\n击败可怕的毁灭者！
+Together we will defeat Roland and his twisted agenda\nonce and for all.	我们联手，定能彻底粉碎罗兰和他那扭曲的\n阴谋。
+Together... You and I... We will rule this galaxy!	我们联手……你和我……将一起统治这座银河系！
+Took you long enough.	你可真够磨蹭的。
+Tornado	龙卷风
+Total EXP:	总经验:
+Total EXP: 	总经验: 
+Touching those Plague Hives makes the Plague Beast\nvunerable!	触碰那些瘟疫巢穴会让瘟疫巨兽\n暴露破绽！
+Tower Aegis	塔式神盾
+Towermage Armor	塔法师护甲
+Towermage Helm	塔法师头盔
+Travelers are believed to be direct descendants of the ones who ruled Earth.	旅者被认为是曾统治地球之人的直系后裔。
+Treant Card	树人卡牌
+Trees Chopped	砍伐树木
+Trees Chopped:	砍伐树木:
+Trickster	诡术师
+Trigoddess	三女神之剑
+Triple Shot	三重射击
+Trogon	咬鹃族
+Tropic Thunder	热带惊雷
+Trust in Faust. He's seen them.	相信浮士德吧。他亲眼见过他们。
+Turret	炮塔
+Twilight Shield	暮光之盾
+Twilight Staff	暮光法杖
+Tydus Ring	泰达斯之戒
+Typhoon IX	台风 IX
+Typical. An Agent full of promise throws his talents\naway...	不出所料。又一个大有前途的特工亲手\n葬送了自己的才能……
+Tyrannog Card	暴龙怪卡牌
+UNLOCKED AFTER COMPLETING 5 MISSIONS	完成 5 个任务后解锁
+Uh oh. Mech City deployed a defense Mech Dragon!\nIt already jammed our bomb!	糟了，机械城出动了防御用机械巨龙！\n它已经干扰了我们的炸弹！
+Uh oh... Effie looks pretty mad!	大事不妙……艾菲看起来气疯了！
+Ultima Armor	究极护甲
+Ultima Helm	究极头盔
+Ultimate Armors 	终极护甲 
+Ultimate Forge	终极熔炉
+Ultimate Gauntlets/Staffs	终极护手/法杖
+Ultimate Guns/Cannons	终极枪械/火炮
+Ultimate Helms	终极头盔
+Ultimate Shields/Droids 	终极护盾/无人机 
+Ultimate Swords/Lances	终极剑/长枪
+Ultrom Armor	奥创护甲
+Ultrom Helm	奥创头盔
+Uniform	制服
+Uniform: 	制服: 
+Uniform: Fleet Cadet	制服: 舰队学员
+Upgrade	升级
+Upgrade Lv.	升级等级 
+Upgrade Lv.2	升级 Lv.2
+Urug Egg	乌鲁格蛋
+Urugorak	乌鲁戈拉克
+Urugorak Card	乌鲁戈拉克卡牌
+Urugorak's Hat	乌鲁戈拉克之帽
+Urugorak's Tooth	乌鲁戈拉克之牙
+Use	使用
+Use for a random\nmessage and GetComponent.<Animation>().	使用后随机显示一条\n消息并播放动画。
+Use this to acquire\nthe Darkfire Combat\nChip.	使用后可获得\n暗火战斗芯片。
+Use to sacrifice\nyourself & unlock a\npowerful being.	使用后献祭自身\n以解锁一位\n强大的存在。
+Used to forge\nPrisms at Mech city.	用于在机械之城\n锻造棱镜。
+Used to forge Ultimate\nGear at Mech City.	用于在机械之城\n锻造终极装备。
+Using both destructive magic and technolgy, Datamancers\nwatch from afar as opponets collapse into nothing.	数据术士兼具毁灭性魔法与尖端科技，\n只需在远处静观对手化为乌有。
+Utility Belt	多功能腰带
+VIT	体力
+VIT +1	体力 +1
+Vaati Ring	瓦蒂之戒
+Valflame	瓦尔烈焰
+Variant	变体
+Variant: 	变体: 
+Variant: 1	变体: 1
+Variants Unlocked: 0%	变体解锁: 0%
+Vengeance	复仇者
+Vengeful Spirit	复仇之灵
+Video	画面
+Vigilante Armor	义警护甲
+Vigilante Helm	义警头盔
+Vigor Seed	活力种子
+Viking XXVII	维京 XXVII
+Vinewhip	藤鞭法杖
+Vitality	体力
+Vitality I	体力 I
+Vitality II	体力 II
+Vitality X	体力 X
+Volt Sniper	伏特狙击炮
+Volume	音量
+Vorpal Armor	斩首护甲
+Vorpal Helm	斩首头盔
+Vorpal Hood	斩首兜帽
+Vorpal RPG	斩首火箭筒
+Voyager Armor	航海家护甲
+Voyager Helm	航海家头盔
+WASD: Movement	WASD: 移动
+WEAPON	武器
+WEAPON EXP	武器经验
+WEAPON LEVEL UP	武器升级！
+WEAPON LEVEL UP!	武器升级！
+WHAT!? How could you...	什么！？你怎么敢……
+WHITEMAG 09	白魔导机 09
+WYVRN 77	飞龙机 77
+Waiting on other players...	正在等待其他玩家...
+Wallace's Helm	华莱士头盔
+Wallace's Lance	华莱士之枪
+Wanderer	漫游者
+Wanderers are believed to be direct descendants of the ones who ruled planet\nEarth. Ambitious and selfish, these people have spent countless years building\nand inventing new Droid Combat Technology to maintain a powerful position within\nthe Galaxy.	人们相信漫游者是曾统治地球之人的直系后裔。他们野心勃勃\n且自私自利，耗费无数岁月研发新型无人机战斗科技，以维持\n自身在银河中的强势地位。
+Want a pack of Slithium Slugs? A gram of Floob? The only way to get your hands on\nillegal galactic drugs is to meet a Shlaami. They are cunning, mischievous, and know\nhow to throw a party.	想要一包滑锂鼻涕虫？还是一克弗鲁布？想搞到银河违禁药，\n唯一的途径就是找史拉米。他们狡猾、爱捣蛋，而且深谙如何\n举办一场狂欢派对。
+War-Forged Gun	战铸重炮
+Ward	护盾
+Warning: this will delete all \ncharacters and all progress	警告：此操作将删除所有\n角色与全部游戏进度
+Warning: this will restore default Ship and \ndelete all blocks in storage & inventory	警告：此操作将恢复默认飞船，并\n删除仓库与背包中的所有方块
+Wasp	毒蜂
+Wasp Card	黄蜂卡牌
+We did it. Effie and the Galactic Federation will\nbother Starlight no more!	我们成功了。艾菲和银河联邦再也无法\n染指星光星了！
+We did it. Roland's rebellion has been quelled and Starlight\nwill remain in the Galactic Federation.	我们做到了。罗兰的叛乱已被平息，星光星\n将继续留在银河联邦之中。
+We must destroy the MEGA WEAPON, no one man should have all that power.	我们必须摧毁超级武器，任何个人都不应掌握如此庞大的力量。
+We must forge him a gift. Go to Minister Odin\nand report my findings, so he may spread the word\nof Faust.	我们必须为他铸造一份献礼。去找奥丁牧师，\n向他汇报我的发现，好让他将浮士德的\n福音传遍四方。
+We only train the best operatives in the Galaxy.	我们只训练全银河系最顶尖的特工。
+We shall rule the Galaxy and become gods\nwalking amongst mere mortals! Come with me, to Mech\nCity!	我们将统治银河系，成为行走于凡人\n之间的神明！跟我一起去机械城吧！
+We're not really sure where he came from. He doesn't\nseem to speak very much.	我们也不太清楚他从哪儿来的。他似乎\n不太爱说话。
+We've fought for our independence from tyrannical\ngovernments before. This is no different.	我们过去也曾为摆脱暴政统治、争取独立而战。\n这一次毫无二致。
+Wealth Trophy	财富奖杯
+Well... I should lessen my burden of treasures if I\nhope to continue my journey.	唉……要是还想继续赶路，我最好把身上的\n宝物减轻一点负担。
+What a pleasure it is to meet a follower of Faust!	真高兴能见到浮士德的追随者！
+What is that? You're confused?	怎么了？你很困惑吗？
+What!? Someone hired SPACE PIRATES to steal and guard\nthis treaty!? 	什么！？有人雇佣太空海盗偷走了这份条约，\n还派他们把守！？
+What!?! You TOO!? How could you be a such blind\npawn in Effie's plans!?!?	什么！？连你也是！？你怎么能甘心当艾菲\n计划里一颗盲目的棋子！？！？
+What? You've seen Dragonslayer Ringabolt!? That\nhammer-headed buffoon owes me a rematch.	什么？你见过屠龙者林加博尔特！？那个\n榆木脑袋的蠢货还欠我一场重赛呢。
+When equipped with a gun or cannon, gain 15 Movement\nspeed, 15 dash speed, and 25% chance to nullify damage\nfor 20 seconds.	装备枪械或火炮时，获得 +15 移动速度、\n+15 冲刺速度，以及 25% 几率免疫伤害，\n持续 20 秒。
+Where is Faust? Why don't I feel his presence anymore?	浮士德在哪儿？为什么我再也感受不到他的存在了？
+White Piercer	纯白穿刺者
+Whitewhorl Armor	白旋护甲
+Whitewhorl Helm	白旋头盔
+Who would've thought Mech City had a defense like\nthat!?	谁能想到机械城居然还藏着那种\n防御武器！？
+Whoa chill bro, I'm friendly.	哇，冷静点兄弟，我是友军。
+Wicked	邪灵
+Wicked Card	邪恶怪卡牌
+Willowwart Card	柳瘤怪卡牌
+Windowed	窗口化
+Wisdom Seed	智慧种子
+Wisp	幽光
+Wisp Card	鬼火卡牌
+With our reactor back online we'll be able to see the\nDestroyer's whereabouts.	反应堆恢复上线后，我们就能追踪到\n毁灭者的行踪了。
+Wizened	智老族
+Wolt's Thunder	沃尔特之雷
+Worg	座狼族
+Worgs have been banned from all Galactic Markets. They simply cannot behave\nthemselves due to an insatiable hunger for flesh and blood. Some say that Worgs\neating their own family members is not that uncommon.	座狼族已被所有银河市场封禁。因对血肉永不满足的饥渴，他们根本\n无法安分守己。有人说座狼族吃掉自家亲人也并不罕见。
+WorkBot MMXII	工程机器人 MMXII
+World Fragment	世界碎片
+World Reborn	世界重生
+World's End	世界尽头
+Worm	蠕虫
+Worm Card	蠕虫卡牌
+Wow, I didn't think you'd do it.	哇哦，真没想到你还真下了手。
+Wraith Armor	怨灵护甲
+Wraith Helm	怨灵头盔
+Wraithslayer	斩灵剑
+Wrath Aura	狂怒光环
+Wyvern	双足飞龙
+Wyvern Bone	飞龙骨炮
+Wyvern Card	飞龙卡牌
+YES	是
+YOU CAN OPEN YOUR INVENTORY WITH THE (TAB) KEY. TO\nACCESS THE MENU AND VIEW OTHER CONTROLS, JUST HIT\nTHE (ESC) KEY.	您可以按 (TAB) 键打开背包。如需\n打开菜单或查看其他按键操作，请按\n(ESC) 键。
+YOU WILL FINALLY BECOME ONE WITH THE CREATOR.	你终将与造物主融为一体。
+YOU'RE DONE FOR!!! GET TO THE PORTALS NOW!	你完蛋了！！！快跑向传送门！
+Yes... Now you are ready for the true test.\nUse your new found power to defeat the CREATOR\nhimself.	没错……现在你已准备好迎接真正的试炼。\n用你新获得的力量，去击败造物主\n本人吧！
+Yes... This is what we needed!	没错……这就是我们需要的！
+Yeti	雪人
+Yeti Card	雪人卡牌
+Yojimbo Armor	保镖护甲
+Yojimbo Helm	保镖头盔
+Yoshimitsu Armor	吉光护甲
+Yoshimitsu Helm	吉光头盔
+You better hurry up. The Destroyer is about to swallow\nMech City's planet core.	你最好动作快点。毁灭者马上就要吞噬\n机械城的星球核心了。
+You don't have what it takes to join Gray Enigma.	你还不具备加入灰影谜团的资格。
+You don't look like you're a denizen of Starlight.	你看起来不像星光星的居民。
+You don't look like you're part of the Rebellion.	你看起来不像起义军的人。
+You feel Boizu's sick tunes coursing through your veins. Their rhythmic power\ngrants bonus dash speed and jump height.	你能感受到博伊祖的动感节拍在血脉中奔涌。律动的力量\n为你提供额外的冲刺速度与跳跃高度。
+You fool! I'll go to Mech City myself and rid the\ngalaxy of the Destroyer myself!	蠢货！那我就亲自去机械城，亲手替\n银河系除掉毁灭者！
+You missed out on becoming something great.	你错失了成就伟业的机会。
+You must be so proud of killing me.	杀了我，你一定很得意吧。
+You were my favorite cadet. You had such potential...	你曾是我最看好的学员，你本该前途无量……
+You're looking to be the top of the class, agent.	看来你是这批人里的尖子生啊，特工。
+You're on the wrong side. Freedom will be victorious\nin the battle in Mech City.	你站错队了。在机械城的决战中，自由\n必将赢得胜利。
+You're shaping up to be one of our greatest agents,\n my friend.	你正成长为我们最出色的特工之一，\n我的朋友。
+You've chosen machines over our Creator.	你选择了冰冷的机械，而不是我们的造物主。
+You've forgotten that I am Faust, the\nCreator's true prophet.	你忘了，我可是浮士德，造物主\n真正的先知。
+You've made a grave mistake...	你犯了一个致命的错误……
+You've proven yourself to be quite the killing machine...	你已经证明了自己是个不折不扣的杀戮机器……
+You... You have forsaken me!?	你……你竟然背弃了我！？
+Zeig	泽格
+Zeig Badge	泽格勋章
+Zeig offers you the Enigma Bomb, which is to be placed within\nMech City. Despite it being filled with innocents civilians\nand merchants, Mech City's Destruction is your final mission.	齐格将谜团炸弹交给你，命你将其安放在机械城内。\n尽管城中满是无辜的平民与商贩，\n摧毁机械城仍是你最后的使命。
+Zephyr	微风石
+Zephyr Emblem	微风徽章
+Zweihander	双手巨剑
+[1-6 Keys]	[1-6 键]
+[ATK +2]\n[DEX +2]\n[MAG +2]	[攻击 +2]\n[敏捷 +2]\n[魔力 +2]
+[DEX +2]\n[TEC +2]	[敏捷 +2]\n[科技 +2]
+[MAG +2]\n[FTH +2]	[魔力 +2]\n[信仰 +2]
+[TEC +2]\n[MAG +2]	[科技 +2]\n[魔力 +2]
+[VIT +2]\n[ATK +2]	[体力 +2]\n[攻击 +2]
+[VIT +2]\n[DEX +2]	[体力 +2]\n[敏捷 +2]
+[VIT +2]\n[DEX +4]\n[TEC +8]	[体力 +2]\n[敏捷 +4]\n[科技 +8]
+[VIT +2]\n[DEX +6]\n[TEC +6]	[体力 +2]\n[敏捷 +6]\n[科技 +6]
+[VIT +2]\n[DEX +8]\n[TEC +4]	[体力 +2]\n[敏捷 +8]\n[科技 +4]
+[VIT +2]\n[FTH +2]	[体力 +2]\n[信仰 +2]
+[VIT +2]\n[MAG +4]\n[FTH +8]	[体力 +2]\n[魔力 +4]\n[信仰 +8]
+[VIT +2]\n[MAG +6]\n[FTH +6]	[体力 +2]\n[魔力 +6]\n[信仰 +6]
+[VIT +2]\n[MAG +8]\n[FTH +4]	[体力 +2]\n[魔力 +8]\n[信仰 +4]
+[VIT +2]\n[TEC +4]\n[MAG +8]	[体力 +2]\n[科技 +4]\n[魔力 +8]
+[VIT +2]\n[TEC +6]\n[MAG +6]	[体力 +2]\n[科技 +6]\n[魔力 +6]
+[VIT +2]\n[TEC +8]\n[MAG +4]	[体力 +2]\n[科技 +8]\n[魔力 +4]
+[VIT +4]\n[ATK +8]\n[TEC +2]	[体力 +4]\n[攻击 +8]\n[科技 +2]
+[VIT +4]\n[DEX +8]\n[FTH +2]	[体力 +4]\n[敏捷 +8]\n[信仰 +2]
+[VIT +4]\n[TEC +2]\n[FTH +8]	[体力 +4]\n[科技 +2]\n[信仰 +8]
+[VIT +6]\n[ATK +6]\n[TEC +2]	[体力 +6]\n[攻击 +6]\n[科技 +2]
+[VIT +6]\n[DEX +6]\n[FTH +2]	[体力 +6]\n[敏捷 +6]\n[信仰 +2]
+[VIT +6]\n[TEC +2]\n[FTH +6]	[体力 +6]\n[科技 +2]\n[信仰 +6]
+[VIT +8]\n[ATK +4]\n[TEC +2]	[体力 +8]\n[攻击 +4]\n[科技 +2]
+[VIT +8]\n[DEX +4]\n[FTH +2]	[体力 +8]\n[敏捷 +4]\n[信仰 +2]
+[VIT +8]\n[TEC +2]\n[FTH +4]	[体力 +8]\n[科技 +2]\n[信仰 +4]
+[b Key] Enter Build Mode	[B 键] 进入建造模式
+iBOT 58	智能机 58
+you Bolgon's friend.	你是博尔贡的朋友。
+Larry's Combat Chips	Larry 的战斗芯片

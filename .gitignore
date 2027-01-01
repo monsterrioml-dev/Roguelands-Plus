@@ -1,0 +1,13 @@
+# Build outputs & release packages
+dist/
+build/
+*.dll
+*.exe
+*.pdb
+*.zip
+
+# Local logs & temporary files
+untranslated.txt
+*.log
+.DS_Store
+Thumbs.db
