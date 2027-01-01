@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 
 namespace RoguelandsZH
 {
-    [BepInPlugin("com.antigravity.roguelandszh", "Roguelands Full Chinese Localization", "1.1.1")]
+    [BepInPlugin("com.antigravity.roguelandszh", "Roguelands Full Chinese Localization", "1.2.0")]
     public class RoguelandsZHPlugin : BaseUnityPlugin
     {
         internal static RoguelandsZHPlugin Instance;
@@ -33,6 +33,7 @@ namespace RoguelandsZH
         private static string _pluginDir;
         private static string _untranslatedPath;
         private static bool _inHook;
+        private float _activeScanTimer;
 
         private struct OrigFontInfo
         {
@@ -103,9 +104,11 @@ namespace RoguelandsZH
 
             var harmony = new Harmony("com.antigravity.roguelandszh");
             harmony.PatchAll(typeof(TextMeshPatches));
+            harmony.PatchAll(typeof(TxtScriptPatches));
+            harmony.PatchAll(typeof(PortalScriptPatches));
 
             SceneManager.sceneLoaded += OnSceneLoaded;
-            Log.LogInfo("RoguelandsZH loaded! Translations: " + ExactMap.Count + ", Font: " + (ZhFont != null ? ZhFont.name : "NULL"));
+            Log.LogInfo("RoguelandsZH v1.2.0 loaded! Translations: " + ExactMap.Count + ", Font: " + (ZhFont != null ? ZhFont.name : "NULL"));
         }
 
         private void Start()
@@ -124,6 +127,50 @@ namespace RoguelandsZH
                 LoadTranslations();
                 TranslateAllSceneTextMeshes();
                 Log.LogInfo("Reloaded translations.txt! Count: " + ExactMap.Count);
+            }
+
+            // Lightweight periodic sweep for dynamically instantiated prefabs with baked English TextMeshes
+            _activeScanTimer -= Time.deltaTime;
+            if (_activeScanTimer <= 0f)
+            {
+                _activeScanTimer = 0.8f;
+                TranslateActiveTextMeshes();
+            }
+        }
+
+        internal static void TranslateActiveTextMeshes()
+        {
+            try
+            {
+                TextMesh[] active = FindObjectsOfType<TextMesh>();
+                for (int i = 0; i < active.Length; i++)
+                {
+                    TranslateTextMeshInstance(active[i]);
+                }
+            }
+            catch { }
+        }
+
+        internal static void TranslateTextMeshInstance(TextMesh tm)
+        {
+            if (tm == null) return;
+            string cur = tm.text;
+            if (string.IsNullOrEmpty(cur)) return;
+            if (!ContainsAsciiLetter(cur))
+            {
+                if (ContainsCJK(cur) && tm.font != ZhFont) ApplyChineseFont(tm, cur);
+                return;
+            }
+            string translated = Translate(cur);
+            if (translated != cur)
+            {
+                _inHook = true;
+                try
+                {
+                    ApplyChineseFont(tm, translated);
+                    tm.text = translated;
+                }
+                finally { _inHook = false; }
             }
         }
 
@@ -622,6 +669,114 @@ namespace RoguelandsZH
                     _inHook = false;
                 }
             }
+        }
+
+        [HarmonyPatch(typeof(TxtScript))]
+        internal static class TxtScriptPatches
+        {
+            [HarmonyPatch("Awake")]
+            [HarmonyPostfix]
+            static void AwakePostfix(TxtScript __instance)
+            {
+                if (!EnablePluginConfig.Value || __instance == null) return;
+                try
+                {
+                    TextMesh[] all = __instance.GetComponentsInChildren<TextMesh>(true);
+                    bool isCrit = __instance.isCrit;
+                    if (!isCrit)
+                    {
+                        for (int i = 0; i < all.Length; i++)
+                        {
+                            if (all[i] != null && all[i].text != null &&
+                                all[i].text.IndexOf("CRIT", StringComparison.OrdinalIgnoreCase) >= 0)
+                            {
+                                isCrit = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (isCrit)
+                    {
+                        __instance.isCrit = true;
+                        __instance.transform.localScale = __instance.transform.localScale * 1.22f;
+                        for (int i = 0; i < all.Length; i++)
+                        {
+                            TextMesh tm = all[i];
+                            if (tm == null) continue;
+                            _inHook = true;
+                            try
+                            {
+                                ApplyChineseFont(tm, "暴击！");
+                                tm.fontStyle = FontStyle.Bold;
+                                tm.text = "暴击！";
+                            }
+                            finally { _inHook = false; }
+                        }
+                        if (__instance.text != null)
+                        {
+                            if (__instance.text.Length > 0 && __instance.text[0] != null)
+                                __instance.text[0].color = new Color(1.0f, 0.14f, 0.14f, 1f);
+                            if (__instance.text.Length > 1 && __instance.text[1] != null)
+                                __instance.text[1].color = new Color(0.28f, 0.0f, 0.0f, 0.95f);
+                        }
+                    }
+                    else
+                    {
+                        for (int i = 0; i < all.Length; i++)
+                            TranslateTextMeshInstance(all[i]);
+                    }
+                }
+                catch { }
+            }
+
+            [HarmonyPatch("Update")]
+            [HarmonyPostfix]
+            static void UpdatePostfix(TxtScript __instance)
+            {
+                if (!EnablePluginConfig.Value || __instance == null || !__instance.isCrit) return;
+                if (__instance.text != null && __instance.text.Length > 0 && __instance.text[0] != null)
+                {
+                    // Shiny fiery crimson-red shimmer pulse
+                    float s = 0.5f + 0.5f * Mathf.Sin(Time.time * 28f);
+                    __instance.text[0].color = Color.Lerp(
+                        new Color(1.0f, 0.06f, 0.10f, 1f),
+                        new Color(1.0f, 0.62f, 0.20f, 1f),
+                        s);
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(PortalScript))]
+        internal static class PortalScriptPatches
+        {
+            private static void TranslatePortal(PortalScript portal)
+            {
+                if (!EnablePluginConfig.Value || portal == null) return;
+                try
+                {
+                    TextMesh[] all = portal.GetComponentsInChildren<TextMesh>(true);
+                    for (int i = 0; i < all.Length; i++)
+                        TranslateTextMeshInstance(all[i]);
+                }
+                catch { }
+            }
+
+            [HarmonyPatch("Awake")]
+            [HarmonyPostfix]
+            static void AwakePostfix(PortalScript __instance) { TranslatePortal(__instance); }
+
+            [HarmonyPatch("OnTriggerEnter")]
+            [HarmonyPostfix]
+            static void OnTriggerEnterPostfix(PortalScript __instance) { TranslatePortal(__instance); }
+
+            [HarmonyPatch("SE")]
+            [HarmonyPostfix]
+            static void SEPostfix(PortalScript __instance) { TranslatePortal(__instance); }
+
+            [HarmonyPatch("SetName")]
+            [HarmonyPostfix]
+            static void SetNamePostfix(PortalScript __instance) { TranslatePortal(__instance); }
         }
     }
 }

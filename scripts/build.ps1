@@ -32,6 +32,7 @@ Write-Host "[1/2] Compiling RoguelandsZH.dll..." -ForegroundColor Cyan
     /r:"$managed\System.dll" `
     /r:"$managed\System.Core.dll" `
     /r:"$managed\UnityEngine.dll" `
+    /r:"$managed\Assembly-CSharp.dll" `
     /r:"$bepCore\BepInEx.dll" `
     /r:"$bepCore\0Harmony.dll" `
     "$repoRoot\src\RoguelandsZH\RoguelandsZH.cs"

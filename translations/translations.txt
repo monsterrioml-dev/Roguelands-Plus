@@ -368,7 +368,8 @@ CONTINUE	继续
 CONTROLS	按键设置
 CREATE	创建
 CREDITS	星币
-CRIT!	暴击!
+CRIT!	暴击！
+CRIT	暴击！
 Cadet Buckler	学员小圆盾
 Cain's Lance	凯恩之枪
 Caius Card	凯乌斯卡牌
