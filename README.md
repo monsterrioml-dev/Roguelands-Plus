@@ -2,7 +2,7 @@
 
 > **《Roguelands》社区增强整合包** — 无损全中文汉化 + 现代化体验修复（像素地形雷达、怪物血条、背包/仓库一键整理、徽章一键熔铸、合成属性预览、装备品级流光、Boss 无阻塞警报等）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0%20(No%20Claude)-red.svg)](LICENSE)
 [![BepInEx 5 x86](https://img.shields.io/badge/BepInEx-5.4.x%20(x86)-green.svg)](https://github.com/BepInEx/BepInEx/releases)
 [![Unity 5.5.1](https://img.shields.io/badge/Unity-5.5.1f1%20Mono-lightgrey.svg)](#)
 
@@ -82,5 +82,6 @@ pwsh ./scripts/build.ps1 -GameDir "F:\SteamLibrary\steamapps\common\Roguelands" 
 
 ## 协议与声明
 
-- 代码基于 **[MIT License](LICENSE)** 开源。
-- 请同时参阅 [AI_USAGE_POLICY.md](AI_USAGE_POLICY.md)（反克劳德与未授权 AI 训练声明）。
+- 本项目采用 **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)** 发布：
+  - 对全球普通玩家、个人开发者、开源社区与学术研究保持完全宽松的 MIT 授权（可自由使用、修改、二次开发与分发）。
+  - 明确将 **Anthropic, PBC** 及其关联主体与模型/爬虫（Claude、ClaudeBot、Claude-Web、anthropic-ai 等）列为除外对象（Excluded Party），保留全部文本与数据挖掘权利（TDM Opt-out）。

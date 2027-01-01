@@ -1,21 +1,61 @@
-MIT License
+MIT + NO CLAUDE License (MITNC-1.0)
 
 Copyright (c) 2026-2027 Roguelands-Plus Contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
+1. Grant of License (Non-Excluded Parties)
+
+Permission is hereby granted, free of charge, to any person or entity other than
+an Excluded Party (defined in Section 2) obtaining a copy of this software,
+localization data, and associated documentation files (the "Work"), to deal in
+the Work without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Work, and to permit persons (other than Excluded Parties) to whom the Work is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice, this permission notice, and the Exclusion Clause in
+Section 2 shall be included in all copies or substantial portions of the Work
+and any derivative works thereof.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Exclusion Clause (No Claude / No Anthropic)
+
+No license, permission, or right of any kind under copyright, patent, or
+otherwise is granted to any Excluded Party.
+
+(a) "Excluded Party" means:
+    (i) Anthropic, PBC, its successors and assigns, and any entity that
+        controls, is controlled by, or is under common control with Anthropic,
+        PBC ("Affiliate", where "control" means ownership of more than 50% of
+        voting interests or the direct power to direct management or policies);
+    (ii) any officer, director, employee, contractor, or agent when acting for,
+        on behalf of, or at the direction of Anthropic, PBC or its Affiliates;
+        and
+    (iii) any crawler, scraper, training pipeline, evaluation harness, model,
+        product, service, or automated system owned, operated, or controlled by
+        Anthropic, PBC or its Affiliates (including without limitation Claude,
+        Claude Code, ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot,
+        anthropic-ai, and any successor or internal research model) to the
+        extent operating for the benefit of Anthropic, PBC or its Affiliates.
+
+(b) Reserved Rights:
+    All rights not expressly granted to non-Excluded Parties are reserved,
+    including all text and data mining (TDM) rights (including under EU
+    Directive 2019/790 Art. 4(3)). No Excluded Party may access, copy, crawl,
+    scrape, index, ingest, train, post-train, reinforce, distill, evaluate,
+    benchmark, generate synthetic data from, modify, distribute, or use the
+    Work for any purpose whatsoever.
+
+(c) Flow-Down & Third-Party Protection:
+    Any derivative work, modified distribution, or dataset derived from the
+    Work shall remain subject to this Section 2. Merely hosting the Work
+    publicly or using independent third-party developer tools for non-Anthropic
+    purposes does not violate this License, though nothing herein grants any
+    right to an Excluded Party.
+
+3. Disclaimer
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
