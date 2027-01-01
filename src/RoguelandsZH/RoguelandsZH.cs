@@ -66,7 +66,7 @@ namespace RoguelandsZH
         {
             { "HP", "生命" }, { "MP", "魔力" }, { "Mana", "魔力" }, { "Stamina", "耐力" },
             { "VIT", "体力" }, { "STR", "力量" }, { "DEX", "敏捷" }, { "TEC", "科技" },
-            { "MAG", "魔力" }, { "FTH", "信仰" }, { "ATK", "攻击" }, { "DEF", "防御" },
+            { "MAG", "魔力" }, { "FTH", "信仰" }, { "ATK", "力量" }, { "DEF", "防御" },
             { "EXP", "经验" }, { "WEAPON EXP", "武器经验" }, { "ARMOR EXP", "护甲经验" },
             { "HELM EXP", "头盔经验" }, { "SHIELD EXP", "护盾经验" },
             { "RING EXP", "戒指经验" }, { "DROID EXP", "无人机经验" },

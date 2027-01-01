@@ -48,7 +48,7 @@
 +3 Strength	力量 +3
 +3 Tech	科技 +3
 +3 Vitality	体力 +3
-+5 ATK Food.	+5 攻击食物。
++5 ATK Food.	+5 力量食物。
 +5 DEX Food.	+5 敏捷食物。
 +5 MAG Food.	+5 魔力食物。
 +7 Dexterity	敏捷 +7
@@ -159,7 +159,7 @@ ALSO, YOU CAN QUICK CRAFT ITEMS AND GEAR THAT YOU'VE\nALREADY UNLOCKED BY CLICKI
 ARMOR	护甲
 ARMOR EXP	护甲经验
 ARMOR LEVEL UP!	护甲升级！
-ATK	攻击
+ATK	力量
 Abraxas	阿布拉克萨斯
 Accept	接受
 Actually I'm gonna side with the Destroyer and kill all of humanity.	其实我打算站在毁灭者那边，消灭全人类。
@@ -1827,11 +1827,11 @@ Zephyr	微风石
 Zephyr Emblem	微风徽章
 Zweihander	双手巨剑
 [1-6 Keys]	[1-6 键]
-[ATK +2]\n[DEX +2]\n[MAG +2]	[攻击 +2]\n[敏捷 +2]\n[魔力 +2]
+[ATK +2]\n[DEX +2]\n[MAG +2]	[力量 +2]\n[敏捷 +2]\n[魔力 +2]
 [DEX +2]\n[TEC +2]	[敏捷 +2]\n[科技 +2]
 [MAG +2]\n[FTH +2]	[魔力 +2]\n[信仰 +2]
 [TEC +2]\n[MAG +2]	[科技 +2]\n[魔力 +2]
-[VIT +2]\n[ATK +2]	[体力 +2]\n[攻击 +2]
+[VIT +2]\n[ATK +2]	[体力 +2]\n[力量 +2]
 [VIT +2]\n[DEX +2]	[体力 +2]\n[敏捷 +2]
 [VIT +2]\n[DEX +4]\n[TEC +8]	[体力 +2]\n[敏捷 +4]\n[科技 +8]
 [VIT +2]\n[DEX +6]\n[TEC +6]	[体力 +2]\n[敏捷 +6]\n[科技 +6]
@@ -1843,13 +1843,13 @@ Zweihander	双手巨剑
 [VIT +2]\n[TEC +4]\n[MAG +8]	[体力 +2]\n[科技 +4]\n[魔力 +8]
 [VIT +2]\n[TEC +6]\n[MAG +6]	[体力 +2]\n[科技 +6]\n[魔力 +6]
 [VIT +2]\n[TEC +8]\n[MAG +4]	[体力 +2]\n[科技 +8]\n[魔力 +4]
-[VIT +4]\n[ATK +8]\n[TEC +2]	[体力 +4]\n[攻击 +8]\n[科技 +2]
+[VIT +4]\n[ATK +8]\n[TEC +2]	[体力 +4]\n[力量 +8]\n[科技 +2]
 [VIT +4]\n[DEX +8]\n[FTH +2]	[体力 +4]\n[敏捷 +8]\n[信仰 +2]
 [VIT +4]\n[TEC +2]\n[FTH +8]	[体力 +4]\n[科技 +2]\n[信仰 +8]
-[VIT +6]\n[ATK +6]\n[TEC +2]	[体力 +6]\n[攻击 +6]\n[科技 +2]
+[VIT +6]\n[ATK +6]\n[TEC +2]	[体力 +6]\n[力量 +6]\n[科技 +2]
 [VIT +6]\n[DEX +6]\n[FTH +2]	[体力 +6]\n[敏捷 +6]\n[信仰 +2]
 [VIT +6]\n[TEC +2]\n[FTH +6]	[体力 +6]\n[科技 +2]\n[信仰 +6]
-[VIT +8]\n[ATK +4]\n[TEC +2]	[体力 +8]\n[攻击 +4]\n[科技 +2]
+[VIT +8]\n[ATK +4]\n[TEC +2]	[体力 +8]\n[力量 +4]\n[科技 +2]
 [VIT +8]\n[DEX +4]\n[FTH +2]	[体力 +8]\n[敏捷 +4]\n[信仰 +2]
 [VIT +8]\n[TEC +2]\n[FTH +4]	[体力 +8]\n[科技 +2]\n[信仰 +4]
 [b Key] Enter Build Mode	[B 键] 进入建造模式
