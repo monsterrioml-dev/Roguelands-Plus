@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RoguelandsQoL
 {
-    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.0")]
+    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.1")]
     public class RoguelandsQoLPlugin : BaseUnityPlugin
     {
         // ==================== Config Entries ====================
@@ -120,6 +120,11 @@ namespace RoguelandsQoL
         private static Texture2D _pxIconPortal;
         private static Texture2D _pxIconPlayer;
         private static Texture2D _pxIconGear;
+        private static Texture2D _pxIconEnemy;
+        private static Texture2D _pxIconFlying;
+        private static Texture2D _pxIconPlant;
+        private static Texture2D _pxIconOre;
+        private static Texture2D _pxIconBug;
 
         private static GUIStyle _titleStyle;
         private static GUIStyle _legendStyle;
@@ -226,6 +231,8 @@ namespace RoguelandsQoL
         private Texture2D _terrainTex;
         private Color32[] _texBuffer;
         private bool _terrainDirty = true;
+        private float _terrainRescanTimer;
+        private int _terrainRescanPasses;
         private float _minX, _maxX, _minY, _maxY;
         private float _mapScanTimer;
         private float _markerTimer;
@@ -379,6 +386,18 @@ namespace RoguelandsQoL
 
                 _mapScanTimer -= Time.deltaTime;
                 if (_mapScanTimer <= 0f) { _mapScanTimer = 0.8f; RefreshMapLayout(); }
+
+                if (_terrainRescanPasses > 0)
+                {
+                    _terrainRescanTimer -= Time.deltaTime;
+                    if (_terrainRescanTimer <= 0f)
+                    {
+                        _terrainRescanPasses--;
+                        _terrainRescanTimer = 1.2f;
+                        CollectRealDungeonTerrain();
+                        _terrainDirty = true;
+                    }
+                }
 
                 _markerTimer -= Time.deltaTime;
                 if (_markerTimer <= 0f) { _markerTimer = 0.25f; RefreshMapMarkers(); }
@@ -1336,20 +1355,23 @@ namespace RoguelandsQoL
                     ExpandBounds(sr.Center.x - sr.Width * 0.5f, sr.Center.x + sr.Width * 0.5f, sr.Center.y - sr.Height * 0.5f, sr.Center.y + sr.Height * 0.5f);
                 }
 
-                // Include portals in bounds so end portal NEVER clips outside the map frame!
+                // Only include portals that are actually INSIDE or adjacent to dungeon chunks (ignore distant ship portal at x=0!)
+                float chunkMinX = _minX, chunkMaxX = _maxX;
                 PortalScript[] portals = FindObjectsOfType<PortalScript>();
                 for (int i = 0; i < portals.Length; i++)
                 {
                     if (portals[i] == null || !portals[i].gameObject.activeInHierarchy) continue;
                     Vector3 pp = portals[i].transform.position;
-                    ExpandBounds(pp.x - 16f, pp.x + 16f, pp.y - 16f, pp.y + 16f);
+                    if (pp.x >= chunkMinX - 45f && pp.x <= chunkMaxX + 45f)
+                    {
+                        ExpandBounds(pp.x - 12f, pp.x + 12f, pp.y - 12f, pp.y + 12f);
+                    }
                 }
 
-                // Collect REAL terrain platforms & ground geometry
-                _terrainRects.Clear();
-                CollectTerrainFrom<GroundScript>(g => FiGroundIsBG == null || !(bool)FiGroundIsBG.GetValue(g));
-                CollectTerrainFrom<PlatformScript>(p => true);
-                CollectTerrainFrom<ThickPlatformScript>(tp => true);
+                // Collect REAL terrain platforms & smallChunks (and schedule 2 delayed passes for coroutine-generated platforms!)
+                CollectRealDungeonTerrain();
+                _terrainRescanPasses = 2;
+                _terrainRescanTimer = 1.2f;
 
                 _lastChunkCount = chunks.Length;
                 _terrainDirty = true;
@@ -1357,23 +1379,34 @@ namespace RoguelandsQoL
             UpdateVisitedRoom();
         }
 
-        private void CollectTerrainFrom<T>(Func<T, bool> filter) where T : MonoBehaviour
+        private void CollectRealDungeonTerrain()
         {
-            T[] arr = FindObjectsOfType<T>();
-            for (int i = 0; i < arr.Length; i++)
+            _terrainRects.Clear();
+            BoxCollider[] cols = FindObjectsOfType<BoxCollider>();
+            for (int i = 0; i < cols.Length; i++)
             {
-                T item = arr[i];
-                if (item == null || !item.gameObject.activeInHierarchy || !filter(item)) continue;
-                Collider col = item.GetComponent<Collider>();
-                if (col == null) col = item.GetComponentInChildren<Collider>();
-                if (col != null && col.enabled)
-                {
-                    Bounds b = col.bounds;
-                    if (b.size.x > 0.2f && b.size.y > 0.2f && b.size.x < 120f && b.size.y < 60f)
-                    {
-                        _terrainRects.Add(new Rect(b.min.x, b.min.y, b.size.x, b.size.y));
-                    }
-                }
+                BoxCollider bc = cols[i];
+                if (bc == null || !bc.enabled || bc.isTrigger || !bc.gameObject.activeInHierarchy) continue;
+
+                Bounds b = bc.bounds;
+                // Must be inside dungeon bounds and reasonable terrain block/platform size
+                if (b.center.x < _minX - 10f || b.center.x > _maxX + 10f) continue;
+                if (b.center.y < _minY - 10f || b.center.y > _maxY + 10f) continue;
+                if (b.size.x < 1.0f || b.size.y < 0.4f) continue;
+                if (b.size.x > 118f && b.size.y > 56f) continue; // skip whole-room trigger/background volumes
+
+                // Skip dynamic entities (enemies, players, items, gatherables, chests, portals, NPCs, projectiles)
+                GameObject go = bc.gameObject;
+                if (go.GetComponent<EnemyScript>() != null || go.GetComponent<PlayerScript>() != null ||
+                    go.GetComponent<ItemScript>() != null || go.GetComponent<ObjectScript>() != null ||
+                    go.GetComponent<PortalScript>() != null || go.GetComponent<ChestScript>() != null ||
+                    go.GetComponent<NPCScript>() != null || go.GetComponent<Projectile>() != null)
+                    continue;
+                if (go.transform.parent != null && (go.transform.parent.GetComponent<EnemyScript>() != null ||
+                    go.transform.parent.GetComponent<PlayerScript>() != null))
+                    continue;
+
+                _terrainRects.Add(new Rect(b.min.x, b.min.y, b.size.x, b.size.y));
             }
         }
 
@@ -1419,7 +1452,9 @@ namespace RoguelandsQoL
                 FillTexRect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, fill);
             }
 
-            // 2. Rasterize REAL terrain platforms & ground blocks!
+            // 2. Rasterize REAL terrain platforms & ground blocks with pixel-art dithering & surface crust!
+            Color32 cTerrainDark = Color.Lerp(pal.TerrainBody, pal.BgVoid, 0.35f);
+            Color32 cTerrainSub = Color.Lerp(pal.TerrainBody, Color.black, 0.38f);
             for (int i = 0; i < _terrainRects.Count; i++)
             {
                 Rect tr = _terrainRects[i];
@@ -1430,9 +1465,7 @@ namespace RoguelandsQoL
                 int y1 = Mathf.RoundToInt(offY + (tr.yMax - _minY) * scale);
                 if (x1 <= x0) x1 = x0 + 1;
                 if (y1 <= y0) y1 = y0 + 1;
-                FillTexRect(x0, y0, x1, y1, cTerrain);
-                // Crisp 1px top highlight edge (grass/rock/ice surface)
-                FillTexRect(x0, y1, x1, y1, cTop);
+                FillTexTerrainDithered(x0, y0, x1, y1, cTerrain, cTerrainDark, cTerrainSub, cTop);
             }
 
             // 3. Draw crisp room walls & open doorways on top
@@ -1454,6 +1487,24 @@ namespace RoguelandsQoL
 
             _terrainTex.SetPixels32(_texBuffer);
             _terrainTex.Apply(false);
+        }
+
+        private void FillTexTerrainDithered(int x0, int y0, int x1, int y1, Color32 body, Color32 dark, Color32 sub, Color32 top)
+        {
+            int cx0 = Mathf.Clamp(x0, 0, TexW - 1), cx1 = Mathf.Clamp(x1, 0, TexW - 1);
+            int cy0 = Mathf.Clamp(y0, 0, TexH - 1), cy1 = Mathf.Clamp(y1, 0, TexH - 1);
+            for (int y = cy0; y <= cy1; y++)
+            {
+                int row = y * TexW;
+                bool isTop = (y == cy1);
+                bool isSub = (y == cy1 - 1 && cy1 - cy0 >= 2);
+                for (int x = cx0; x <= cx1; x++)
+                {
+                    if (isTop) _texBuffer[row + x] = top;
+                    else if (isSub) _texBuffer[row + x] = sub;
+                    else _texBuffer[row + x] = (((x * 3 + y * 5) & 3) == 0) ? dark : body;
+                }
+            }
         }
 
         private void FillTexRect(int x0, int y0, int x1, int y1, Color32 col)
@@ -1489,14 +1540,15 @@ namespace RoguelandsQoL
             _markers.Clear();
             if (!GameScript.inInstance || _rooms.Count == 0) return;
 
-            // Portals
+            // Portals (only inside dungeon bounds, skip distant ship portal!)
             PortalScript[] portals = FindObjectsOfType<PortalScript>();
             for (int i = 0; i < portals.Length; i++)
             {
                 PortalScript p = portals[i];
                 if (p == null || !p.gameObject.activeInHierarchy) continue;
-                bool isShip = FiPortalShip != null && (bool)FiPortalShip.GetValue(p);
                 Vector3 pos = p.transform.position;
+                if (pos.x < _minX - 20f || pos.x > _maxX + 20f) continue;
+                bool isShip = FiPortalShip != null && (bool)FiPortalShip.GetValue(p);
                 _markers.Add(new MarkerInfo { Pos = new Vector2(pos.x, pos.y), Type = (p.portalOut || isShip) ? MarkerType.PortalStart : MarkerType.PortalEnd });
             }
 
@@ -1751,6 +1803,55 @@ namespace RoguelandsQoL
                 ".KKPPPKK.",
                 "...KKK..."
             }, new Color(0.45f, 0.86f, 1.0f, 1f), new Color(0.94f, 0.98f, 1.0f, 1f), kBlack);
+
+            // Pixel slime/ground enemy (7x6)
+            _pxIconEnemy = MakePixelIcon(new string[] {
+                "..KKK..",
+                ".KPPPK.",
+                "KPWKWPK",
+                "KPPPPPK",
+                "KPPPPPK",
+                ".KKKKK."
+            }, new Color(0.96f, 0.20f, 0.24f, 1f), new Color(1.0f, 0.86f, 0.86f, 1f), kBlack);
+
+            // Pixel flying/bat enemy (7x5)
+            _pxIconFlying = MakePixelIcon(new string[] {
+                "KK...KK",
+                "KPK.KPK",
+                ".KWWWK.",
+                "..KPK..",
+                "...K..."
+            }, new Color(0.28f, 0.66f, 1.0f, 1f), new Color(0.84f, 0.96f, 1.0f, 1f), kBlack);
+
+            // Pixel plant/leaf (7x6)
+            _pxIconPlant = MakePixelIcon(new string[] {
+                "..KKK..",
+                ".KPWPK.",
+                "KPPPPPK",
+                ".KPPPK.",
+                "..KPK..",
+                "...K..."
+            }, new Color(0.26f, 0.88f, 0.34f, 1f), new Color(0.75f, 1.0f, 0.72f, 1f), kBlack);
+
+            // Pixel ore crystal (7x6)
+            _pxIconOre = MakePixelIcon(new string[] {
+                "...K...",
+                "..KWK..",
+                ".KPWPK.",
+                "KPPPPPK",
+                ".KPPPK.",
+                "..KKK.."
+            }, new Color(0.22f, 0.82f, 0.98f, 1f), new Color(0.86f, 1.0f, 1.0f, 1f), kBlack);
+
+            // Pixel bugspot/beetle (7x6)
+            _pxIconBug = MakePixelIcon(new string[] {
+                ".K...K.",
+                "..KKK..",
+                ".KPWPK.",
+                "KPPPPPK",
+                ".KPPPK.",
+                "..KKK.."
+            }, new Color(0.98f, 0.78f, 0.16f, 1f), new Color(1.0f, 0.96f, 0.68f, 1f), kBlack);
         }
 
         private static void DrawPixelPanel(Rect r, Texture2D tex)
@@ -1880,25 +1981,15 @@ namespace RoguelandsQoL
             float x = Screen.width - w - _mapMarginR.Value;
             float y = _mapMarginT.Value;
 
-            // Pixel sci-fi double-bevel frame matching current planet biome!
-            DrawRect(new Rect(x - 4, y - 4, w + 8, totalH + 8), new Color(0.02f, 0.03f, 0.05f, 0.96f));
-            DrawRect(new Rect(x - 2, y - 2, w + 4, totalH + 4), pal.FrameAccent);
-            DrawRect(new Rect(x, y, w, totalH), new Color(0.04f, 0.06f, 0.09f, 0.94f));
+            // Roguelands-native 9-slice stepped pixel frame!
+            DrawPixelPanel(new Rect(x - 4, y - 4, w + 8, totalH + 8), _pxPanelTex);
+            DrawPixelPanel(new Rect(x, y, w, headerH), _pxPanelHeaderTex);
+            DrawRect(new Rect(x + 2, y + headerH - 1, w - 4, 1.5f), new Color(pal.FrameAccent.r, pal.FrameAccent.g, pal.FrameAccent.b, 0.75f));
 
-            // 4 corner pixel rivets
-            Color rivet = Color.white;
-            DrawRect(new Rect(x - 3, y - 3, 4, 4), rivet);
-            DrawRect(new Rect(x + w - 1, y - 3, 4, 4), rivet);
-            DrawRect(new Rect(x - 3, y + totalH - 1, 4, 4), rivet);
-            DrawRect(new Rect(x + w - 1, y + totalH - 1, 4, 4), rivet);
-
-            // Header bar
-            DrawRect(new Rect(x, y, w, headerH), new Color(0.06f, 0.09f, 0.14f, 0.98f));
-            DrawRect(new Rect(x, y + headerH - 1, w, 1), new Color(pal.FrameAccent.r, pal.FrameAccent.g, pal.FrameAccent.b, 0.55f));
             int visitedCount = 0;
             for (int i = 0; i < _rooms.Count; i++) if (_rooms[i].Visited) visitedCount++;
-            GUI.Label(new Rect(x + 6, y, w - 12, headerH),
-                string.Format("地形雷达 [{0}] {1}/{2}  ({3}隐藏 {4}设置)", _mapFogOfWar.Value ? "迷雾" : "全图", visitedCount, _rooms.Count, _keyToggleMap.Value, _keyMenu.Value),
+            DrawShadowLabel(new Rect(x + 6, y, w - 12, headerH),
+                string.Format("像素地形图 [{0}] {1}/{2}  ({3}隐藏 {4}设置)", _mapFogOfWar.Value ? "迷雾" : "全图", visitedCount, _rooms.Count, _keyToggleMap.Value, _keyMenu.Value),
                 _titleStyle);
 
             // Draw pixel-art rasterized terrain texture
@@ -1946,16 +2037,20 @@ namespace RoguelandsQoL
                 switch (m.Type)
                 {
                     case MarkerType.Tree:
-                        DrawOutlinedDot(mx, my, 3.0f, new Color(0.18f, 0.68f, 0.25f, 0.95f));
+                        if (_pxIconPlant != null) GUI.DrawTexture(new Rect(mx - 3.5f, my - 3f, 7f, 6f), _pxIconPlant, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 3.0f, new Color(0.18f, 0.68f, 0.25f, 0.95f));
                         break;
                     case MarkerType.Plant:
-                        DrawOutlinedDot(mx, my, 3.5f, new Color(0.32f, 0.96f, 0.36f, 1f));
+                        if (_pxIconPlant != null) GUI.DrawTexture(new Rect(mx - 4f, my - 3.5f, 8f, 7f), _pxIconPlant, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 3.5f, new Color(0.32f, 0.96f, 0.36f, 1f));
                         break;
                     case MarkerType.Ore:
-                        DrawOutlinedDot(mx, my, 3.5f, new Color(0.28f, 0.86f, 0.96f, 1f));
+                        if (_pxIconOre != null) GUI.DrawTexture(new Rect(mx - 4f, my - 3.5f, 8f, 7f), _pxIconOre, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 3.5f, new Color(0.28f, 0.86f, 0.96f, 1f));
                         break;
                     case MarkerType.Bugspot:
-                        DrawOutlinedDot(mx, my, 3.5f, new Color(0.98f, 0.82f, 0.22f, 1f));
+                        if (_pxIconBug != null) GUI.DrawTexture(new Rect(mx - 4f, my - 3.5f, 8f, 7f), _pxIconBug, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 3.5f, new Color(0.98f, 0.82f, 0.22f, 1f));
                         break;
                     case MarkerType.Loot:
                         DrawDot(mx, my, 2.5f + pulse * 0.8f, new Color(0.85f, 0.98f, 1.0f, 0.85f));
@@ -1977,10 +2072,12 @@ namespace RoguelandsQoL
                         DrawOutlinedDot(mx, my, 5.5f, new Color(1.0f, 0.95f, 0.35f, 1f));
                         break;
                     case MarkerType.EnemyGround:
-                        DrawOutlinedDot(mx, my, 3.8f, new Color(0.98f, 0.22f, 0.22f, 1f));
+                        if (_pxIconEnemy != null) GUI.DrawTexture(new Rect(mx - 4f, my - 3.5f, 8f, 7f), _pxIconEnemy, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 3.8f, new Color(0.98f, 0.22f, 0.22f, 1f));
                         break;
                     case MarkerType.EnemyFlying:
-                        DrawOutlinedDot(mx, my, 4.0f, new Color(0.28f, 0.62f, 1.0f, 1f));
+                        if (_pxIconFlying != null) GUI.DrawTexture(new Rect(mx - 4.5f, my - 3.5f, 9f, 7f), _pxIconFlying, ScaleMode.StretchToFill, true);
+                        else DrawOutlinedDot(mx, my, 4.0f, new Color(0.28f, 0.62f, 1.0f, 1f));
                         break;
                     case MarkerType.Boss:
                         if (_mapDynamicFX.Value) DrawRing(mx, my, 10f + wave * 12f, new Color(1.0f, 0.18f, 0.78f, (1f - wave) * 0.90f));
