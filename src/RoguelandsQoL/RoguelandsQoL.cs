@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace RoguelandsQoL
 {
-    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.5.4")]
+    [BepInPlugin("com.antigravity.roguelands.qol", "Roguelands Plus QoL Suite", "1.6.0")]
     public class RoguelandsQoLPlugin : BaseUnityPlugin
     {
         // ==================== Config Entries ====================
@@ -50,6 +50,8 @@ namespace RoguelandsQoL
         private ConfigEntry<bool> _quickStorageBarEnabled;
         private ConfigEntry<bool> _charCreateGuideEnabled;
         private ConfigEntry<bool> _levelUpSummaryEnabled;
+        private ConfigEntry<int> _salvageMaxTier;
+        private ConfigEntry<int> _salvageTypeFilter;
 
         // ==================== Reflection Caches ====================
         private static readonly BindingFlags BF = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -79,6 +81,7 @@ namespace RoguelandsQoL
         private static readonly MethodInfo MiGsGetRecipeItem = typeof(GameScript).GetMethod("GetRecipeItem", BF);
         private static readonly MethodInfo MiGsGetItemName = typeof(GameScript).GetMethod("GetItemName", BF);
         private static readonly MethodInfo MiGsGetItemDesc = typeof(GameScript).GetMethod("GetItemDesc", BF);
+        private static readonly MethodInfo MiGsGetItemWorth = typeof(GameScript).GetMethod("GetItemWorth", BF);
         private static readonly MethodInfo MiGsGetGearBaseStats = typeof(GameScript).GetMethod("GetGearBaseStats", BF);
         private static readonly MethodInfo MiGsExitTalking = typeof(GameScript).GetMethod("ExitTalking", BF);
         private static readonly MethodInfo MiGsStorage = typeof(GameScript).GetMethod("Storage", BF);
@@ -287,6 +290,8 @@ namespace RoguelandsQoL
             _quickStorageBarEnabled = Config.Bind("QoL", "QuickStorageAndStack", true, "合成/熔炉界面快捷联动仓库，仓库界面提供「一键存同类入库」按钮");
             _charCreateGuideEnabled = Config.Bind("QoL", "CharCreationStatGuide", true, "创建角色界面显示六维属性与武器倾向中文指南");
             _levelUpSummaryEnabled = Config.Bind("QoL", "CompactLevelUpSummary", true, "合并升级属性提示为紧凑像素卡片（隐藏右侧散落的 6 个原生弹窗）");
+            _salvageMaxTier = Config.Bind("Salvage", "MaxTier", 0, "一键分解最高品级: 0=仅普通白装, 1=普通+精良, 2=普通+精良+史诗(永不分解传说)");
+            _salvageTypeFilter = Config.Bind("Salvage", "TypeFilter", 0, "一键分解类型: 0=全部装备(不含无人机), 1=仅武器, 2=仅防具(头/甲/盾), 3=仅戒指, 4=仅无人机, 5=装备+无人机");
 
             _whiteTex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
             _whiteTex.SetPixel(0, 0, Color.white);
@@ -2801,25 +2806,215 @@ namespace RoguelandsQoL
 
             if (!storageOpen && !craftOpen) return;
 
-            float bw = 142f, bh = 28f;
-            float x = Screen.width - bw - 18f;
-            float y = Screen.height - bh - 56f;
-
             if (storageOpen)
             {
-                DrawPixelPanel(new Rect(x - 6, y - 40, bw + 12, 76), _pxPanelTex);
-                if (GUI.Button(new Rect(x, y - 32, bw, bh), "一键存同类入库", _btnActiveStyle))
+                float bw = 186f, bh = 26f;
+                float panelH = 236f;
+                float x = Screen.width - bw - 18f;
+                float topY = Screen.height - panelH - 28f;
+
+                DrawPixelPanel(new Rect(x - 8, topY - 8, bw + 16, panelH + 16), _pxPanelTex);
+
+                float cy = topY;
+                if (GUI.Button(new Rect(x, cy, bw, bh), "一键存同类入库", _btnActiveStyle))
                     QuickStackToStorage(_cachedGS);
-                if (GUI.Button(new Rect(x, y, bw, bh), "整理当前仓库页", _btnStyle))
+                cy += bh + 5f;
+
+                if (GUI.Button(new Rect(x, cy, bw, bh), "整理当前仓库页", _btnStyle))
                     SortStorage(_cachedGS);
+                cy += bh + 8f;
+
+                // Divider + Auto-Salvage section
+                DrawRect(new Rect(x, cy, bw, 1.5f), new Color(0.35f, 0.72f, 0.92f, 0.50f));
+                cy += 5f;
+                DrawShadowLabel(new Rect(x, cy, bw, 20f), "⚙ 一键装备分解 (换废金属)", _headerStyle);
+                cy += 22f;
+
+                string[] tierLabels = new string[] { "品级: 仅普通白装", "品级: 白装 + 精良", "品级: 白/蓝/史诗" };
+                int tMode = Mathf.Clamp(_salvageMaxTier.Value, 0, tierLabels.Length - 1);
+                if (GUI.Button(new Rect(x, cy, bw, bh), tierLabels[tMode], _btnStyle))
+                    _salvageMaxTier.Value = (tMode + 1) % tierLabels.Length;
+                cy += bh + 4f;
+
+                string[] typeLabels = new string[] { "类型: 全部装备", "类型: 仅武器", "类型: 仅防具(头/甲/盾)", "类型: 仅戒指", "类型: 仅无人机", "类型: 装备 + 无人机" };
+                int tyMode = Mathf.Clamp(_salvageTypeFilter.Value, 0, typeLabels.Length - 1);
+                if (GUI.Button(new Rect(x, cy, bw, bh), typeLabels[tyMode], _btnStyle))
+                    _salvageTypeFilter.Value = (tyMode + 1) % typeLabels.Length;
+                cy += bh + 6f;
+
+                int invCount = CountSalvageableInventory(_cachedGS);
+                int stCount = CountSalvageableCurrentStoragePage(_cachedGS);
+
+                if (GUI.Button(new Rect(x, cy, bw, bh), string.Format("一键分解背包 ({0}件)", invCount), invCount > 0 ? _btnActiveStyle : _btnStyle))
+                    SalvageInventory(_cachedGS);
+                cy += bh + 4f;
+
+                if (GUI.Button(new Rect(x, cy, bw, bh), string.Format("分解当前仓库页 ({0}件)", stCount), stCount > 0 ? _btnActiveStyle : _btnStyle))
+                    SalvageCurrentStoragePage(_cachedGS);
             }
             else if (craftOpen)
             {
+                float bw = 150f, bh = 28f;
+                float x = Screen.width - bw - 18f;
+                float y = Screen.height - bh - 56f;
                 DrawPixelPanel(new Rect(x - 6, y - 6, bw + 12, bh + 12), _pxPanelTex);
                 if (GUI.Button(new Rect(x, y, bw, bh), "联动打开飞船仓库", _btnActiveStyle))
                 {
                     if (MiGsStorage != null) { try { MiGsStorage.Invoke(_cachedGS, null); } catch { } }
                 }
+            }
+        }
+
+        private bool MatchesSalvageFilter(Item it)
+        {
+            if (it == null || it.id < 300 || it.id >= 2000 || it.q <= 0) return false;
+            int maxTier = Mathf.Clamp(_salvageMaxTier.Value, 0, 2); // Always protect Legendary (tier >= 3)
+            if (it.tier > maxTier) return false;
+
+            int id = it.id;
+            int filter = Mathf.Clamp(_salvageTypeFilter.Value, 0, 5);
+            switch (filter)
+            {
+                case 0: return id >= 300 && id < 1000;          // 全部装备（不含无人机）
+                case 1: return id >= 300 && id < 600;           // 仅武器
+                case 2: return id >= 600 && id < 900;           // 仅防具（盾/头/甲）
+                case 3: return id >= 900 && id < 1000;          // 仅戒指
+                case 4: return id >= 1000 && id < 2000;         // 仅无人机
+                case 5: return id >= 300 && id < 2000;          // 装备 + 无人机
+                default: return false;
+            }
+        }
+
+        private int CountSalvageableInventory(GameScript gs)
+        {
+            if (gs == null || FiGsInventory == null) return 0;
+            Item[] inv = (Item[])FiGsInventory.GetValue(gs);
+            if (inv == null || inv.Length < 36) return 0;
+            int count = 0;
+            // Always protect hotbar 0..5 and equipped slots 36..44
+            for (int i = 6; i < 36; i++)
+                if (MatchesSalvageFilter(inv[i])) count++;
+            return count;
+        }
+
+        private int CountSalvageableCurrentStoragePage(GameScript gs)
+        {
+            if (gs == null || FiGsStorage == null) return 0;
+            Item[] storage = (Item[])FiGsStorage.GetValue(gs);
+            if (storage == null || storage.Length < 30) return 0;
+            int curPage = FiGsCurStoragePage != null ? (int)FiGsCurStoragePage.GetValue(gs) : 0;
+            int start = curPage * 30;
+            int end = Mathf.Min(start + 30, storage.Length);
+            int count = 0;
+            for (int i = start; i < end; i++)
+                if (MatchesSalvageFilter(storage[i])) count++;
+            return count;
+        }
+
+        private int SalvageItemRange(GameScript gs, Item[] arr, int start, int end, out int totalScrap)
+        {
+            totalScrap = 0;
+            int salvaged = 0;
+            int firstFreedSlot = -1;
+            const int ScrapMetalId = 52;
+            const int MaxStack = 9999;
+
+            for (int i = start; i < end; i++)
+            {
+                Item it = arr[i];
+                if (!MatchesSalvageFilter(it)) continue;
+                int worth = 20;
+                if (MiGsGetItemWorth != null)
+                {
+                    try { worth = (int)MiGsGetItemWorth.Invoke(gs, new object[] { it.id }); }
+                    catch { worth = 20; }
+                }
+                if (worth <= 0) worth = 20;
+                totalScrap += worth * Mathf.Max(1, it.q);
+                arr[i] = new Item(0, 0, 0, 0, 0, new int[3], new int[3]);
+                if (firstFreedSlot < 0) firstFreedSlot = i;
+                salvaged++;
+            }
+
+            if (salvaged == 0 || totalScrap <= 0) return salvaged;
+
+            // Merge Scrap Metal (ID 52) into existing stacks first, then empty slots
+            int rem = totalScrap;
+            for (int i = start; i < end && rem > 0; i++)
+            {
+                Item st = arr[i];
+                if (st != null && st.id == ScrapMetalId && st.q > 0 && st.q < MaxStack)
+                {
+                    int add = Mathf.Min(MaxStack - st.q, rem);
+                    st.q += add;
+                    rem -= add;
+                }
+            }
+            for (int i = start; i < end && rem > 0; i++)
+            {
+                if (arr[i] == null || arr[i].id <= 0 || arr[i].q <= 0)
+                {
+                    int add = Mathf.Min(MaxStack, rem);
+                    arr[i] = new Item(ScrapMetalId, add, 0, 0, 0, new int[3], new int[3]);
+                    rem -= add;
+                }
+            }
+            if (rem > 0 && firstFreedSlot >= 0)
+                arr[firstFreedSlot] = new Item(ScrapMetalId, Mathf.Min(MaxStack, rem), 0, 0, 0, new int[3], new int[3]);
+
+            return salvaged;
+        }
+
+        private void SalvageInventory(GameScript gs)
+        {
+            if (gs == null || FiGsInventory == null) return;
+            Item[] inv = (Item[])FiGsInventory.GetValue(gs);
+            if (inv == null || inv.Length < 36) return;
+
+            int scrap;
+            int count = SalvageItemRange(gs, inv, 6, 36, out scrap);
+            if (count > 0)
+            {
+                if (MiGsRefreshInventory != null)
+                {
+                    IEnumerator co = MiGsRefreshInventory.Invoke(gs, null) as IEnumerator;
+                    if (co != null) gs.StartCoroutine(co);
+                }
+                PlayClickSound(gs);
+                ShowToast(string.Format("已分解背包 {0} 件装备 → 获得 {1} 个废金属！", count, scrap));
+            }
+            else
+            {
+                ShowToast("背包里没有符合当前筛选条件的装备（快捷栏与已穿戴装备受保护）");
+            }
+        }
+
+        private void SalvageCurrentStoragePage(GameScript gs)
+        {
+            if (gs == null || FiGsStorage == null) return;
+            Item[] storage = (Item[])FiGsStorage.GetValue(gs);
+            if (storage == null || storage.Length < 30) return;
+
+            int curPage = FiGsCurStoragePage != null ? (int)FiGsCurStoragePage.GetValue(gs) : 0;
+            int start = curPage * 30;
+            int end = Mathf.Min(start + 30, storage.Length);
+
+            int scrap;
+            int count = SalvageItemRange(gs, storage, start, end, out scrap);
+            if (count > 0)
+            {
+                if (MiGsRefreshStoragePage != null)
+                {
+                    IEnumerator co = MiGsRefreshStoragePage.Invoke(gs, new object[] { curPage }) as IEnumerator;
+                    if (co != null) gs.StartCoroutine(co);
+                }
+                if (MiGsSaveStorage != null) { try { MiGsSaveStorage.Invoke(gs, null); } catch { } }
+                PlayClickSound(gs);
+                ShowToast(string.Format("已分解仓库第 {0} 页 {1} 件装备 → 获得 {2} 个废金属！", curPage + 1, count, scrap));
+            }
+            else
+            {
+                ShowToast(string.Format("仓库第 {0} 页没有符合当前筛选条件的装备", curPage + 1));
             }
         }
 
