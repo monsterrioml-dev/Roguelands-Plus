@@ -49,7 +49,7 @@ namespace RoguelandsZH
         private static readonly Regex RxDeliver = new Regex(@"^Deliver\s+(\d+)\s+(.+)$", RegexOptions.IgnoreCase);
         private static readonly Regex RxSlay = new Regex(@"^(?:Slay|Defeat|Kill)\s+(\d+)\s+(.+)$", RegexOptions.IgnoreCase);
         private static readonly Regex RxCollect = new Regex(@"^(?:Collect|Gather|Harvest|Mine)\s+(\d+)\s+(.+)$", RegexOptions.IgnoreCase);
-        private static readonly Regex RxStatusPct = new Regex(@"^(BURNING|FROSTBITE|POISONED|CONFUSED|BLEEDING|STUNNED|SLOWED|SILENCED|CURSED|BLESSED)\s+(\d+%?)$", RegexOptions.IgnoreCase);
+        private static readonly Regex RxStatusPct = new Regex(@"^(BURNING|BURN|FROSTBITE|FROST|POISONED|POISON|CONFUSED|BLEEDING|STUNNED|SLOWED|SILENCED|CURSED|BLESSED)\s+(\d+%?)$", RegexOptions.IgnoreCase);
         private static readonly Regex RxStatDelta = new Regex(@"^([+-]?\d+%?)\s+(WEAPON EXP|ARMOR EXP|HELM EXP|SHIELD EXP|RING EXP|DROID EXP|Portal Uses?|HP|MP|Mana|Stamina|VIT|STR|DEX|TEC|MAG|FTH|ATK|DEF|EXP|Credits?|Gold|DMG|Damage|Crit|Speed)$", RegexOptions.IgnoreCase);
         private static readonly Regex RxStatSuffix = new Regex(@"^(VIT|STR|DEX|TEC|MAG|FTH|ATK|DEF|HP|MP|EXP|CRIT|WEAPON EXP|ARMOR EXP|HELM EXP)\s*([+-]\d+%?)$", RegexOptions.IgnoreCase);
         private static readonly Regex RxBracketStat = new Regex(@"^\[(VIT|STR|DEX|TEC|MAG|FTH|ATK|DEF|HP|MP)\s*([+-]\d+%?)\]$", RegexOptions.IgnoreCase);
@@ -74,7 +74,7 @@ namespace RoguelandsZH
             { "Portal Use", "传送门次数" }, { "Portal Uses", "传送门次数" },
             { "Gold", "金币" }, { "DMG", "伤害" }, { "Damage", "伤害" },
             { "Crit", "暴击" }, { "Speed", "速度" },
-            { "BURNING", "灼烧" }, { "FROSTBITE", "冻伤" }, { "POISONED", "中毒" },
+            { "BURNING", "灼烧" }, { "BURN", "灼烧" }, { "FROSTBITE", "冻伤" }, { "FROST", "冰冻" }, { "POISONED", "中毒" }, { "POISON", "中毒" },
             { "CONFUSED", "混乱" }, { "BLEEDING", "流血" }, { "STUNNED", "眩晕" },
             { "SLOWED", "减速" }, { "SILENCED", "沉默" }, { "CURSED", "诅咒" }, { "BLESSED", "祝福" }
         };
